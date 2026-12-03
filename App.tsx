@@ -74,10 +74,11 @@ const App: React.FC = () => {
     pageContent = <StudentInviteLanding />;
   } else if (currentPath === '/login' || currentPath.startsWith('/login/')) {
     pageContent = <CoachLoginLanding />;
-  } else if (currentPath.startsWith('/friend/')) {
-    // Community friend invite (261203): Universal Link, this page is the fallback without the app.
+  } else if (currentPath === '/friend' || currentPath.startsWith('/friend/')) {
+    // Community friend invite (261203): Universal Link, this page is the fallback without the app. index.html
+    // has already cut the code out of the address (it stays in window.__COMMUNITY_LINK__).
     pageContent = <CommunityLinkLanding kind="friend" />;
-  } else if (currentPath.startsWith('/coach/')) {
+  } else if (currentPath === '/coach' || currentPath.startsWith('/coach/')) {
     // A coach's public page in Community (261203). Not /coaches, the marketing page above.
     pageContent = <CommunityLinkLanding kind="coach" />;
   } else if (isGolftiPage) {

@@ -3,6 +3,18 @@
   <head>
     <script>
       (function () {
+        // Community links (SneakySwing 261203): /friend/{code} and /coach/{id}. Keep the value in memory and take it
+        // out of the address before Google Analytics and Clarity load, so they record /friend and /coach only: a
+        // friend code must never reach analytics. CommunityLinkLanding reads it back from window.__COMMUNITY_LINK__.
+        const communityLink = (window.location.pathname || '').match(/^\/(friend|coach)\/([^/]+)\/?$/);
+        if (communityLink) {
+          const link = { kind: communityLink[1], value: communityLink[2] };
+          try { link.value = decodeURIComponent(link.value); } catch (e) { /* keep it as written */ }
+          window.__COMMUNITY_LINK__ = link;
+          try { sessionStorage.setItem('communityLink', JSON.stringify(link)); } catch (e) { /* private mode */ }
+          history.replaceState(null, '', '/' + link.kind);
+        }
+
         const path = window.location.pathname || '/';
         const normalizedPath = path.replace(/\/+$/, '') || '/';
         const isLegalPage =
@@ -11,10 +23,7 @@
           normalizedPath === '/swinglens_website/privacy' ||
           normalizedPath === '/swinglens_website/terms';
 
-        // Community links carry a golfer's friend code or a coach id: no analytics there (261203).
-        const isCommunityLink = path.startsWith('/friend/') || path.startsWith('/coach/');
-
-        if (isLegalPage || isCommunityLink) {
+        if (isLegalPage) {
           window.__DISABLE_SITE_ANALYTICS__ = true;
           return;
         }
