@@ -11,7 +11,10 @@
           normalizedPath === '/swinglens_website/privacy' ||
           normalizedPath === '/swinglens_website/terms';
 
-        if (isLegalPage) {
+        // Community links carry a golfer's friend code or a coach id: no analytics there (261203).
+        const isCommunityLink = path.startsWith('/friend/') || path.startsWith('/coach/');
+
+        if (isLegalPage || isCommunityLink) {
           window.__DISABLE_SITE_ANALYTICS__ = true;
           return;
         }

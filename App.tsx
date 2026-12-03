@@ -19,6 +19,7 @@ import { InviteLanding } from './components/InviteLanding';
 import { FeedbackLanding } from './components/FeedbackLanding';
 import { StudentInviteLanding } from './components/StudentInviteLanding';
 import { CoachLoginLanding } from './components/CoachLoginLanding';
+import { CommunityLinkLanding } from './components/CommunityLinkLanding';
 import { getPath } from './utils/paths';
 
 const App: React.FC = () => {
@@ -73,6 +74,12 @@ const App: React.FC = () => {
     pageContent = <StudentInviteLanding />;
   } else if (currentPath === '/login' || currentPath.startsWith('/login/')) {
     pageContent = <CoachLoginLanding />;
+  } else if (currentPath.startsWith('/friend/')) {
+    // Community friend invite (261203): Universal Link, this page is the fallback without the app.
+    pageContent = <CommunityLinkLanding kind="friend" />;
+  } else if (currentPath.startsWith('/coach/')) {
+    // A coach's public page in Community (261203). Not /coaches, the marketing page above.
+    pageContent = <CommunityLinkLanding kind="coach" />;
   } else if (isGolftiPage) {
     pageContent = <GolfTIPage />;
   } else if (isAboutPage) {

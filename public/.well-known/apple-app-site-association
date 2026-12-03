@@ -21,6 +21,14 @@
           {
             "/": "/student-invite/*",
             "comment": "Student login and explicit invitation consent"
+          },
+          {
+            "/": "/friend/*",
+            "comment": "Community friend invite: a golfer's link or QR opens Add Friend in the app"
+          },
+          {
+            "/": "/coach/*",
+            "comment": "Community coach page: a coach's shared link opens their page in the app"
           }
         ]
       }
