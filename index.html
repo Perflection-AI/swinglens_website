@@ -3,16 +3,17 @@
   <head>
     <script>
       (function () {
-        // Community links (SneakySwing 261203): /friend/{code} and /coach/{id}. Keep the value in memory and take it
-        // out of the address before Google Analytics and Clarity load, so they record /friend and /coach only: a
-        // friend code must never reach analytics. CommunityLinkLanding reads it back from window.__COMMUNITY_LINK__.
+        // Community links (SneakySwing 261203): /friend/{code} and /coach/{id}. Keep the value in memory for
+        // CommunityLinkLanding (window.__COMMUNITY_LINK__). A friend code is taken out of the address before Google
+        // Analytics and Clarity load, so they record /friend only: a friend code must never reach analytics. A coach
+        // id stays in the address: a coach's page is public, and analytics counting visits per coach is the point.
         const communityLink = (window.location.pathname || '').match(/^\/(friend|coach)\/([^/]+)\/?$/);
         if (communityLink) {
           const link = { kind: communityLink[1], value: communityLink[2] };
           try { link.value = decodeURIComponent(link.value); } catch (e) { /* keep it as written */ }
           window.__COMMUNITY_LINK__ = link;
           try { sessionStorage.setItem('communityLink', JSON.stringify(link)); } catch (e) { /* private mode */ }
-          history.replaceState(null, '', '/' + link.kind);
+          if (link.kind === 'friend') history.replaceState(null, '', '/friend');
         }
 
         const path = window.location.pathname || '/';

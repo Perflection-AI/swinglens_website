@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StoreLink } from './StoreLink';
 import { WeChatOpenInBrowser } from './WeChatOpenInBrowser';
 import { fetchShared, linkEnv, PublicFeedback } from '../utils/shareApi';
+import { appLinkFor, copyLinkForApp } from '../utils/copyLink';
 
 // Feedback share landing — /f/{token} (0905 "Feedback Web Share Landing").
 //
@@ -52,6 +53,7 @@ const openInAppHref = (): string => {
 
 export const FeedbackLanding: React.FC = () => {
   const [state, setState] = useState<LoadState>({ phase: 'loading' });
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const token = extractToken();
@@ -161,14 +163,15 @@ export const FeedbackLanding: React.FC = () => {
             </p>
 
             {/* The app stashes this link while logged out and claims it right after sign-up, but
-                only if the link reaches the app: a fresh App Store install starts without it, so
-                the student has to come back here and tap Open once more. Entering the invite code
-                alone connects the coach without claiming this item. */}
+                only if the link reaches the app: a fresh App Store install starts without it. So
+                Download also copies this link (SneakySwing 261203, contract F) and the app's first
+                screen has a Paste button that hands it on; coming back here and tapping Open still
+                works. Entering the invite code alone connects the coach without claiming this item. */}
             <div className="w-full text-left text-sm text-gray-700 bg-white/70 rounded-2xl px-5 py-4 mb-6">
               <p className="font-semibold text-gray-900 mb-2">No account yet?</p>
               <ol className="list-decimal pl-5 space-y-1">
-                <li>Download SneakySwing from the App Store.</li>
-                <li>Come back to this page and tap <strong>Open in SneakySwing</strong>.</li>
+                <li>Tap <strong>Download on the App Store</strong> below. We copy this link for you.</li>
+                <li>Open SneakySwing and tap <strong>Paste</strong> on the first screen (or come back to this page and tap <strong>Open in SneakySwing</strong>).</li>
                 <li>Sign up in the app. This {state.feedback.videoId ? 'video' : 'feedback'} is added to your account right after.</li>
               </ol>
               <p className="text-xs text-gray-500 mt-2">
@@ -201,9 +204,13 @@ export const FeedbackLanding: React.FC = () => {
                   letterSpacing: '.02em',
                   boxShadow: '0 8px 24px -8px rgba(113,146,65,0.6)',
                 }}
+                onClick={() => setCopied(copyLinkForApp(appLinkFor(window.location.pathname, window.location.search)))}
               >
                 Download on the App Store
               </StoreLink>
+              {copied && (
+                <p className="text-sm text-gray-600">Link copied. After installing, open SneakySwing and tap Paste.</p>
+              )}
               <p className="text-xs text-gray-400 max-w-xs">
                 {state.feedback.videoId
                   ? 'Play this video, and everything else from your coach, inside the app.'

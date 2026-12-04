@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { WeChatOpenInBrowser } from './WeChatOpenInBrowser';
+import { appLinkFor, copyLinkForApp } from '../utils/copyLink';
 
 /**
  * Community links (SneakySwing 261203): `/friend/{code}` is a golfer's friend invite (their link or QR), and
@@ -9,10 +10,14 @@ import { WeChatOpenInBrowser } from './WeChatOpenInBrowser';
  * the app, inside webviews that block Universal Links (WeChat, Instagram ...), or when iOS opens the link in Safari.
  * The page never calls the backend: the app looks up the code or the coach after it opens.
  *
- * Tracking without the code: index.html cuts the code out of the address before Google Analytics and Clarity load
- * (they record `/friend` and `/coach`), and the code is never written into the page (the "Open SneakySwing" control
- * is a button, not a link with the code in its href), so a session recording can't pick it up. Downloads per channel
- * come from the App Store campaign token on the store link; taps are GA events with `link_kind`.
+ * Tracking without the friend code: index.html cuts a friend code out of the address before Google Analytics and
+ * Clarity load (they record `/friend`), and the code is never written into the page (the "Open SneakySwing" control
+ * is a button, not a link with the code in its href), so a session recording can't pick it up. A coach id is public
+ * and stays in the address, so analytics count visits per coach. Downloads per channel come from the App Store
+ * campaign token on the store link (`coach page <id>` per coach); taps are GA events with `link_kind`.
+ *
+ * Download also copies the link (utils/copyLink): a fresh install never gets the link, and the app's first screen
+ * has a Paste button that hands it on, so the friend or coach is waiting after sign-up (contract F, 2026-12-03).
  *
  * No automatic jump to `swinglens://` (unlike CoachLoginLanding): most visitors here don't have the app yet, and
  * Safari answers a custom-scheme jump without the app with an error alert.
@@ -30,13 +35,13 @@ declare global {
 const COPY: Record<Kind, { title: string; body: string; campaign: string; pageTitle: string }> = {
   friend: {
     title: 'Add your friend on SneakySwing',
-    body: 'Get the app, then open this link again or scan their code to add them as a friend.',
+    body: 'Tap Download and we’ll copy this link for you. After installing, open SneakySwing and tap Paste on the first screen to add your friend.',
     campaign: 'perflection.ai%20friend%20page',
     pageTitle: 'Add a friend | SneakySwing',
   },
   coach: {
     title: 'See this coach on SneakySwing',
-    body: 'Get the app to see this coach’s page, send a swing for review or ask to join their students.',
+    body: 'Tap Download and we’ll copy this link for you. After installing, open SneakySwing and tap Paste on the first screen to see this coach’s page, send a swing for review or ask to join their students.',
     campaign: 'perflection.ai%20coach%20page',
     pageTitle: 'Coach page | SneakySwing',
   },
@@ -77,7 +82,10 @@ export const CommunityLinkLanding: React.FC<{ kind: Kind }> = ({ kind }) => {
   const value = readValue(kind);
   const valid = VALID[kind].test(value);
   const copy = COPY[kind];
-  const storeUrl = `https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=${copy.campaign}&mt=8`;
+  // A coach's page counts installs per coach (App Store Connect › campaigns); a friend code never leaves the page.
+  const campaign = kind === 'coach' && valid ? `coach%20page%20${value}` : copy.campaign;
+  const storeUrl = `https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=${campaign}&mt=8`;
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     document.title = copy.pageTitle;
@@ -104,10 +112,16 @@ export const CommunityLinkLanding: React.FC<{ kind: Kind }> = ({ kind }) => {
           className="block rounded-xl bg-emerald-700 p-4 text-white"
           href={storeUrl}
           referrerPolicy="no-referrer"
-          onClick={() => track('community_app_store_click', kind)}
+          onClick={() => {
+            track('community_app_store_click', kind);
+            if (valid) setCopied(copyLinkForApp(appLinkFor(`/${kind}/${encodeURIComponent(value)}`)));
+          }}
         >
           Download on the App Store
         </a>
+        {copied && (
+          <p className="text-sm text-gray-600">Link copied. After installing, open SneakySwing and tap Paste.</p>
+        )}
         {valid && (
           <button type="button" className="block w-full underline" onClick={openApp}>
             Already have the app? Open SneakySwing

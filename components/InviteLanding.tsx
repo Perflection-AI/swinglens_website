@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { StoreLink } from './StoreLink';
+import { appLinkFor, copyLinkForApp } from '../utils/copyLink';
 
 // Invite landing — reached ONLY by users without the app installed.
 // (Installed users are intercepted by iOS Universal Link and never hit this page.)
@@ -17,6 +18,10 @@ import { StoreLink } from './StoreLink';
 // mobile in-app-browser only.
 //
 // See docs/Franklin_doc/0726_Invite_Sharing.html §C (Website track).
+//
+// Download also copies this link (SneakySwing 261203, contract F): a fresh App Store install never gets the link,
+// and the app's first screen has a Paste button that hands it to the same landing a tapped link reaches, so the
+// student sees the coach's invitation card right after sign-up (the 1.0.22 (239) "no Do you have a coach?" path).
 
 const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20invite%20page&mt=8';
 
@@ -24,8 +29,12 @@ const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=12
 const IN_APP_BROWSER_RE =
   /MicroMessenger|FBAN|FBAV|Instagram|Line\/|QQ\/|QZone|WeiBo|Snapchat|linkedinapp|Twitter|Telegram|; wv\)/i;
 
+// Only a link with a code in it is worth copying.
+const hasInviteCode = (): boolean => /^\/invite\/[^/]+/.test(window.location.pathname);
+
 export const InviteLanding: React.FC = () => {
   const [showInAppHint, setShowInAppHint] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (typeof navigator === 'undefined') return;
@@ -109,12 +118,18 @@ export const InviteLanding: React.FC = () => {
       </h1>
 
       <p className="max-w-md mb-8" style={{ fontSize: '15px', color: '#4E4E4E', lineHeight: 1.6 }}>
-        Your coach is waiting. Download the app, open this link again from your phone camera,
-        and you&apos;ll be paired up in one tap.
+        Your coach is waiting. Tap Download and we&apos;ll copy this link for you. After installing,
+        open SneakySwing and tap Paste on the first screen, then sign up: your coach is one tap away.
+        (Opening this link again from your phone camera works too.)
       </p>
 
       <StoreLink
         href={APP_STORE_URL}
+        onClick={() => {
+          if (hasInviteCode()) {
+            setCopied(copyLinkForApp(appLinkFor(window.location.pathname, window.location.search)));
+          }
+        }}
         className="inline-flex items-center gap-2 font-semibold text-white rounded-xl transition hover:brightness-110"
         style={{
           background: '#719241',
@@ -126,6 +141,12 @@ export const InviteLanding: React.FC = () => {
       >
         Download on the App Store
       </StoreLink>
+
+      {copied && (
+        <p className="mt-4" style={{ fontSize: '13px', color: '#4E4E4E' }}>
+          Link copied. After installing, open SneakySwing and tap Paste.
+        </p>
+      )}
 
       <p className="mt-10" style={{ fontSize: '12px', color: '#828282' }}>
         Already installed? Open it from your home screen.
