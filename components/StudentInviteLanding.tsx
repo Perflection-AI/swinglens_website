@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { envQuery, fetchShared, linkEnv, PublicFeedback } from '../utils/shareApi';
 import { WeChatOpenInBrowser } from './WeChatOpenInBrowser';
+import { StoreLink } from './StoreLink';
+import { appStoreUrl, copyForApp } from '../utils/appHandoff';
 
 /** An email preview never redeems a login token or accepts a coaching relationship. */
 
@@ -58,9 +60,10 @@ export const StudentInviteLanding: React.FC = () => {
   const coach = params.get('coach')?.trim().slice(0, 60);
   const valid = /^[1-9][0-9]*$/.test(id) && /^[1-9][0-9]*$/.test(revision)
     && (token === null || /^[a-f0-9]{32}$/i.test(token));
-  const query = new URLSearchParams({ revision });
-  if (token) query.set('token', token);
-  const appLink = `swinglens://student-invite/${id}?${query}`;
+  // No `swinglens://` link: without the app installed iOS shows "…couldn't be opened" (Build 251).
+  // The button copies this page's link and opens the App Store ("Get" or "Open"); the app picks the
+  // link up from the clipboard after install / on open. See utils/appHandoff.ts.
+  const storeUrl = appStoreUrl('web_student_invite');
 
   const [cards, setCards] = useState<Card[]>([]);
   useEffect(() => {
@@ -79,15 +82,16 @@ export const StudentInviteLanding: React.FC = () => {
       {linkEnv() !== 'prod' && <p className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-amber-100 text-amber-800">
         {linkEnv() === 'test' ? 'Test environment' : 'Non-production link'}
       </p>}
-      <p>{valid ? 'Open the app, then choose whether to accept or decline your coach’s invitation.' : 'This invitation link is incomplete. Sign in to the app and open Coach invitations.'}</p>
+      <p>{valid ? 'Get the app, then accept your coach’s invitation — you are connected right away, no approval needed.' : 'This invitation link is incomplete. Sign in to the app and open Coach invitations.'}</p>
       {cards.length > 0 && <div className="space-y-4">
         <p className="text-sm text-gray-500">{coach ? `Coach ${coach} has` : 'Your coach has'} already put {cards.length === 1 ? 'this' : `these ${cards.length}`} aside for you:</p>
         <div className="grid grid-cols-2 gap-3">{cards.map((card) => <PreviewCard key={card.token} {...card} />)}</div>
         <p className="text-sm text-gray-500">Accept in the app to watch them.</p>
       </div>}
-      {valid && <a className="block rounded-xl bg-emerald-700 p-4 text-white" href={appLink}>Review in the app</a>}
-      <p>Signing in does not accept the invitation. You can also sign in normally or register with the invited email, then open Coach invitations.</p>
-      <a className="block underline" href="https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20invite%20page&mt=8" referrerPolicy="no-referrer">Download on the App Store</a>
+      {valid && <StoreLink className="block rounded-xl bg-emerald-700 p-4 text-white" href={storeUrl} onClick={() => copyForApp()}>Review in the app</StoreLink>}
+      {!valid && <StoreLink className="block underline" href={storeUrl}>Download on the App Store</StoreLink>}
+      <p className="text-sm text-gray-500">New to SneakySwing? The App Store shows <strong>Get</strong>: install, open the app, and your invitation is waiting. Already have it? The App Store shows <strong>Open</strong>.</p>
+      <p className="text-sm text-gray-500">Signing in does not accept the invitation. You can also sign in with the invited email, then open Coach invitations.</p>
     </section>
   </main>;
 };
