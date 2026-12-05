@@ -8,6 +8,8 @@
         const isLegalPage =
           normalizedPath === '/privacy' ||
           normalizedPath === '/terms' ||
+          normalizedPath === '/legal/privacy' ||
+          normalizedPath === '/legal/terms' ||
           normalizedPath === '/swinglens_website/privacy' ||
           normalizedPath === '/swinglens_website/terms';
 
@@ -16,17 +18,34 @@
           return;
         }
 
+        // Link landing pages carry credentials in the URL: a one-use login token (/login/<token>),
+        // an account reservation token plus the invitee's email (/student-invite/<id>?token=&email=),
+        // a share token (/f/<token>). Google gets a path template instead of the real URL, and
+        // Clarity (session recording) does not load on them at all.
+        const landing = normalizedPath.match(/^\/(invite|f|student-invite|login)(\/|$)/);
+
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () {
           window.dataLayer.push(arguments);
         };
         window.gtag('js', new Date());
-        window.gtag('config', 'G-8YQG87KR21');
+        if (landing) {
+          const template = '/' + landing[1] + '/:id';
+          window.gtag('config', 'G-8YQG87KR21', {
+            page_location: window.location.origin + template,
+            page_path: template,
+            link_type: landing[1],
+          });
+        } else {
+          window.gtag('config', 'G-8YQG87KR21');
+        }
 
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-8YQG87KR21';
         document.head.appendChild(script);
+
+        if (landing) return;
 
         (function (c, l, a, r, i, t, y) {
           c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };

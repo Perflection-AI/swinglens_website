@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { StoreLink } from './StoreLink';
+import { appStoreUrl, copyForApp } from '../utils/appHandoff';
 
-// Invite landing — reached ONLY by users without the app installed.
-// (Installed users are intercepted by iOS Universal Link and never hit this page.)
+// Invite landing — reached by users without the app installed, and by installed users whose
+// Universal Link did not fire (in-app browsers, "open in Safari" choices).
 //
 // Design choice: identical for everyone. No per-code content, no header sniffing,
-// no backend call. The <code> in the URL exists only so iOS can match the Universal
-// Link path; on the web we ignore it and just show a download page.
+// no backend call. The button copies this page's link and opens the App Store, which shows
+// "Get" or "Open"; the app reads the link from the clipboard after sign-up (or on open) and
+// shows the coach's invite with the code prefilled (utils/appHandoff.ts, Build 251).
 // Validation of the code happens later, in-app, via the existing bindByFixedCode API.
 //
 // EXCEPTION: when the link is opened inside an in-app/social webview (WeChat,
@@ -18,7 +20,7 @@ import { StoreLink } from './StoreLink';
 //
 // See docs/Franklin_doc/0726_Invite_Sharing.html §C (Website track).
 
-const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20invite%20page&mt=8';
+const APP_STORE_URL = appStoreUrl('web_invite');
 
 // User-agent signatures of in-app / social webviews that swallow Universal Links.
 const IN_APP_BROWSER_RE =
@@ -109,12 +111,13 @@ export const InviteLanding: React.FC = () => {
       </h1>
 
       <p className="max-w-md mb-8" style={{ fontSize: '15px', color: '#4E4E4E', lineHeight: 1.6 }}>
-        Your coach is waiting. Download the app, open this link again from your phone camera,
-        and you&apos;ll be paired up in one tap.
+        Your coach is waiting. Get the app and sign up: your coach&apos;s invite code is filled in
+        for you, and your coach approves the request.
       </p>
 
       <StoreLink
         href={APP_STORE_URL}
+        onClick={() => copyForApp()}
         className="inline-flex items-center gap-2 font-semibold text-white rounded-xl transition hover:brightness-110"
         style={{
           background: '#719241',
@@ -128,7 +131,7 @@ export const InviteLanding: React.FC = () => {
       </StoreLink>
 
       <p className="mt-10" style={{ fontSize: '12px', color: '#828282' }}>
-        Already installed? Open it from your home screen.
+        Already installed? Tap the button anyway: the App Store shows <strong>Open</strong>.
       </p>
     </div>
   );

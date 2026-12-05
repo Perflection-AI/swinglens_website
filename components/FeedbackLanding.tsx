@@ -2,14 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { StoreLink } from './StoreLink';
 import { WeChatOpenInBrowser } from './WeChatOpenInBrowser';
 import { fetchShared, linkEnv, PublicFeedback } from '../utils/shareApi';
+import { appStoreUrl, copyForApp } from '../utils/appHandoff';
 
 // Feedback share landing — /f/{token} (0905 "Feedback Web Share Landing").
 //
 // A coach shares a feedback link (Instagram bio/DM, email, iMessage). The student
 // opens it here, reads the coach's note, and is funneled into the app:
-//  - installed → the "Open in SneakySwing" button fires the Universal Link
-//    (path is registered in apple-app-site-association as /f/*, mirroring /invite/*)
-//  - not installed → App Store badge.
+//  - "Open in SneakySwing" copies this link and opens the App Store ("Get" or "Open"); the app
+//    picks the link up from the clipboard after sign-up / on open and claims it — the coach's
+//    prefilled invite card, connected at once (utils/appHandoff.ts, Build 251). It used to fire
+//    `swinglens://f/…`, which errors out when the app is not installed.
 //
 // Data comes from the backend public endpoint GET {api}/api/public/feedback/{token}.
 // The token is an unguessable 32-hex credential minted per feedback; the endpoint is
@@ -21,7 +23,7 @@ import { fetchShared, linkEnv, PublicFeedback } from '../utils/shareApi';
 //
 // Local/dev override: append ?api=http://192.168.1.107:7891 to hit a local backend.
 
-const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20feedback%20page&mt=8';
+const APP_STORE_URL = appStoreUrl('web_feedback');
 
 type LoadState =
   | { phase: 'loading' }
@@ -31,23 +33,6 @@ type LoadState =
 const extractToken = (): string | null => {
   const match = window.location.pathname.match(/\/f\/([A-Za-z0-9]{8,64})/);
   return match ? match[1] : null;
-};
-
-const isIOS = (): boolean =>
-  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-  // iPadOS 13+ reports itself as a Mac; the touch points give it away.
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-/** Where "Open in SneakySwing" should point. See the comment at the button. */
-const openInAppHref = (): string => {
-  const token = extractToken();
-  if (!isIOS() || !token) return window.location.href;
-  // Carry the environment across into the app. Without it the app would look this token up on
-  // whatever backend it happens to be pointed at, and a test link opened by a prod build would
-  // read as "feedback not found" instead of "this is a test link".
-  const env = linkEnv();
-  const suffix = env === 'prod' ? '' : `?env=${encodeURIComponent(env)}`;
-  return `swinglens://f/${token}${suffix}`;
 };
 
 export const FeedbackLanding: React.FC = () => {
@@ -160,16 +145,12 @@ export const FeedbackLanding: React.FC = () => {
                 : ''}
             </p>
 
-            {/* The app stashes this link while logged out and claims it right after sign-up, but
-                only if the link reaches the app: a fresh App Store install starts without it, so
-                the student has to come back here and tap Open once more. Entering the invite code
-                alone connects the coach without claiming this item. */}
             <div className="w-full text-left text-sm text-gray-700 bg-white/70 rounded-2xl px-5 py-4 mb-6">
               <p className="font-semibold text-gray-900 mb-2">No account yet?</p>
               <ol className="list-decimal pl-5 space-y-1">
-                <li>Download SneakySwing from the App Store.</li>
-                <li>Come back to this page and tap <strong>Open in SneakySwing</strong>.</li>
-                <li>Sign up in the app. This {state.feedback.videoId ? 'video' : 'feedback'} is added to your account right after.</li>
+                <li>Tap <strong>Open in SneakySwing</strong>. The App Store shows <strong>Get</strong> (or <strong>Open</strong> if you already have the app).</li>
+                <li>Open the app and sign up.</li>
+                <li>Confirm your coach's invite. You're connected right away and this {state.feedback.videoId ? 'video' : 'feedback'} is in your account.</li>
               </ol>
               <p className="text-xs text-gray-500 mt-2">
                 Opened in WeChat? Choose "Open in Safari" from the ··· menu first.
@@ -179,20 +160,9 @@ export const FeedbackLanding: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-col items-center gap-4">
-              {/* On iOS the custom scheme is what actually opens the app: a Universal Link
-                  does NOT fire when it points at the page the user is already on, so the old
-                  same-URL <a> just reloaded. Everywhere else (desktop, Android) there is no app
-                  to open, so keep the https URL — and keep the query string with it, otherwise
-                  a non-prod ?api= override is dropped and the reload asks prod for a token
-                  that only exists on test. */}
-              <a
-                href={openInAppHref()}
-                className="px-8 py-3 rounded-full bg-emerald-700 text-white font-semibold shadow-md"
-              >
-                Open in SneakySwing
-              </a>
               <StoreLink
                 href={APP_STORE_URL}
+                onClick={() => copyForApp()}
                 className="inline-flex items-center gap-2 font-semibold text-white rounded-xl transition hover:brightness-110"
                 style={{
                   background: '#719241',
@@ -202,7 +172,7 @@ export const FeedbackLanding: React.FC = () => {
                   boxShadow: '0 8px 24px -8px rgba(113,146,65,0.6)',
                 }}
               >
-                Download on the App Store
+                Open in SneakySwing
               </StoreLink>
               <p className="text-xs text-gray-400 max-w-xs">
                 {state.feedback.videoId
