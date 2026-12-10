@@ -1,18 +1,28 @@
 import type { CaptureResult, PostHog } from 'posthog-js';
 import { linkPageTemplate, linkPageType, scrubLinkUrls } from './linkPages';
+import { linkEnv } from './shareApi';
 
 /**
  * PostHog on the website: loaded only after the visitor accepts cookies (utils/consent.ts), and
- * only as an event counter. No session recording, surveys, feature flags or extra scripts; no
- * person profiles for anonymous visitors. Web events carry `$lib = web`, which tells them apart
- * from the app's events.
+ * only for the app funnel. The web sends two events and nothing else: `$pageview` and
+ * `[Web] App Store Tapped` (utils/analytics.ts). No autocapture, page-leave, session recording,
+ * surveys, feature flags or extra scripts; no person profiles for anonymous visitors. Google
+ * Analytics and Clarity cover how the site itself is used.
  *
- * On link pages (utils/linkPages.ts) there is no autocapture, and every URL an event carries
- * becomes the page's template (`/invite/:id`) before it leaves the browser.
+ * It sends to the app's own PostHog projects, so the web step sits next to the app's events in one
+ * funnel: SneakySwing (prod) by default, SneakySwingTest when the page was opened from a test or
+ * LAN link (`?env=test`, `?api=`; see utils/shareApi.ts), the same split as the app's builds. Web
+ * events carry `$lib = web`, which tells them apart from the app's, and `link_env`
+ * (`prod` / `test` / `custom`, or `local` off perflection.ai).
+ *
+ * Every URL an event carries has link-page paths replaced by their template (`/invite/:id`) before
+ * it leaves the browser (utils/linkPages.ts).
  */
 
-// The project API key is PostHog's public, write-only client key. Empty: PostHog stays off.
-const POSTHOG_PROJECT_KEY = '';
+// The app's project API keys (SwingLens PostHogTracker.swift: prodProjectKey, testProjectKey).
+// PostHog project API keys are public, send-only client keys.
+const PROD_PROJECT_KEY = 'phc_DpZ1xlpUbkuzu97JWiYOxTH4z7rD3l5uRe4Ox6d2RW0'; // SneakySwing
+const TEST_PROJECT_KEY = 'phc_tlQNR1vUDvFoUj2UOQaV6jbgWZ5x3QcXcDHa2I9JwbZ'; // SneakySwingTest
 const POSTHOG_HOST = 'https://us.i.posthog.com';
 // The real key only counts the real site, not dev servers or previews.
 const SITE_HOSTS = ['perflection.ai', 'www.perflection.ai'];
@@ -24,7 +34,8 @@ const ENV_HOST = import.meta.env.VITE_POSTHOG_HOST as string | undefined;
 
 const projectKey = (): string | null => {
   if (ENV_KEY) return ENV_KEY;
-  return POSTHOG_PROJECT_KEY && SITE_HOSTS.includes(window.location.hostname) ? POSTHOG_PROJECT_KEY : null;
+  if (!SITE_HOSTS.includes(window.location.hostname)) return null;
+  return linkEnv() === 'prod' ? PROD_PROJECT_KEY : TEST_PROJECT_KEY;
 };
 
 const scrub = (value: unknown): unknown => {
@@ -36,10 +47,14 @@ const scrub = (value: unknown): unknown => {
   return value;
 };
 
+/** Which traffic this page view is: per event, because only link-page URLs carry `?env=`. */
+const webEnv = (): string => (SITE_HOSTS.includes(window.location.hostname) ? linkEnv() : 'local');
+
 /** Every event, on every page: no link-page URL leaves the browser, whatever property holds it. */
 const beforeSend = (event: CaptureResult | null): CaptureResult | null => {
   if (!event) return null;
   event.properties = scrub(event.properties) as CaptureResult['properties'];
+  event.properties.link_env = webEnv();
   if (event.$set) event.$set = scrub(event.$set) as CaptureResult['$set'];
   if (event.$set_once) event.$set_once = scrub(event.$set_once) as CaptureResult['$set_once'];
   const linkType = linkPageType();
@@ -66,7 +81,6 @@ export const loadPostHog = (): Promise<void> => {
   if (loading) return loading;
   const key = projectKey();
   if (!key) return Promise.resolve();
-  const onLinkPage = linkPageType() !== null;
 
   loading = import('posthog-js')
     .then(({ default: posthog }) => {
@@ -76,7 +90,9 @@ export const loadPostHog = (): Promise<void> => {
         person_profiles: 'identified_only',
         persistence: 'localStorage',
         capture_pageview: 'history_change',
-        autocapture: !onLinkPage,
+        capture_pageleave: false,
+        autocapture: false,
+        rageclick: false,
         capture_dead_clicks: false,
         capture_heatmaps: false,
         capture_performance: false,

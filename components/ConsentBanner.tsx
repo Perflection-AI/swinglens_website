@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   analyticsDisabledHere,
   ConsentChoice,
@@ -12,10 +12,30 @@ import { getPath } from '../utils/paths';
  * The cookie choice (utils/consent.ts). Shows on a first visit, and again from the footer's
  * "Cookie settings". Accept and Decline are the same size, side by side, one tap each; nothing
  * optional runs until Accept. Legal pages never open it on their own: they load no analytics.
+ *
+ * While it is open the page gets the banner's height as bottom padding, so nothing at the bottom
+ * of a page (the /f/ page's "Open in SneakySwing") is stuck under it. It sits below WeChat's
+ * "open in Safari" cover (WeChatOpenInBrowser, z-[2000]) and above the promo strip (z-[1500]).
  */
 export const ConsentBanner: React.FC = () => {
   const [current, setCurrent] = useState<ConsentChoice | null>(() => readConsent());
   const [open, setOpen] = useState(() => readConsent() === null && !analyticsDisabledHere());
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!open || !box) return;
+    const pad = () => {
+      document.body.style.paddingBottom = `${box.offsetHeight + 24}px`;
+    };
+    pad();
+    const observer = new ResizeObserver(pad);
+    observer.observe(box);
+    return () => {
+      observer.disconnect();
+      document.body.style.paddingBottom = '';
+    };
+  }, [open]);
 
   useEffect(
     () =>
@@ -40,7 +60,8 @@ export const ConsentBanner: React.FC = () => {
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-text"
-      className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[400px] z-[2000]"
+      ref={boxRef}
+      className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[400px] z-[1900]"
     >
       <div className="bg-white rounded-2xl border border-ink/10 shadow-soft-xl p-4 sm:p-5 text-left">
         <p id="cookie-banner-title" className="font-display font-bold text-ink text-[14px] sm:text-[15px] mb-1">

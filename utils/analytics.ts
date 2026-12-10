@@ -11,13 +11,19 @@ import { captureWebEvent } from './posthog';
  * cookieless Consent Mode ping, and PostHog gets nothing.
  */
 export const trackAppStoreTap = (href: string): void => {
-  let ct: string | null = null;
+  // Counting must never get in the way of the tap itself: the link copy and the App Store hand-off
+  // (utils/appHandoff.ts, StoreLink's in-app-browser escape) run whatever happens here.
   try {
-    ct = new URL(href).searchParams.get('ct');
+    let ct: string | null = null;
+    try {
+      ct = new URL(href).searchParams.get('ct');
+    } catch {
+      ct = null;
+    }
+    const properties = { link_type: linkPageType() ?? 'none', ct };
+    window.gtag?.('event', 'app_store_tap', properties);
+    captureWebEvent('[Web] App Store Tapped', properties);
   } catch {
-    ct = null;
+    // Analytics failed; the visitor still gets the App Store.
   }
-  const properties = { link_type: linkPageType() ?? 'none', ct };
-  window.gtag?.('event', 'app_store_tap', properties);
-  captureWebEvent('[Web] App Store Tapped', properties);
 };
