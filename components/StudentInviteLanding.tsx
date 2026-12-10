@@ -90,7 +90,8 @@ export const StudentInviteLanding: React.FC = () => {
       </div>}
       {valid && <StoreLink className="block rounded-xl bg-emerald-700 p-4 text-white" href={storeUrl} onClick={() => copyForApp()}>Review in the app</StoreLink>}
       {!valid && <StoreLink className="block underline" href={storeUrl}>Download on the App Store</StoreLink>}
-      <p className="text-sm text-gray-500">New to SneakySwing? The App Store shows <strong>Get</strong>: install, open the app, and your invitation is waiting. Already have it? The App Store shows <strong>Open</strong>.</p>
+      {/* Installing can lose the hand-off; the email's button then opens the installed app (Zack 2026-12-10). */}
+      <p className="text-sm text-gray-500">New to SneakySwing? The App Store shows <strong>Get</strong>: install, open the app, and your invitation is waiting. If it isn’t, go back to the email and tap <strong>Review invitation</strong> again. Already have it? The App Store shows <strong>Open</strong>.</p>
       <p className="text-sm text-gray-500">Signing in does not accept the invitation. You can also sign in with the invited email, then open Coach invitations.</p>
     </section>
   </main>;
