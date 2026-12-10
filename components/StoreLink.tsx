@@ -8,6 +8,7 @@ import {
   isInAppBrowser,
   getInAppBrowserName,
 } from '../utils/inAppBrowser';
+import { trackAppStoreTap } from '../utils/analytics';
 
 interface StoreLinkProps {
   href: string;
@@ -45,6 +46,7 @@ export const StoreLink: React.FC<StoreLinkProps> = ({ href, className, style, ch
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
+    trackAppStoreTap(href);
 
     if (!isInAppBrowser()) return;
 

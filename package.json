@@ -16,6 +16,7 @@
     "@google/genai": "^1.31.0",
     "@paper-design/shaders-react": "^0.0.76",
     "lucide-react": "^0.555.0",
+    "posthog-js": "1.457.11",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
     "recharts": "^3.8.1"
