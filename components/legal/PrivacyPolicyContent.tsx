@@ -404,7 +404,9 @@ export const PrivacyPolicyContent: React.FC = () => {
         <p className="text-subtle">
           Match messages stay after a match ends (when either of you removes or blocks the other), so
           we can review reports. Neither of you can send new messages in that chat. We keep reports,
-          with the copy of the reported card, to enforce our Terms and keep Match safe.
+          with the copy of the reported card, to enforce our Terms and keep Match safe. If you delete
+          your account, your Match card is taken down and your matches end, so other golfers no longer
+          see you.
         </p>
       </section>
 
