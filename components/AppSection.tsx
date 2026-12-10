@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DownloadCTA } from './DownloadCTA';
-import { getBasePath } from '../utils/paths';
+import { getBasePath, getPath } from '../utils/paths';
+
+const DEMO_VIDEO_ID = '63C_tx5tPwo';
 
 const navigateTo = (path: string) => {
   const base = getBasePath();
@@ -11,6 +13,11 @@ const navigateTo = (path: string) => {
 };
 
 export const AppSection: React.FC = () => {
+  // The YouTube player sets YouTube's cookies as soon as it loads, before anyone has answered the
+  // cookie banner. So the page shows the video's poster (served from this site) and loads the player
+  // only when the visitor taps play, from YouTube's privacy-enhanced domain.
+  const [playing, setPlaying] = useState(false);
+
   return (
     <section className="relative overflow-hidden bg-paper py-16 sm:py-24">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,13 +29,38 @@ export const AppSection: React.FC = () => {
               className="relative rounded-3xl overflow-hidden shadow-soft-xl bg-green-dark"
               style={{ aspectRatio: '16/9' }}
             >
-              <iframe
-                src="https://www.youtube.com/embed/63C_tx5tPwo"
-                title="Sneaky Academy — SneakySwing Demo"
-                className="absolute inset-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+              {playing ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0`}
+                  title="Sneaky Academy — SneakySwing Demo"
+                  className="absolute inset-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  aria-label="Play the SneakySwing demo video (plays from YouTube)"
+                  className="group absolute inset-0 w-full h-full"
+                >
+                  <img
+                    src={getPath('assets/demo-video-poster.webp')}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <span className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-200" />
+                  <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 shadow-soft-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+                    <svg className="w-7 h-7 sm:w-8 sm:h-8 ml-1 text-green" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+                    </svg>
+                  </span>
+                  <span className="absolute bottom-3 right-4 text-[11px] font-semibold text-white/90 drop-shadow">
+                    Plays from YouTube
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 
