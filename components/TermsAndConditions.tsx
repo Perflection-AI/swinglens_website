@@ -17,7 +17,7 @@ export const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({ variant 
       eyebrow="SneakySwing App Legal Page"
       title="Terms and Conditions"
       lastUpdated="December 10, 2026"
-      summary="These Terms and Conditions govern the SneakySwing iOS app offered by Perflection.AI, Inc. They are written for the app only and do not include unrelated website marketplace, community, advertising, or shipping terms."
+      summary="These Terms and Conditions govern the SneakySwing iOS app offered by Perflection.AI, Inc. They are written for the app only and do not include unrelated website marketplace, advertising, or shipping terms."
       backLink={variant === 'website' ? { href: '/', label: 'Back to Home' } : undefined}
     >
       <TermsAndConditionsContent />

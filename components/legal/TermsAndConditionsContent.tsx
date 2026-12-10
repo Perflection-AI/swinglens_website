@@ -14,7 +14,7 @@ export const TermsAndConditionsContent: React.FC = () => {
         <p className="text-subtle">
           The App is intended for users who are at least 13 years old. If you are under the age of
           majority where you live, you may use the App only with permission and supervision from a
-          parent or guardian.
+          parent or guardian. Match is only for users 18 and older (see Section 5).
         </p>
       </section>
 
@@ -43,8 +43,8 @@ export const TermsAndConditionsContent: React.FC = () => {
         <h2 className="text-2xl font-display font-bold text-ink">3. App Features and AI Analysis</h2>
         <p className="text-subtle">
           SneakySwing helps users record or upload golf swing videos, generate motion and pose
-          analysis, receive AI-assisted swing feedback, chat with an AI coach, and share reports with
-          coaches. Coaches can use the App to invite students, review their swings, and send them
+          analysis, receive AI-assisted swing feedback, chat with an AI coach, share reports with
+          coaches, and find golf friends nearby with Match. Coaches can use the App to invite students, review their swings, and send them
           videos and feedback.
         </p>
         <p className="text-subtle">
@@ -98,9 +98,62 @@ export const TermsAndConditionsContent: React.FC = () => {
         </p>
       </section>
 
+      <section id="match" className="mb-8">
+        <h2 className="text-2xl font-display font-bold text-ink">5. Match and Community Rules</h2>
+        <p className="text-subtle">
+          Match helps golfers find golf friends nearby. It is for golfer accounts only, and you must
+          be 18 or older to use it. By creating a Match card, you confirm that you are at least 18.
+          Match is for meeting people to play and practice golf with. It is not a dating service.
+        </p>
+        <p className="text-subtle">
+          We do not tolerate objectionable content or abusive users. In Match, and anywhere else in
+          the App where you post content or send messages, you may not:
+        </p>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>Harass, bully, threaten, or intimidate anyone.</li>
+          <li>Post or send sexual content or nudity, hate speech, or violent or graphic content.</li>
+          <li>Scam anyone, ask for money, or advertise or sell anything.</li>
+          <li>
+            Pretend to be someone else, use a swing video that is not yours, or create a fake
+            profile.
+          </li>
+          <li>Share someone else&apos;s personal information without their permission.</li>
+          <li>
+            Contact someone who has blocked you or removed you as a match, including from another
+            account.
+          </li>
+        </ul>
+        <p className="text-subtle">
+          You can report or block another golfer from their card or from your chat. The golfer you
+          report is not told who reported them. Blocking hides you from each other in Match for good
+          and ends any match between you.
+        </p>
+        <p className="text-subtle">
+          We review reports and act on them within 24 hours. We may remove content, end matches,
+          pause Match cards, and suspend or terminate the account of anyone who breaks these rules.
+          To review a report, we may look at the reported card and the messages in that match.
+        </p>
+        <p className="text-subtle">
+          We do not run background checks or verify who other golfers are. Use good judgment. If you
+          meet someone from Match in person, meet in a public place such as a golf course or driving
+          range, and tell a friend where you are going. You are responsible for how you deal with
+          other users, in the App and in person.
+        </p>
+        <p className="text-subtle">
+          To report something urgent, email{' '}
+          <a
+            href="mailto:operation@perflection.ai"
+            className="font-bold text-green hover:text-ink"
+          >
+            operation@perflection.ai
+          </a>
+          .
+        </p>
+      </section>
+
       <section id="purchases" className="mb-8">
         <h2 className="text-2xl font-display font-bold text-ink">
-          5. Digital Purchases, Subscriptions, and Credits
+          6. Digital Purchases, Subscriptions, and Credits
         </h2>
         <p className="text-subtle">
           The App may offer digital memberships and consumable analysis-credit packages to eligible
@@ -134,7 +187,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="coach-reviews" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">6. Paid Coach Reviews</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">7. Paid Coach Reviews</h2>
         <p className="text-subtle">
           Coaches on SneakySwing are independent golf instructors, not employees or agents of
           Perflection.AI, Inc. A coach may review your videos for free or set a price per review.
@@ -172,7 +225,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="license" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">7. App License and Intellectual Property</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">8. App License and Intellectual Property</h2>
         <p className="text-subtle">
           Subject to these terms, we grant you a limited, revocable, non-exclusive,
           non-transferable license to use the App on Apple-branded devices that you own or control,
@@ -190,7 +243,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="termination" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">8. Suspension and Termination</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">9. Suspension and Termination</h2>
         <p className="text-subtle">
           We may suspend or terminate access to the App if we reasonably believe you have violated
           these terms, used the App in a harmful or unlawful way, or created risk for other users,
@@ -199,7 +252,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="disclaimer" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">9. Disclaimer of Warranties</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">10. Disclaimer of Warranties</h2>
         <p className="text-subtle">
           To the fullest extent permitted by law, the App is provided "as is" and "as available."
           We do not guarantee uninterrupted availability, error-free operation, or that the App&apos;s
@@ -208,7 +261,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="liability" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">10. Limitation of Liability</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">11. Limitation of Liability</h2>
         <p className="text-subtle">
           To the fullest extent permitted by law, Perflection.AI, Inc. and its affiliates,
           officers, employees, licensors, and service providers will not be liable for indirect,
@@ -220,7 +273,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="law" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">11. Governing Law</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">12. Governing Law</h2>
         <p className="text-subtle">
           These terms are governed by the laws of the State of Delaware, without regard to conflict
           of law principles, except where mandatory law in your jurisdiction requires otherwise.
@@ -228,7 +281,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="changes" className="mb-8">
-        <h2 className="text-2xl font-display font-bold text-ink">12. Changes to the App or Terms</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">13. Changes to the App or Terms</h2>
         <p className="text-subtle">
           We may update the App and these terms from time to time. If we make material changes, we
           will post the updated terms and revise the "Last updated" date above.
@@ -236,7 +289,7 @@ export const TermsAndConditionsContent: React.FC = () => {
       </section>
 
       <section id="contact">
-        <h2 className="text-2xl font-display font-bold text-ink">13. Contact</h2>
+        <h2 className="text-2xl font-display font-bold text-ink">14. Contact</h2>
         <p className="text-subtle">
           Questions about these terms can be sent to{' '}
           <a
