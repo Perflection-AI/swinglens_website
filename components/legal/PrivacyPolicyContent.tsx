@@ -92,8 +92,10 @@ export const PrivacyPolicyContent: React.FC = () => {
           </li>
           <li>
             If that address has no SneakySwing account, we set aside an account for it and email a
-            one-time sign-in link and a starting password, so the person can join from the email. The
-            account is created only if the link is used, and the link expires after 7 days.
+            sign-in link and a starting password, so the person can join from the email. Every later
+            invitation to that address repeats the same link and password. The account is created only
+            if the person uses the link or signs in with that password, and both stop working 7 days
+            after the latest invitation email.
           </li>
           <li>
             A coach can save a nickname and a contact phone number for each of their students. These
