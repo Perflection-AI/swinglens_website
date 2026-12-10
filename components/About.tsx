@@ -4,6 +4,7 @@ import { getPath } from '../utils/paths';
 import { Reveal } from './Reveal';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { EmbedOnTap } from './EmbedOnTap';
 
 const DiscordIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -15,6 +16,53 @@ const INSTAGRAM_POST_URL = 'https://www.instagram.com/p/DZAob9ZRIXL/';
 const TIKTOK_VIDEO_URL = 'https://www.tiktok.com/@trysneakyswing/video/7667424688313847054';
 const TIKTOK_VIDEO_ID = '7667424688313847054';
 const LINKEDIN_ACTIVITY_URN = 'urn:li:activity:7479761182640263168';
+const POST_CARD = 'rounded-2xl border border-ink/[0.08] bg-white shadow-soft overflow-y-auto overflow-x-hidden flex justify-center';
+const POST_HEIGHT: React.CSSProperties = { height: '620px' };
+
+/** Adds a provider's embed script; `fresh` swaps in a new copy so it scans the page again. */
+const loadScript = (id: string, src: string, fresh = false) => {
+  const existing = document.getElementById(id);
+  if (existing && !fresh) return;
+  existing?.remove();
+  const script = document.createElement('script');
+  script.id = id;
+  script.src = src;
+  script.async = true;
+  document.body.appendChild(script);
+};
+
+// The posts below mount only after the visitor taps "Show the … post" (EmbedOnTap), so Instagram's and
+// TikTok's scripts load then, not with the page.
+const InstagramPost: React.FC = () => {
+  useEffect(() => {
+    const win = window as any;
+    if (win.instgrm?.Embeds) win.instgrm.Embeds.process();
+    else loadScript('instagram-embed-script', 'https://www.instagram.com/embed.js');
+  }, []);
+  return (
+    <blockquote
+      className="instagram-media"
+      data-instgrm-permalink={INSTAGRAM_POST_URL}
+      data-instgrm-version="14"
+      style={{ width: '100%', maxWidth: '400px', margin: 0 }}
+    />
+  );
+};
+
+const TikTokVideo: React.FC = () => {
+  // TikTok's script renders the blockquotes it finds when it loads, so a second visit needs a fresh copy.
+  useEffect(() => loadScript('tiktok-embed-script', 'https://www.tiktok.com/embed.js', true), []);
+  return (
+    <blockquote
+      className="tiktok-embed"
+      cite={TIKTOK_VIDEO_URL}
+      data-video-id={TIKTOK_VIDEO_ID}
+      style={{ maxWidth: '400px', minWidth: '325px', width: '100%', margin: 0 }}
+    >
+      <section />
+    </blockquote>
+  );
+};
 
 const team = [
   {
@@ -86,30 +134,6 @@ export const About: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = 'About | SneakySwing';
-  }, []);
-
-  // Load Instagram's and TikTok's official embed scripts so the
-  // .instagram-media / .tiktok-embed blockquotes below render as real posts.
-  useEffect(() => {
-    const win = window as any;
-
-    if (win.instgrm?.Embeds) {
-      win.instgrm.Embeds.process();
-    } else if (!document.getElementById('instagram-embed-script')) {
-      const script = document.createElement('script');
-      script.id = 'instagram-embed-script';
-      script.src = '//www.instagram.com/embed.js';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-
-    if (!document.getElementById('tiktok-embed-script')) {
-      const script = document.createElement('script');
-      script.id = 'tiktok-embed-script';
-      script.src = 'https://www.tiktok.com/embed.js';
-      script.async = true;
-      document.body.appendChild(script);
-    }
   }, []);
 
   return (
@@ -277,39 +301,24 @@ export const About: React.FC = () => {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
               <Reveal>
-                <div
-                  className="rounded-2xl border border-ink/[0.08] bg-white shadow-soft overflow-y-auto overflow-x-hidden flex justify-center"
-                  style={{ height: '620px' }}
-                >
-                  <blockquote
-                    className="instagram-media"
-                    data-instgrm-permalink={INSTAGRAM_POST_URL}
-                    data-instgrm-version="14"
-                    style={{ width: '100%', maxWidth: '400px', margin: 0 }}
-                  />
-                </div>
+                <EmbedOnTap provider="Instagram" title="Our latest on Instagram" href={INSTAGRAM_POST_URL} className={POST_CARD} loadedStyle={POST_HEIGHT}>
+                  <InstagramPost />
+                </EmbedOnTap>
               </Reveal>
 
               <Reveal delay={100}>
-                <div
-                  className="rounded-2xl border border-ink/[0.08] bg-white shadow-soft overflow-y-auto overflow-x-hidden flex justify-center"
-                  style={{ height: '620px' }}
-                >
-                  <blockquote
-                    className="tiktok-embed"
-                    cite={TIKTOK_VIDEO_URL}
-                    data-video-id={TIKTOK_VIDEO_ID}
-                    style={{ maxWidth: '400px', minWidth: '325px', width: '100%', margin: 0 }}
-                  >
-                    <section />
-                  </blockquote>
-                </div>
+                <EmbedOnTap provider="TikTok" title="Our latest on TikTok" href={TIKTOK_VIDEO_URL} className={POST_CARD} loadedStyle={POST_HEIGHT}>
+                  <TikTokVideo />
+                </EmbedOnTap>
               </Reveal>
 
               <Reveal delay={200}>
-                <div
-                  className="rounded-2xl border border-ink/[0.08] bg-white shadow-soft overflow-y-auto overflow-x-hidden flex justify-center"
-                  style={{ height: '620px' }}
+                <EmbedOnTap
+                  provider="LinkedIn"
+                  title="Our latest on LinkedIn"
+                  href={`https://www.linkedin.com/feed/update/${LINKEDIN_ACTIVITY_URN}/`}
+                  className={POST_CARD}
+                  loadedStyle={POST_HEIGHT}
                 >
                   <iframe
                     src={`https://www.linkedin.com/embed/feed/update/${LINKEDIN_ACTIVITY_URN}`}
@@ -319,7 +328,7 @@ export const About: React.FC = () => {
                     allowFullScreen
                     title="Sneaky Academy on LinkedIn"
                   />
-                </div>
+                </EmbedOnTap>
               </Reveal>
             </div>
 
