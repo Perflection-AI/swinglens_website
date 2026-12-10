@@ -9,8 +9,10 @@ export const PrivacyPolicyContent: React.FC = () => {
           Perflection.AI, Inc. ("we," "us," or "our") provides the SneakySwing mobile app (the
           "App"). This policy explains how we collect, use, disclose, and protect information when
           you create an account, record or upload golf swing videos, receive motion or AI analysis,
-          share reports with a coach, pay a coach for a review or receive payouts as a coach, purchase
-          digital entitlements in the App, or contact support. It also covers our website,
+          chat with the App&apos;s AI coach, use Match to meet golfers near you, connect with a coach
+          or share reports with one, invite students or send them videos and feedback as a coach,
+          pay a coach for a review or receive payouts as a coach, purchase digital entitlements in
+          the App, receive emails from us, or contact support. It also covers our website,
           perflection.ai (the &quot;Site&quot;), including the analytics described in Section 5.
         </p>
         <p className="text-subtle">
@@ -42,6 +44,22 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>Optional profile information you choose to add, such as an avatar or coach bio.</li>
         </ul>
 
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">
+          Golf profile and setup answers
+        </h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            Answers you give when you set up the App or later, such as your golf goals, your level,
+            how long you have played, how often you practice, who you play with, roughly what you
+            spend on golf each year, other sports you play, and any physical limitations you choose
+            to mention.
+          </li>
+          <li>
+            Answers you give after a report, such as how confident you feel about your swing and
+            which shots you are hitting.
+          </li>
+        </ul>
+
         <h3 className="mt-6 text-xl font-display font-bold text-ink">Swing and coaching data</h3>
         <ul className="list-disc space-y-2 pl-6 text-subtle">
           <li>Golf swing videos, thumbnails, key frames, and related uploads.</li>
@@ -52,6 +70,56 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>
             Content you intentionally share with a coach, such as reports, feedback history, and
             related media.
+          </li>
+          <li>
+            Videos, notes, and voice-over feedback a coach sends you, and messages you exchange with
+            your coach in the App.
+          </li>
+          <li>
+            Messages you send to the App&apos;s AI coach, and a short summary of your goals and
+            progress that the AI coach keeps so it can remember them in later conversations.
+          </li>
+        </ul>
+
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">
+          Information coaches give us about students
+        </h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            A coach can type a person&apos;s email address to invite them or to send them a video or
+            feedback. We store that address with the invitation and use it to send the email
+            described in Section 3.
+          </li>
+          <li>
+            If that address has no SneakySwing account, we set aside an account for it and email a
+            sign-in link and a starting password, so the person can join from the email. Every later
+            invitation to that address repeats the same link and password. The account is created only
+            if the person uses the link or signs in with that password, and both stop working 7 days
+            after the latest invitation email.
+          </li>
+          <li>
+            A coach can save a nickname and a contact phone number for each of their students. These
+            are stored with that coach&apos;s link to the student and shown to that coach.
+          </li>
+        </ul>
+
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">Match</h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            If you use Match, the swing you pick for your Match card, the town or ZIP code you type
+            as your area (we store the town&apos;s name and the rough location of its center, not
+            your address or GPS location), your level if you choose to show it, and an optional bio.
+            Your card also shows your display name.
+          </li>
+          <li>
+            Your birthday, which the App asks for only to check that you are 18 or older. We store
+            that you confirmed this and when, not the birthday itself. The App keeps it on your phone
+            so you do not have to enter it again.
+          </li>
+          <li>Which golfers you like or pass on, your matches, and the messages you send in Match.</li>
+          <li>
+            Reports and blocks you make: the reason you pick, any details you write, and a copy of
+            the reported golfer&apos;s card as it was at that moment.
           </li>
         </ul>
 
@@ -89,7 +157,8 @@ export const PrivacyPolicyContent: React.FC = () => {
           </li>
           <li>Push notification token so we can deliver service notifications.</li>
           <li>
-            Product analytics, crash reports, and support communications that help us debug and
+            Product analytics (such as which features you use and, if you tell us, how you heard
+            about SneakySwing), crash reports, and support communications that help us debug and
             improve the App.
           </li>
         </ul>
@@ -129,7 +198,21 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>To generate motion metrics and AI-powered swing analysis.</li>
           <li>To process and restore Apple In-App Purchases and keep your entitlement status in sync.</li>
           <li>To process payments to coaches, handle refunds, and keep payment records.</li>
-          <li>To send service-related push notifications and respond to support requests.</li>
+          <li>
+            To connect students and coaches: to deliver the invitations, videos, and feedback a coach
+            sends, and to show a connected coach the details described in Section 4.
+          </li>
+          <li>
+            To send service messages: push notifications, and emails such as sign-up and
+            password-reset codes, coach account notices, a coach&apos;s invitation to join them on
+            SneakySwing, and notices that a coach has shared something with you, or that you have a
+            new match or message in Match.
+          </li>
+          <li>
+            To run Match: to show your card to golfers near you and theirs to you, create matches,
+            deliver Match messages, and review reports.
+          </li>
+          <li>To respond to support requests.</li>
           <li>To detect fraud, protect the App, and troubleshoot crashes or performance issues.</li>
           <li>To understand product usage and improve App quality and user experience.</li>
           <li>
@@ -152,12 +235,25 @@ export const PrivacyPolicyContent: React.FC = () => {
             Apple push notification services.
           </li>
           <li>
-            <strong>Google:</strong> for Google Sign-In and, where used in our analysis pipeline,
-            Google Gemini or related Google Cloud AI services.
+            <strong>Google:</strong> for Google Sign-In; Google Gemini models, which help write
+            reports (and may receive a shortened copy of your swing video for this), AI coach
+            replies, summaries of coach voice-overs, and translations; Google Cloud, which runs our
+            motion-analysis models; and Google Workspace, which sends our emails.
           </li>
           <li>
-            <strong>Firebase:</strong> for mobile infrastructure such as push messaging and app
-            support services.
+            <strong>OpenAI:</strong> to write swing reports. We send still frames from your swing
+            video, motion data measured from it, and the instructions for the report.
+          </li>
+          <li>
+            <strong>Groq:</strong> to turn the spoken voice-over in a coach&apos;s video feedback into
+            text.
+          </li>
+          <li>
+            <strong>Supabase:</strong> to store and run the AI coach chat, its memory of your goals,
+            your golf profile and setup answers, and the profile view a connected coach sees.
+          </li>
+          <li>
+            <strong>Firebase:</strong> for push messaging and crash reports (Firebase Crashlytics).
           </li>
           <li>
             <strong>AWS and our backend providers:</strong> for secure storage, compute, report
@@ -185,9 +281,32 @@ export const PrivacyPolicyContent: React.FC = () => {
             or login link pages.
           </li>
           <li>
-            <strong>Coaches you choose to work with:</strong> when you explicitly share reports or
-            related content inside the App, and payment details such as the amount and date when you
-            pay them for a review.
+            <strong>Coaches you are connected with:</strong> you connect with a coach when you accept
+            their invitation, enter their coach code, ask to join them, or open their share link in
+            the App and confirm. A connected coach can see your name, display name, email address,
+            avatar, and bio; the golf profile and setup answers described in Section 2; the reports,
+            swings, and sessions you share with them; and payment details such as the amount and date
+            when you pay them for a review.
+          </li>
+          <li>
+            <strong>People a coach invites:</strong> when a coach invites you or sends you something
+            by email, the email shows the coach&apos;s name, the coach&apos;s invite code, and up to
+            three preview pictures of what they shared.
+          </li>
+          <li>
+            <strong>Anyone with a share link:</strong> a coach can create a link to a video or
+            feedback (a perflection.ai address starting with /f/). Anyone who has the link can open a
+            page that shows a still picture, the title, the first few words of the coach&apos;s note,
+            and the coach&apos;s name, and can open the link in the App to add that video or feedback
+            to their own account. Share these links only with the people you mean them for.
+          </li>
+          <li>
+            <strong>Other golfers in Match:</strong> while your Match card is on, golfers who use
+            Match within about 50 miles of your area can see your display name, the swing you picked
+            (and play it), your level if you show it, your area as you typed it with a rough distance
+            in miles, and your bio. Golfers you match with keep seeing your card while the match
+            lasts and can read the messages you send them. Other golfers never see your email address, birthday, exact location, or your other
+            swings. A golfer you report is not told who reported them.
           </li>
           <li>
             <strong>Legal and safety reasons:</strong> if required by law, court order, or to
@@ -252,8 +371,15 @@ export const PrivacyPolicyContent: React.FC = () => {
         <p className="text-subtle">
           SneakySwing includes AI-assisted analysis features. To provide those features, we may send
           the video, report context, motion data, and prompts required for the analysis workflow to
-          our backend and to our AI service providers. We use this processing to generate swing
-          feedback, summaries, and related App features, not for advertising.
+          our backend and to our AI service providers named in Section 4 (OpenAI, Google, and Groq).
+          We use this processing to generate swing feedback, summaries, and related App features, not
+          for advertising.
+        </p>
+        <p className="text-subtle">
+          When you chat with the AI coach, we keep the conversation and a short summary of your goals
+          and progress, so the AI coach can pick up where you left off. To answer you, the AI coach
+          may also read your golf profile and setup answers, your answers after reports, the swing
+          report you are asking about, and notes your coach has sent you.
         </p>
       </section>
 
@@ -271,6 +397,19 @@ export const PrivacyPolicyContent: React.FC = () => {
           necessary for security, fraud prevention, or financial recordkeeping, such as records of
           payments to coaches.
         </p>
+        <p className="text-subtle">
+          When a coach invites an email address, we keep the invitation (the address, the coach, and
+          whether it was accepted or declined) so the coach can see where it stands and so it can be
+          matched if that person signs up later. The coach can withdraw it, and the person it was
+          sent to can ask us to delete it by contacting us.
+        </p>
+        <p className="text-subtle">
+          Match messages stay after a match ends (when either of you removes or blocks the other), so
+          we can review reports. Neither of you can send new messages in that chat. We keep reports,
+          with the copy of the reported card, to enforce our Terms and keep Match safe. If you delete
+          your account, your Match card is taken down and your matches end, so other golfers no longer
+          see you.
+        </p>
       </section>
 
       <section id="choices" className="mb-8">
@@ -283,6 +422,14 @@ export const PrivacyPolicyContent: React.FC = () => {
             purchases flow when available.
           </li>
           <li>You can delete your account at any time in the App under Settings &gt; Delete Account.</li>
+          <li>
+            You can accept or decline a coach&apos;s invitation in the App. If you do not want emails
+            from a coach who invited you, contact us.
+          </li>
+          <li>
+            In Match, you can edit your card or pause it at any time so nobody sees it, remove a
+            match, and report or block another golfer.
+          </li>
           <li>
             You can turn Site analytics on or off under Cookie settings in the Site footer, send a
             Global Privacy Control signal from your browser, or use Google&apos;s Analytics opt-out
@@ -318,7 +465,8 @@ export const PrivacyPolicyContent: React.FC = () => {
         <p className="text-subtle">
           The App is not intended for children under 13. If you believe a child under 13 has
           provided personal information through the App, contact us and we will take appropriate
-          steps to investigate and remove the data where required.
+          steps to investigate and remove the data where required. Match is only for people 18 and
+          older.
         </p>
       </section>
 
