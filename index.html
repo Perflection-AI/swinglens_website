@@ -2,35 +2,65 @@
 <html lang="en">
   <head>
     <script>
+      // Analytics bootstrap. Runs before anything else on the page.
+      //
+      // One cookie choice covers Google Analytics, Microsoft Clarity and PostHog (utils/consent.ts).
+      // Here, before gtag.js loads, Google gets its Consent Mode v2 default: everything denied unless
+      // this visitor accepted on an earlier visit. Denied, gtag.js sets no cookies and sends only
+      // cookieless pings. Clarity and PostHog load later from the bundle, and only after Accept.
       (function () {
-        const path = window.location.pathname || '/';
-        const normalizedPath = path.replace(/\/+$/, '') || '/';
-        const isLegalPage =
-          normalizedPath === '/privacy' ||
-          normalizedPath === '/terms' ||
-          normalizedPath === '/legal/privacy' ||
-          normalizedPath === '/legal/terms' ||
-          normalizedPath === '/swinglens_website/privacy' ||
-          normalizedPath === '/swinglens_website/terms';
+        var path = window.location.pathname || '/';
+        var normalizedPath = path.replace(/\/+$/, '') || '/';
 
-        if (isLegalPage) {
+        // Legal pages (/privacy, /terms, /legal/...) load no analytics at all.
+        if (/^(\/swinglens_website)?\/(privacy|terms|legal)(\/|$)/.test(normalizedPath)) {
           window.__DISABLE_SITE_ANALYTICS__ = true;
           return;
         }
 
         // Link landing pages carry credentials in the URL: a one-use login token (/login/<token>),
         // an account reservation token plus the invitee's email (/student-invite/<id>?token=&email=),
-        // a share token (/f/<token>). Google gets a path template instead of the real URL, and
-        // Clarity (session recording) does not load on them at all.
-        const landing = normalizedPath.match(/^\/(invite|f|student-invite|login)(\/|$)/);
+        // a share token (/f/<token>), a coach's code (/invite/<code>). Google gets a path template
+        // instead of the real URL, and the page only ever sends its origin as a referrer, so the next
+        // page's analytics can't read the token from document.referrer either.
+        // Same pattern as utils/linkPages.ts: change both together.
+        var landing = normalizedPath.match(/^\/(invite|f|student-invite|login)(\/|$)/);
+        if (landing) {
+          var referrerPolicy = document.createElement('meta');
+          referrerPolicy.name = 'referrer';
+          referrerPolicy.content = 'strict-origin';
+          document.head.appendChild(referrerPolicy);
+        }
+
+        // Same key, lifetime and states as utils/consent.ts.
+        var granted = false;
+        try {
+          var stored = JSON.parse(window.localStorage.getItem('sl_consent_v1') || 'null');
+          granted = !!stored && stored.choice === 'granted' && typeof stored.at === 'number' &&
+            Date.now() - stored.at <= 365 * 24 * 60 * 60 * 1000;
+        } catch (e) {
+          granted = false;
+        }
+        var state = granted ? 'granted' : 'denied';
 
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () {
           window.dataLayer.push(arguments);
         };
+        window.gtag('consent', 'default', {
+          analytics_storage: state,
+          ad_storage: state,
+          ad_user_data: state,
+          ad_personalization: 'denied',
+        });
+        window.gtag('set', 'ads_data_redaction', true);
         window.gtag('js', new Date());
         if (landing) {
-          const template = '/' + landing[1] + '/:id';
+          var template = '/' + landing[1] + '/:id';
+          window.gtag('set', {
+            page_location: window.location.origin + template,
+            page_path: template,
+          });
           window.gtag('config', 'G-8YQG87KR21', {
             page_location: window.location.origin + template,
             page_path: template,
@@ -40,18 +70,10 @@
           window.gtag('config', 'G-8YQG87KR21');
         }
 
-        const script = document.createElement('script');
+        var script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-8YQG87KR21';
         document.head.appendChild(script);
-
-        if (landing) return;
-
-        (function (c, l, a, r, i, t, y) {
-          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, 'clarity', 'script', 'xxdpzczu01');
       })();
     </script>
     <meta charset="UTF-8" />

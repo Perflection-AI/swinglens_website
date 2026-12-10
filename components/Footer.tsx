@@ -2,6 +2,7 @@ import React from 'react';
 import { getPath, getBasePath } from '../utils/paths';
 import { DownloadCTA } from './DownloadCTA';
 import { StoreLink } from './StoreLink';
+import { openCookieSettings } from '../utils/consent';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20website&mt=8';
 
@@ -96,6 +97,7 @@ export const Footer: React.FC = () => {
               <ul className="space-y-3.5">
                 <li><button onClick={() => navigate('legal/privacy')} className="text-white/50 text-sm hover:text-white transition-colors duration-200">Privacy Policy</button></li>
                 <li><button onClick={() => navigate('legal/terms')} className="text-white/50 text-sm hover:text-white transition-colors duration-200">Terms &amp; Conditions</button></li>
+                <li><button onClick={openCookieSettings} className="text-white/50 text-sm hover:text-white transition-colors duration-200">Cookie settings</button></li>
               </ul>
             </div>
           </div>

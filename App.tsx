@@ -19,7 +19,10 @@ import { InviteLanding } from './components/InviteLanding';
 import { FeedbackLanding } from './components/FeedbackLanding';
 import { StudentInviteLanding } from './components/StudentInviteLanding';
 import { CoachLoginLanding } from './components/CoachLoginLanding';
+import { ConsentBanner } from './components/ConsentBanner';
 import { getPath } from './utils/paths';
+import { linkPageType } from './utils/linkPages';
+import { startConsentedAnalytics } from './utils/consent';
 
 const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -38,6 +41,11 @@ const App: React.FC = () => {
     return () => {
       window.removeEventListener('popstate', handleLocationChange);
     };
+  }, []);
+
+  // Clarity and PostHog, if this visitor accepted cookies on an earlier visit (utils/consent.ts).
+  useEffect(() => {
+    startConsentedAnalytics();
   }, []);
 
   const appPrivacyPaths = ['/privacy', getPath('privacy')];
@@ -129,10 +137,15 @@ const App: React.FC = () => {
     );
   }
 
+  // The promo banner advertises one coach's code and App Store campaign: on a link page it would
+  // pull a student away from the coach whose link they opened (utils/linkPages.ts).
+  const isLinkPage = linkPageType(currentPath) !== null;
+
   return (
     <>
-      <PromoBanner />
+      {!isLinkPage && <PromoBanner />}
       {pageContent}
+      <ConsentBanner />
     </>
   );
 };
