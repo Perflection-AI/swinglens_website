@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getBasePath, getPath } from '../utils/paths';
 import { StoreLink } from './StoreLink';
+import { websiteAppStoreUrl } from '../utils/visitSource';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20website&mt=8';
+// Tagged with where this visit came from (utils/visitSource.ts).
+const APP_STORE_URL = websiteAppStoreUrl();
 
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);

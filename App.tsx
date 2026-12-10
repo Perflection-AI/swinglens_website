@@ -43,7 +43,7 @@ const App: React.FC = () => {
     };
   }, []);
 
-  // Clarity and PostHog, if this visitor accepted cookies on an earlier visit (utils/consent.ts).
+  // PostHog and Clarity: an earlier visit's choice, or PostHog by default outside Europe (utils/consent.ts).
   useEffect(() => {
     startConsentedAnalytics();
   }, []);

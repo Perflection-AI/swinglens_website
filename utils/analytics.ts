@@ -7,8 +7,8 @@ import { captureWebEvent } from './posthog';
  * PostHog `[Web] App Store Tapped` is the invite funnel's web step: filter `link_type` to
  * invite / student-invite / f / login for the link pages ("none" elsewhere on the site), and `ct`
  * is the App Store campaign the button opens (web_invite, web_student_invite, web_feedback, …).
- * Google gets the same tap as `app_store_tap`; until the visitor accepts cookies that is a
- * cookieless Consent Mode ping, and PostHog gets nothing.
+ * Google gets the same tap as `app_store_tap`. While analytics are off (Europe before Accept, or
+ * after Decline / Opt out) that is a cookieless Consent Mode ping, and PostHog gets nothing.
  */
 export const trackAppStoreTap = (href: string): void => {
   // Counting must never get in the way of the tap itself: the link copy and the App Store hand-off

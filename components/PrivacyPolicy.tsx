@@ -16,8 +16,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ variant = 'app' })
     <LegalDocumentLayout
       eyebrow="SneakySwing App Legal Page"
       title="Privacy Policy"
-      lastUpdated="November 5, 2026"
-      summary="This Privacy Policy applies to the SneakySwing iOS app offered by Perflection.AI, Inc. and to the in-app Privacy Policy page opened from the app. It does not describe unrelated marketing-site features, ad tech, or payment methods that are not used by the app."
+      lastUpdated="December 9, 2026"
+      summary="This Privacy Policy applies to the SneakySwing iOS app offered by Perflection.AI, Inc., to the in-app Privacy Policy page opened from the app, and to the perflection.ai website, including its analytics."
       backLink={variant === 'website' ? { href: '/', label: 'Back to Home' } : undefined}
     >
       <PrivacyPolicyContent />

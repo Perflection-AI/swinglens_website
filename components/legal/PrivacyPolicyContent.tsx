@@ -10,7 +10,8 @@ export const PrivacyPolicyContent: React.FC = () => {
           "App"). This policy explains how we collect, use, disclose, and protect information when
           you create an account, record or upload golf swing videos, receive motion or AI analysis,
           share reports with a coach, pay a coach for a review or receive payouts as a coach, purchase
-          digital entitlements in the App, or contact support.
+          digital entitlements in the App, or contact support. It also covers our website,
+          perflection.ai (the &quot;Site&quot;), including the analytics described in Section 5.
         </p>
         <p className="text-subtle">
           Questions or privacy requests can be sent to{' '}
@@ -93,6 +94,24 @@ export const PrivacyPolicyContent: React.FC = () => {
           </li>
         </ul>
 
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">Website visits</h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            Pages you view, how long you stay, links and buttons you tap, how far you scroll, the site
+            or campaign that sent you (for example a search engine, a social app, or a{' '}
+            <code>utm_source</code> tag in the link), and whether you tap a download button.
+          </li>
+          <li>
+            Browser and device type, screen size, language, approximate location (country, region,
+            and city, derived from your IP address), and identifiers stored in cookies or local
+            storage that let the analytics tools recognise a returning browser.
+          </li>
+          <li>
+            With your OK, Microsoft Clarity records how you move through pages (mouse movement,
+            taps, and scrolling) as session recordings and heatmaps.
+          </li>
+        </ul>
+
         <h3 className="mt-6 text-xl font-display font-bold text-ink">Sensitive content</h3>
         <p className="text-subtle">
           Swing videos may contain your face, body movement, voice, and performance patterns.
@@ -113,6 +132,10 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>To send service-related push notifications and respond to support requests.</li>
           <li>To detect fraud, protect the App, and troubleshoot crashes or performance issues.</li>
           <li>To understand product usage and improve App quality and user experience.</li>
+          <li>
+            To understand how people find and use the Site, which sources and campaigns bring visitors
+            who download the App, and how our ads perform.
+          </li>
           <li>To comply with legal obligations and enforce our terms.</li>
         </ul>
       </section>
@@ -145,8 +168,21 @@ export const PrivacyPolicyContent: React.FC = () => {
             payouts. Stripe handles this information under its own privacy policy.
           </li>
           <li>
-            <strong>PostHog:</strong> for product analytics about App usage. We use PostHog to
-            understand feature usage and quality, not for targeted advertising.
+            <strong>PostHog:</strong> for product analytics about App and Site usage. We use PostHog
+            to understand feature usage, quality, and where visitors come from, not for targeted
+            advertising.
+          </li>
+          <li>
+            <strong>Google Analytics:</strong> for Site analytics, including Google signals, which
+            lets Google add aggregated reports such as cross-device use and demographics for visitors
+            signed in to a Google account who allow ad personalisation in their Google settings. We
+            also use it to measure how our ads perform. We do not use Site data for remarketing or
+            personalised ads.
+          </li>
+          <li>
+            <strong>Microsoft Clarity:</strong> for Site session recordings and heatmaps, only after
+            you tap OK or Accept in the Site&apos;s analytics banner. It never runs on our invite, share,
+            or login link pages.
           </li>
           <li>
             <strong>Coaches you choose to work with:</strong> when you explicitly share reports or
@@ -165,7 +201,7 @@ export const PrivacyPolicyContent: React.FC = () => {
         <p className="text-subtle">
           We do not sell personal information to data brokers. We do not share App data with data
           brokers. We do not link data collected from the App with third-party data for
-          cross-app, cross-site, or advertising purposes.
+          cross-app, cross-site, or advertising purposes. Site analytics are described in Section 5.
         </p>
       </section>
 
@@ -174,9 +210,34 @@ export const PrivacyPolicyContent: React.FC = () => {
           5. Cookies and Tracking Technologies
         </h2>
         <p className="text-subtle">
-          The Privacy Policy and Terms pages linked from the App are intended to be static legal
-          pages. When these legal pages are opened from the App, we do not use cookies, pixels,
-          Google Tag, or similar technologies on those pages for tracking purposes.
+          <strong>On the Site.</strong> We use Google Analytics and PostHog to measure visits, and
+          Microsoft Clarity for session recordings. What runs depends on where your browser says you
+          are:
+        </p>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            <strong>Europe (the EU and EEA, the United Kingdom, and Switzerland):</strong> nothing
+            optional runs until you tap Accept. If you decline, Google Analytics sets no cookies and
+            receives only cookieless counts, and PostHog and Clarity do not load.
+          </li>
+          <li>
+            <strong>Everywhere else:</strong> Google Analytics and PostHog run from your first visit,
+            and the banner tells you so. Tap Opt out to turn them off; Clarity runs only if you tap OK.
+          </li>
+          <li>
+            If your browser sends a Global Privacy Control signal, we treat it as an opt-out and
+            nothing optional runs unless you tap Accept.
+          </li>
+        </ul>
+        <p className="text-subtle">
+          You can change your choice at any time under Cookie settings in the Site footer. We keep
+          your choice in your browser for 12 months. Google Analytics keeps event-level data for 14
+          months.
+        </p>
+        <p className="text-subtle">
+          The Privacy Policy and Terms pages are static legal pages: we do not use cookies, pixels,
+          Google Tag, or similar technologies on them, whether they are opened from the App or the
+          Site.
         </p>
         <p className="text-subtle">
           The App itself may use SDK-based diagnostics and product analytics to understand crashes,
@@ -203,7 +264,8 @@ export const PrivacyPolicyContent: React.FC = () => {
         <p className="text-subtle">
           We keep information for as long as your account is active or as needed to provide the
           App, maintain entitlement records, resolve disputes, enforce agreements, and comply with
-          legal obligations. You can delete your account in the App under Settings &gt; Delete
+          legal obligations. Site analytics in Google Analytics are kept for 14 months. You can delete
+          your account in the App under Settings &gt; Delete
           Account, or by contacting us. When you delete your account, we will delete or de-identify
           your information within a reasonable period, except where retention is legally required or
           necessary for security, fraud prevention, or financial recordkeeping, such as records of
@@ -221,6 +283,11 @@ export const PrivacyPolicyContent: React.FC = () => {
             purchases flow when available.
           </li>
           <li>You can delete your account at any time in the App under Settings &gt; Delete Account.</li>
+          <li>
+            You can turn Site analytics on or off under Cookie settings in the Site footer, send a
+            Global Privacy Control signal from your browser, or use Google&apos;s Analytics opt-out
+            browser add-on. You can turn off ad personalisation in your Google account settings.
+          </li>
           <li>
             You can request access, correction, or deletion by contacting{' '}
             <a
