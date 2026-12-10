@@ -4,10 +4,15 @@
     <script>
       // Analytics bootstrap. Runs before anything else on the page.
       //
-      // One cookie choice covers Google Analytics, Microsoft Clarity and PostHog (utils/consent.ts).
-      // Here, before gtag.js loads, Google gets its Consent Mode v2 default: everything denied unless
-      // this visitor accepted on an earlier visit. Denied, gtag.js sets no cookies and sends only
-      // cookieless pings. Clarity and PostHog load later from the bundle, and only after Accept.
+      // One analytics choice covers Google Analytics, Microsoft Clarity and PostHog (utils/consent.ts).
+      // Here, before gtag.js loads, Google gets its Consent Mode v2 default:
+      //  - granted if this visitor accepted on an earlier visit, or has made no choice yet and is in
+      //    an opt-out ("notice") region: a non-European time zone and no Global Privacy Control;
+      //  - denied otherwise (European / UTC / unknown time zone, GPC, or an earlier Decline / Opt out).
+      //    Denied, gtag.js sets no cookies and sends only cookieless pings.
+      // With no choice yet, a second default keeps visitors whose IP address Google places in the
+      // EEA, the UK or Switzerland denied whatever their time zone. Clarity and PostHog load later from
+      // the bundle (PostHog by default in notice regions, Clarity only after an explicit OK/Accept).
       (function () {
         var path = window.location.pathname || '/';
         var normalizedPath = path.replace(/\/+$/, '') || '/';
@@ -32,21 +37,43 @@
           document.head.appendChild(referrerPolicy);
         }
 
-        // Same key, lifetime and states as utils/consent.ts.
-        var granted = false;
+        // Same key, lifetime, states and opt-in rule as utils/consent.ts (OPT_IN_TIME_ZONE, bannerMode).
+        var choice = null;
         try {
           var stored = JSON.parse(window.localStorage.getItem('sl_consent_v1') || 'null');
-          granted = !!stored && stored.choice === 'granted' && typeof stored.at === 'number' &&
-            Date.now() - stored.at <= 365 * 24 * 60 * 60 * 1000;
+          if (stored && (stored.choice === 'granted' || stored.choice === 'denied') &&
+            typeof stored.at === 'number' && Date.now() - stored.at <= 365 * 24 * 60 * 60 * 1000) {
+            choice = stored.choice;
+          }
         } catch (e) {
-          granted = false;
+          choice = null;
         }
-        var state = granted ? 'granted' : 'denied';
+        var zone = '';
+        try {
+          zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (e) {
+          zone = '';
+        }
+        var optIn = !zone || navigator.globalPrivacyControl === true ||
+          /^(Europe\/|Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)$|Arctic\/Longyearbyen$|Asia\/(Nicosia|Famagusta)$|Africa\/Ceuta$|America\/(Guadeloupe|Martinique|Cayenne|St_Barthelemy|Marigot)$|Indian\/(Reunion|Mayotte)$|Etc\/|UTC$|GMT$|UCT$|Universal$|Zulu$)/.test(zone);
+        var state = choice === 'granted' || (choice === null && !optIn) ? 'granted' : 'denied';
 
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () {
           window.dataLayer.push(arguments);
         };
+        if (choice === null) {
+          // EEA, UK, Switzerland by IP address: denied until the visitor chooses.
+          window.gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+              'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI',
+              'NO', 'GB', 'CH'],
+          });
+        }
         window.gtag('consent', 'default', {
           analytics_storage: state,
           ad_storage: state,

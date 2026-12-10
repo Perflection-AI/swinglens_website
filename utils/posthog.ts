@@ -1,13 +1,18 @@
 import type { CaptureResult, PostHog } from 'posthog-js';
 import { linkPageTemplate, linkPageType, scrubLinkUrls } from './linkPages';
 import { linkEnv } from './shareApi';
+import { visitSource } from './visitSource';
 
 /**
- * PostHog on the website: loaded only after the visitor accepts cookies (utils/consent.ts), and
- * only for the app funnel. The web sends two events and nothing else: `$pageview` and
- * `[Web] App Store Tapped` (utils/analytics.ts). No autocapture, page-leave, session recording,
- * surveys, feature flags or extra scripts; no person profiles for anonymous visitors. Google
- * Analytics and Clarity cover how the site itself is used.
+ * PostHog on the website: loaded when analytics are on (utils/consent.ts: by default outside Europe,
+ * after Accept in Europe), for the app funnel and for which sources bring visitors who download.
+ *
+ * Events: `$pageview`, `[Web] App Store Tapped` (utils/analytics.ts), and on the marketing pages
+ * also `$pageleave` (time on page) and `$autocapture` for clicks on links and buttons (no form
+ * fields, no copied text, no text typed anywhere). Link pages (utils/linkPages.ts) send only the
+ * first two: their URLs carry codes, tokens and names. No session recording, surveys, feature flags
+ * or extra scripts; no person profiles for anonymous visitors. Every event carries `visit_source`
+ * when the source is known (utils/visitSource.ts).
  *
  * It sends to the app's own PostHog projects, so the web step sits next to the app's events in one
  * funnel: SneakySwing (prod) by default, SneakySwingTest when the page was opened from a test or
@@ -55,6 +60,8 @@ const beforeSend = (event: CaptureResult | null): CaptureResult | null => {
   if (!event) return null;
   event.properties = scrub(event.properties) as CaptureResult['properties'];
   event.properties.link_env = webEnv();
+  const source = visitSource();
+  if (source) event.properties.visit_source = source;
   if (event.$set) event.$set = scrub(event.$set) as CaptureResult['$set'];
   if (event.$set_once) event.$set_once = scrub(event.$set_once) as CaptureResult['$set_once'];
   const linkType = linkPageType();
@@ -76,11 +83,15 @@ const send = (posthog: PostHog, event: string, properties: Record<string, unknow
   posthog.capture(event, properties, { send_instantly: true, transport: 'sendBeacon' });
 };
 
-/** After Accept. Safe to call more than once. */
+/** When analytics are on (utils/consent.ts). Safe to call more than once. */
 export const loadPostHog = (): Promise<void> => {
   if (loading) return loading;
   const key = projectKey();
   if (!key) return Promise.resolve();
+
+  // Decided once per page load: a visitor who lands on a link page keeps the minimal set for the
+  // whole visit. The ignore list also covers a link page reached later in the same visit.
+  const marketingPage = !linkPageType();
 
   loading = import('posthog-js')
     .then(({ default: posthog }) => {
@@ -90,8 +101,15 @@ export const loadPostHog = (): Promise<void> => {
         person_profiles: 'identified_only',
         persistence: 'localStorage',
         capture_pageview: 'history_change',
-        capture_pageleave: false,
-        autocapture: false,
+        capture_pageleave: marketingPage,
+        autocapture: marketingPage
+          ? {
+              dom_event_allowlist: ['click'],
+              element_allowlist: ['a', 'button'],
+              url_ignorelist: [/\/(invite|f|student-invite|login)(\/|$|\?|#)/],
+              capture_copied_text: false,
+            }
+          : false,
         rageclick: false,
         capture_dead_clicks: false,
         capture_heatmaps: false,
@@ -121,7 +139,7 @@ export const captureWebEvent = (event: string, properties: Record<string, unknow
   else if (loading) queued.push([event, properties]);
 };
 
-/** Decline after Accept. */
+/** Decline / Opt out while PostHog may be running. */
 export const shutDownPostHog = (): void => {
   stopped = true;
   queued.length = 0;

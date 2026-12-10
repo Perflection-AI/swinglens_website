@@ -1,8 +1,10 @@
 import React from 'react';
 import { StoreLink } from './StoreLink';
 import { getBasePath } from '../utils/paths';
+import { websiteAppStoreUrl } from '../utils/visitSource';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20website&mt=8';
+// Tagged with where this visit came from (utils/visitSource.ts).
+const APP_STORE_URL = websiteAppStoreUrl();
 
 const navigateTo = (path: string) => {
   const base = getBasePath();

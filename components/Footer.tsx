@@ -3,8 +3,10 @@ import { getPath, getBasePath } from '../utils/paths';
 import { DownloadCTA } from './DownloadCTA';
 import { StoreLink } from './StoreLink';
 import { openCookieSettings } from '../utils/consent';
+import { websiteAppStoreUrl } from '../utils/visitSource';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=perflection.ai%20website&mt=8';
+// Tagged with where this visit came from (utils/visitSource.ts).
+const APP_STORE_URL = websiteAppStoreUrl();
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">

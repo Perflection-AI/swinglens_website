@@ -2,17 +2,26 @@ import { linkPageType } from './linkPages';
 import { loadPostHog, shutDownPostHog } from './posthog';
 
 /**
- * One cookie choice for every non-essential tool on perflection.ai.
+ * One analytics choice for every non-essential tool on perflection.ai, with two starting points:
  *
- *  - No choice yet, or Decline: Google Analytics runs in Consent Mode v2 with every storage type
- *    denied, so it sets no cookies and sends only cookieless pings. Clarity and PostHog never load.
- *  - Accept: Google Analytics gets analytics and ads storage, Clarity loads (never on link pages,
- *    see utils/linkPages.ts) and PostHog loads.
+ *  - Opt-in ("choice" banner): visitors whose browser is set to a European time zone (the EU/EEA,
+ *    the UK and Switzerland need consent before analytics cookies), an unknown or UTC time zone, or
+ *    who send Global Privacy Control. Nothing optional runs until Accept: Google Analytics stays in
+ *    Consent Mode v2 with every storage type denied (no cookies, cookieless pings only); Clarity
+ *    and PostHog never load.
+ *  - Opt-out ("notice" banner): everyone else. Google Analytics and PostHog run from the first page
+ *    view; the banner says so and offers OK and Opt out. Opt out turns them off for real. Clarity
+ *    (session recordings) still waits for an explicit OK/Accept everywhere: recording tools are
+ *    what US wiretap-law suits target.
+ *  - Accept / OK: Google Analytics gets analytics and ads storage, PostHog loads, Clarity loads
+ *    (never on link pages, see utils/linkPages.ts).
  *  - Legal pages (/privacy, /terms, /legal/…) load no analytics whatever the choice.
  *
  * The choice is kept in localStorage for a year, then the banner asks again. The inline script at
- * the top of index.html reads the same key to set Google's consent default before gtag.js loads:
- * keep STORAGE_KEY, MAX_AGE_MS and the consent states below in step with it.
+ * the top of index.html reads the same key and repeats the time-zone and GPC rule to set Google's
+ * consent default before gtag.js loads: keep STORAGE_KEY, MAX_AGE_MS, OPT_IN_TIME_ZONE and the
+ * consent states below in step with it. Google also gets a region default that keeps visitors whose
+ * IP address is in the EEA, the UK or Switzerland denied until they choose, whatever their time zone.
  */
 export type ConsentChoice = 'granted' | 'denied';
 
@@ -57,22 +66,67 @@ export const readConsent = (): ConsentChoice | null => {
   }
 };
 
-let optionalToolsLoaded = false;
+/**
+ * Time zones where analytics wait for Accept: Europe (EU/EEA, UK, Switzerland and their neighbours),
+ * the EU's Atlantic islands and overseas regions, Cyprus, and UTC/unknown (privacy browsers report
+ * UTC). Same pattern as the inline script in index.html: change both together.
+ */
+export const OPT_IN_TIME_ZONE =
+  /^(Europe\/|Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)$|Arctic\/Longyearbyen$|Asia\/(Nicosia|Famagusta)$|Africa\/Ceuta$|America\/(Guadeloupe|Martinique|Cayenne|St_Barthelemy|Marigot)$|Indian\/(Reunion|Mayotte)$|Etc\/|UTC$|GMT$|UCT$|Universal$|Zulu$)/;
 
-/** Clarity and PostHog, once per page view, only after Accept and never on legal pages. */
-const loadOptionalTools = (): void => {
-  if (optionalToolsLoaded || analyticsDisabledHere()) return;
-  optionalToolsLoaded = true;
-  if (!linkPageType()) loadClarity();
-  void loadPostHog();
+const timeZone = (): string => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {
+    return '';
+  }
 };
 
-/** Called once when the app starts: picks up a choice made on an earlier visit. */
+/** The browser's Global Privacy Control signal: an opt-out we honour everywhere. */
+export const sendsGlobalPrivacyControl = (): boolean =>
+  (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+
+export type BannerMode = 'choice' | 'notice';
+
+/** "choice": nothing runs until Accept. "notice": analytics run until the visitor opts out. */
+export const bannerMode = (): BannerMode => {
+  const zone = timeZone();
+  return !zone || OPT_IN_TIME_ZONE.test(zone) || sendsGlobalPrivacyControl() ? 'choice' : 'notice';
+};
+
+/** The choice in effect: the stored one, else on by default where only a notice is needed. */
+export const effectiveConsent = (): ConsentChoice | null =>
+  readConsent() ?? (bannerMode() === 'notice' ? 'granted' : null);
+
+let postHogStarted = false;
+let clarityStarted = false;
+
+/**
+ * PostHog whenever analytics are on; Clarity only after an explicit OK/Accept. Once each per page
+ * view, never on legal pages, Clarity never on link pages.
+ */
+const loadOptionalTools = (explicitOk: boolean): void => {
+  if (analyticsDisabledHere()) return;
+  if (!postHogStarted) {
+    postHogStarted = true;
+    void loadPostHog();
+  }
+  if (explicitOk && !clarityStarted && !linkPageType()) {
+    clarityStarted = true;
+    loadClarity();
+  }
+};
+
+/** Called once when the app starts: a choice made on an earlier visit, or the notice default. */
 export const startConsentedAnalytics = (): void => {
-  if (readConsent() === 'granted') loadOptionalTools();
+  const stored = readConsent();
+  if (stored === 'granted') loadOptionalTools(true);
+  else if (stored === null && bannerMode() === 'notice') loadOptionalTools(false);
 };
 
-/** The visitor pressed Accept or Decline, in the banner or later in Cookie settings. */
+/**
+ * The visitor pressed Accept / OK or Decline / Opt out, in the banner or later in Cookie settings.
+ */
 export const saveConsent = (choice: ConsentChoice): void => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ choice, at: Date.now() }));
@@ -82,15 +136,15 @@ export const saveConsent = (choice: ConsentChoice): void => {
   window.gtag?.('consent', 'update', choice === 'granted' ? GRANTED : DENIED);
 
   if (choice === 'granted') {
-    loadOptionalTools();
+    loadOptionalTools(true);
     return;
   }
 
-  // Decline after an earlier Accept: drop what the tools stored, and reload so Clarity and PostHog,
-  // if they were running on this page, are gone too.
+  // Decline / Opt out while tools ran (the notice default, or an earlier Accept): drop what they
+  // stored, and reload so Clarity and PostHog, if they were running on this page, are gone too.
   shutDownPostHog();
   const hadData = clearAnalyticsStorage();
-  if (optionalToolsLoaded || hadData) window.location.reload();
+  if (postHogStarted || clarityStarted || hadData) window.location.reload();
 };
 
 /** The footer's "Cookie settings" link. */
