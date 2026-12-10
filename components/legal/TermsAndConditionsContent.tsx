@@ -32,6 +32,10 @@ export const TermsAndConditionsContent: React.FC = () => {
             You may not upload content that you do not have the right to use, or content that is
             unlawful, abusive, infringing, or harmful.
           </li>
+          <li>
+            You may not harass other users or use the App to send people messages, invitations, or
+            content they have not asked for.
+          </li>
         </ul>
       </section>
 
@@ -39,7 +43,9 @@ export const TermsAndConditionsContent: React.FC = () => {
         <h2 className="text-2xl font-display font-bold text-ink">3. App Features and AI Analysis</h2>
         <p className="text-subtle">
           SneakySwing helps users record or upload golf swing videos, generate motion and pose
-          analysis, receive AI-assisted swing feedback, and share reports with coaches.
+          analysis, receive AI-assisted swing feedback, chat with an AI coach, and share reports with
+          coaches. Coaches can use the App to invite students, review their swings, and send them
+          videos and feedback.
         </p>
         <p className="text-subtle">
           AI-generated feedback is informational only. It is not medical advice, injury-prevention
@@ -61,6 +67,34 @@ export const TermsAndConditionsContent: React.FC = () => {
           us to make that content available to the selected coach. You are responsible for ensuring
           that you have the right to share the content and that the coach relationship is authorized
           by you.
+        </p>
+        <p className="text-subtle">
+          You connect with a coach when you accept their invitation, enter their coach code, ask to
+          join them, or open their share link in the App and confirm. A connected coach can see the
+          profile details described in our Privacy Policy and can send you videos, notes, and
+          feedback.
+        </p>
+        <p className="text-subtle">If you use the App as a coach:</p>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            Invite people, or send them videos and feedback by email, only if they are your students
+            or have asked to hear from you, and only at an email address you are allowed to use for
+            that.
+          </li>
+          <li>
+            You are responsible for the videos, notes, and voice-overs you send, and you must have
+            the right to share them.
+          </li>
+          <li>
+            Use what you see about a student only to coach that student. Do not copy it out of the
+            App or share it with anyone else.
+          </li>
+          <li>Do not invite or send content to anyone under 13.</li>
+        </ul>
+        <p className="text-subtle">
+          A share link works for anyone who has it. They can see a preview on perflection.ai and, in
+          the App, add the shared video or feedback to their account and connect with the coach who
+          made the link. Send a link only to the person it is meant for.
         </p>
       </section>
 
