@@ -107,6 +107,9 @@ header.past .hcta,.sheet-on header .hcta{opacity:1;visibility:visible;transform:
 .vid.live::after,.vid.live .vt{display:none}
 .vid .vt{z-index:1}
 .vlink{position:absolute;inset:0;z-index:2}
+.vid.tall{aspect-ratio:9/16}
+.shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px;margin:16px auto 0}
+.vid.tall .pb{width:52px;height:52px}
 .vnote{font-size:13px;color:var(--mute);margin-top:10px}
 .lb{position:fixed;inset:0;z-index:30;background:rgba(3,7,10,.92);display:none;place-items:center;padding:20px}
 .lb.on{display:grid}
@@ -228,11 +231,10 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 </div>
 
 <p class="lbl rv" style="--d:.5s;color:var(--amb);margin-top:52px">See it in action</p>
-<div class="vid rv" style="--d:.54s;margin-top:14px" data-yt="R5ewWgLSDpY"><div class="vt"><h3>Product demo</h3><span class="pb" aria-hidden="true"></span></div></div>
-<div class="grid g3">
-<div class="vid rv" style="--d:.58s"><div class="vt"><div><span class="lbl">Demo 1</span><h3>Coach and student training loop</h3></div><span class="soon">Soon</span></div></div>
-<div class="vid rv" style="--d:.62s"><div class="vt"><div><span class="lbl">Demo 2</span><h3>3D analysis by the coach</h3></div><span class="soon">Soon</span></div></div>
-<div class="vid rv" style="--d:.66s"><div class="vt"><div><span class="lbl">Demo 3</span><h3>The student's 3D learning experience</h3></div><span class="soon">Soon</span></div></div>
+<div class="vid rv" style="--d:.54s;margin-top:14px" data-yt="63C_tx5tPwo" data-href="https://www.youtube.com/watch?v=63C_tx5tPwo"><div class="vt"><div><span class="lbl">Demo 1</span><h3>Coach and student training loop</h3></div><span class="pb" aria-hidden="true"></span></div></div>
+<div class="shorts">
+<div class="vid tall rv" style="--d:.58s" data-yt="8Co2ZW_n6hc" data-href="https://youtube.com/shorts/8Co2ZW_n6hc"><div class="vt"><div><span class="lbl">Demo 2</span><h3>3D analysis by the coach</h3></div><span class="pb" aria-hidden="true"></span></div></div>
+<div class="vid tall rv" style="--d:.62s" data-yt="lfxMNQYvTrE" data-href="https://youtube.com/shorts/lfxMNQYvTrE"><div class="vt"><div><span class="lbl">Demo 3</span><h3>The student's 3D learning experience</h3></div><span class="pb" aria-hidden="true"></span></div></div>
 </div>
 <p class="vnote rv" style="--d:.68s">Videos play here from YouTube, which may set its own cookies.</p>
 <div class="card zero rv" style="--d:.66s"><h3>Zero disruption to your current business.</h3><p style="margin:0">Use it free with your existing students, or set your own price for remote reviews.</p></div>
@@ -325,7 +327,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <div class="cta" style="justify-content:center"><a class="btn pri" href="https://apps.apple.com/app/apple-store/id6754829630" target="_blank" rel="noopener">Download the app</a></div>
 </div></section>
 </main>
-<footer><span>© 2026 Perflection.AI, Inc.</span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 21</span></footer>
+<footer><span>© 2026 Perflection.AI, Inc.</span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 22</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -952,7 +954,7 @@ setTimeout(done,5000);
  const CAN=/^https?:$/.test(location.protocol)&&!!location.hostname&&!/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com|claude\.site)$/.test(location.hostname);
  const src=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
  const frame=id=>{const f=document.createElement('iframe');f.src=src(id);f.title='SneakySwing demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;return f};
- const thumb=root=>root.querySelectorAll('.vid[data-yt]').forEach(v=>{if(CAN)v.style.backgroundImage=`linear-gradient(rgba(3,7,10,.15),rgba(3,7,10,.15)),url(https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg)`;if(!CAN){if(!v.querySelector('.vlink')){const a=document.createElement('a');a.className='vlink';a.href='https://youtu.be/'+v.dataset.yt;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Watch on YouTube');v.appendChild(a)}return}v.tabIndex=0;v.setAttribute('role','button');v.setAttribute('aria-label','Play video')});
+ const thumb=root=>root.querySelectorAll('.vid[data-yt]').forEach(v=>{if(CAN)v.style.backgroundImage=`linear-gradient(rgba(3,7,10,.15),rgba(3,7,10,.15)),url(https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg)`;if(!CAN){if(!v.querySelector('.vlink')){const a=document.createElement('a');a.className='vlink';a.href=v.dataset.href||'https://youtu.be/'+v.dataset.yt;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Watch on YouTube');v.appendChild(a)}return}v.tabIndex=0;v.setAttribute('role','button');v.setAttribute('aria-label','Play video')});
  const play=v=>{const id=v.dataset.yt;if(!id||!CAN||v.classList.contains('live'))return;v.classList.add('live');v.appendChild(frame(id))};
  document.addEventListener('click',e=>{const v=e.target.closest('.vid[data-yt]');if(v)play(v)});
  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.vid[data-yt]')){e.preventDefault();play(e.target)}});
