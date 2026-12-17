@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { StoreLink } from './StoreLink';
 import { appStoreUrl, copyForApp } from '../utils/appHandoff';
+import { linkEnv } from '../utils/shareApi';
 
 // Invite landing — reached by users without the app installed, and by installed users whose
 // Universal Link did not fire (in-app browsers, "open in Safari" choices).
@@ -11,6 +12,9 @@ import { appStoreUrl, copyForApp } from '../utils/appHandoff';
 // shows the coach's invite with the code prefilled (utils/appHandoff.ts, Build 251).
 // Validation of the code happens later, in-app, via the existing bindByFixedCode API.
 //
+// A coach on the test server shares `/invite/<CODE>?env=test`: the page says so, the copied link keeps the mark
+// (the live app refuses it), and the download doesn't count as a real invite.
+//
 // EXCEPTION: when the link is opened inside an in-app/social webview (WeChat,
 // Instagram, Facebook, Line, QQ, ...), the host app suppresses Universal Links, so
 // the user lands here and nothing happens. We can't break out of the webview from
@@ -20,7 +24,7 @@ import { appStoreUrl, copyForApp } from '../utils/appHandoff';
 //
 // See docs/Franklin_doc/0726_Invite_Sharing.html §C (Website track).
 
-const APP_STORE_URL = appStoreUrl('web_invite');
+const storeUrl = (): string => appStoreUrl(linkEnv() === 'prod' ? 'web_invite' : 'web_test_link');
 
 // User-agent signatures of in-app / social webviews that swallow Universal Links.
 const IN_APP_BROWSER_RE =
@@ -103,6 +107,13 @@ export const InviteLanding: React.FC = () => {
         style={{ objectFit: 'contain' }}
       />
 
+      {/* A test link looks exactly like a real one: say so before anything else. */}
+      {linkEnv() !== 'prod' && (
+        <p className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-amber-100 text-amber-800">
+          {linkEnv() === 'test' ? 'Test environment' : 'Non-production link'}
+        </p>
+      )}
+
       <h1
         className="font-bold tracking-tight mb-3"
         style={{ fontSize: '28px', color: '#111A05' }}
@@ -116,7 +127,7 @@ export const InviteLanding: React.FC = () => {
       </p>
 
       <StoreLink
-        href={APP_STORE_URL}
+        href={storeUrl()}
         onClick={() => copyForApp()}
         className="inline-flex items-center gap-2 font-semibold text-white rounded-xl transition hover:brightness-110"
         style={{
