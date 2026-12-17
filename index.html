@@ -25,11 +25,12 @@
 
         // Link landing pages carry credentials in the URL: a one-use login token (/login/<token>),
         // an account reservation token plus the invitee's email (/student-invite/<id>?token=&email=),
-        // a share token (/f/<token>), a coach's code (/invite/<code>). Google gets a path template
+        // a share token (/f/<token>), a coach's code (/invite/<code>), a friend's or a group's code
+        // (/friend/<code>, /group/<code>), a coach's page (/coach/<id>). Google gets a path template
         // instead of the real URL, and the page only ever sends its origin as a referrer, so the next
         // page's analytics can't read the token from document.referrer either.
         // Same pattern as utils/linkPages.ts: change both together.
-        var landing = normalizedPath.match(/^\/(invite|f|student-invite|login)(\/|$)/);
+        var landing = normalizedPath.match(/^\/(invite|f|student-invite|login|friend|coach|group)(\/|$)/);
         if (landing) {
           var referrerPolicy = document.createElement('meta');
           referrerPolicy.name = 'referrer';

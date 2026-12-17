@@ -19,6 +19,7 @@ import { InviteLanding } from './components/InviteLanding';
 import { FeedbackLanding } from './components/FeedbackLanding';
 import { StudentInviteLanding } from './components/StudentInviteLanding';
 import { CoachLoginLanding } from './components/CoachLoginLanding';
+import { CommunityLinkLanding, CommunityLinkKind } from './components/CommunityLinkLanding';
 import { ConsentBanner } from './components/ConsentBanner';
 import { getPath } from './utils/paths';
 import { linkPageType } from './utils/linkPages';
@@ -75,12 +76,17 @@ const App: React.FC = () => {
   const isWebsitePrivacyPage = websitePrivacyPaths.includes(currentPath);
   const isWebsiteTermsPage = websiteTermsPaths.includes(currentPath);
 
+  // Community links from the app: /friend/{code}, /coach/{id}, /group/{code} (not /coaches, the marketing page).
+  const communityLink = currentPath.match(/^\/(friend|coach|group)(\/|$)/)?.[1] as CommunityLinkKind | undefined;
+
   let pageContent: React.ReactNode;
 
   if (currentPath === '/student-invite' || currentPath.startsWith('/student-invite/')) {
     pageContent = <StudentInviteLanding />;
   } else if (currentPath === '/login' || currentPath.startsWith('/login/')) {
     pageContent = <CoachLoginLanding />;
+  } else if (communityLink) {
+    pageContent = <CommunityLinkLanding kind={communityLink} />;
   } else if (isGolftiPage) {
     pageContent = <GolfTIPage />;
   } else if (isAboutPage) {
