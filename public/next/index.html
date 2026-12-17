@@ -152,6 +152,21 @@ main{position:relative;z-index:2}
 #c7 .pnl::before{display:none}
 #c0 .pnl{max-width:860px}
 #c0 .hd{font-size:clamp(46px,5.6vw,92px)}
+#c1 .pnl,#c3 .pnl{max-width:700px}
+#c1 .hd,#c3 .hd{font-size:clamp(40px,5vw,84px)}
+/* coach feedback hotspots on the skeleton (diagnose chapter) */
+.hot{position:fixed;left:0;top:0;z-index:4;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;background:none;border:0;padding:0}
+.hot.on{pointer-events:auto}
+.hot i{width:14px;height:14px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 3px rgba(255,77,77,.28),0 0 18px rgba(255,77,77,.9);animation:hp 1.6s ease-in-out infinite}
+.hot.sel i{background:#fff;box-shadow:0 0 0 4px #ff4d4d,0 0 22px rgba(255,77,77,.9)}
+@keyframes hp{50%{box-shadow:0 0 0 9px rgba(255,77,77,0),0 0 18px rgba(255,77,77,.9)}}
+.fb{position:fixed;left:0;top:0;z-index:5;width:min(300px,calc(100vw - 32px));display:flex;gap:12px;padding:14px 16px;background:rgba(6,14,18,.92);border:1px solid var(--line);border-radius:16px 16px 16px 4px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.fb.on{opacity:1;pointer-events:auto}
+.fb .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#1c1600;background:var(--amb)}
+.fb b{display:block;font-size:15px;line-height:1.3}
+.fb .smp{display:inline-block;margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.fb p{margin-top:6px;font-size:15px;line-height:1.45;color:#e8eeeb}
+.sheet-on .hot,.sheet-on .fb{display:none}
 @media(min-width:761px){.ch.r{padding-right:calc(max(2vw,12px) + 190px)}}
 /* chapter text rises in as each chapter arrives */
 .anim .ch .pnl>*,.anim .ch .pnl::before{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -293,6 +308,8 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 
 <ul class="rail" id="rail" aria-label="Chapters"></ul>
 <span class="tw" id="twC">Coach's AI twin</span><span class="tw y" id="twY">You</span><span class="tw fix" id="twF">Hips: turn earlier</span>
+<button class="hot" type="button" data-k="0" aria-label="Coach feedback on the wrists"><i></i></button><button class="hot" type="button" data-k="1" aria-label="Coach feedback on the lead arm"><i></i></button><button class="hot" type="button" data-k="2" aria-label="Coach feedback on the hips"><i></i></button>
+<div class="fb" id="fb" role="status" aria-live="polite"><span class="av" id="fbA"></span><div><b id="fbN"></b><span class="smp">Sample feedback</span><p id="fbT"></p></div></div>
 <span class="moon g" id="mg">Golf</span><div id="moonLabels"></div>
 
 <main>
@@ -305,21 +322,15 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 
 <section class="ch r" id="c1" data-n="Capture"><div class="pnl">
 <p class="tag">Capture</p>
-<h2 class="hd">Just your<br>phone.</h2>
-<p class="lead">Set it down and swing. Your coach's twin is watching. No lab, no sensors.</p>
-</div></section>
-
-<section class="ch" id="c2" data-n="Rebuild"><div class="pnl">
-<p class="tag">Rebuild</p>
-<h2 class="hd">Your body,<br>in 3D.</h2>
-<p class="lead">The twin sees what your coach would: rotation, sway and sequencing across 20+ metrics. Drag to walk around it.</p>
+<h2 class="hd">Just your phone.<br>Your full swing<br>in 3D.</h2>
+<p class="lead">Set it down and swing. No lab, no sensors. The twin rebuilds your body in 3D and reads rotation, sway and sequencing across 20+ metrics, the way your coach would.</p>
 </div></section>
 
 <section class="ch r" id="c3" data-n="Diagnose"><div class="pnl">
 <p class="tag">Diagnose</p>
-<h2 class="hd">One cause.<br>One drill.</h2>
+<h2 class="hd">Your coach went home.<br>Their advice didn't.</h2>
 <p class="lead">Early release? The twin prescribes pump and hold, 3 × 10, the way your coach teaches it. Your coach confirms the fix in one tap.</p>
-<p class="note">Sample analysis</p>
+<p class="note">Tap the red dots · Sample feedback</p>
 </div></section>
 
 <section class="ch" id="c4" data-n="Your coach"><div class="pnl">
@@ -349,7 +360,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <div class="cta" style="justify-content:center"><a class="btn pri" href="https://apps.apple.com/app/apple-store/id6754829630" target="_blank" rel="noopener">Download the app</a></div>
 </div></section>
 </main>
-<footer><span>© 2026 Perflection.AI, Inc.</span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 27</span></footer>
+<footer><span>© 2026 Perflection.AI, Inc.</span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 28</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -365,9 +376,12 @@ const rail=$('rail');
 rail.innerHTML=secs.map((s,i)=>`<li><button type="button" data-i="${i}" aria-label="${s.dataset.n}"><span>${s.dataset.n}</span><i></i></button></li>`).join('');
 rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)secs[+b.dataset.i].scrollIntoView({behavior:RM?'auto':'smooth'})});
 const railBtns=[...rail.querySelectorAll('button')];
-let sTarget=0;
-const readScroll=()=>{const c=scrollY+innerHeight/2;let i=0;while(i<N-1&&secs[i+1].offsetTop<=c)i++;const s=secs[i];sTarget=Math.max(0,Math.min(N-1,i+(c-s.offsetTop)/s.offsetHeight-.5));
- const a=Math.round(sTarget);railBtns.forEach((b,j)=>b.classList.toggle('on',j===a))};
+let sTarget=0,secF=0;
+// sections map onto the 3D stops; Capture and the old Rebuild stop are one chapter now
+const SI=[0,1,3,4,5,6,7],NI=8;
+const readScroll=()=>{const c=scrollY+innerHeight/2;let i=0;while(i<N-1&&secs[i+1].offsetTop<=c)i++;const s=secs[i];secF=Math.max(0,Math.min(N-1,i+(c-s.offsetTop)/s.offsetHeight-.5));
+ const k=Math.min(N-2,Math.floor(secF)),t=secF-k;sTarget=SI[k]+(SI[k+1]-SI[k])*t;
+ const a=Math.round(secF);railBtns.forEach((b,j)=>b.classList.toggle('on',j===a))};
 addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();
 if(!RM&&'IntersectionObserver' in window){document.documentElement.classList.add('anim');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.22});secs.forEach(x=>io.observe(x))}
@@ -858,7 +872,7 @@ const V=(x,y,z)=>new T.Vector3(x,y,z);
 const KEYS=[
  [V(0,24,240),V(0,58,0)],
  [V(150,46,195),V(0,46,0)],
- [V(-180,84,74),V(0,46,0)],
+ [V(105,63,145),V(3,51,6)],
  [V(60,80,94),V(6,56,12)],
  [V(0,118,320),V(0,90,-40)],
  [V(80,560,820),V(0,0,-180)],
@@ -867,7 +881,7 @@ const KEYS=[
 const camP=V(0,0,0),camT=V(0,0,0),tmp=V(0,0,0);
 let pd=9000,s=sTarget,yawOff=0,yawTarget=0,mx=0,my=0,drag=null;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(drag)yawTarget=drag.y+(e.clientX-drag.x)*.006},{passive:true});
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest('a,button,.pnl,header,.rail'))return;drag={x:e.clientX,y:yawTarget}});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest('a,button,.pnl,header,.rail,.fb'))return;drag={x:e.clientX,y:yawTarget}});
 addEventListener('pointerup',()=>{drag=null});
 
 let vw=0,vh=0;
@@ -884,11 +898,16 @@ const selfCheck=()=>{try{const gl=renderer.getContext(),px=new Uint8Array(4);let
  if(hi-lo>10&&hi<740)return;
  if(mode==='post'){mode='direct';renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;renderer.outputEncoding=T.sRGBEncoding;scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)});frameN=60}
  else{dead=true;fallback()}}catch(e){}};
+// coach feedback dots: tap or hover a red dot on the skeleton to read a sample note from a founding coach
+const c3p=document.querySelector('#c3 .pnl'),HDOTS=[...document.querySelectorAll('.hot')],HJ=['Hn','LE','P'],HP=[[0,0,0],[0,0,0],[0,0,0]],fbEl=$('fb');let fbK=-1,fbAuto=false;
+const FEED=[['SK','Shannon Kneisler','Early release. Hold the angle in your wrists a beat longer. Pump and hold, 3 × 10.'],['JP','James Pond','Keep your lead arm connected to your chest and let the body turn carry it down.'],['BZ','Benny Zhang','Hips: turn earlier. Start the downswing from the ground up, then let the arms follow.']];
+const showFb=k=>{fbK=k;HDOTS.forEach((h,j)=>h.classList.toggle('sel',j===k));if(k<0){fbEl.classList.remove('on');return}const f=FEED[k];$('fbA').textContent=f[0];$('fbN').textContent=f[1];$('fbT').textContent=f[2];fbEl.classList.add('on')};
+HDOTS.forEach((h,k)=>{h.addEventListener('click',()=>showFb(fbK===k?-1:k));h.addEventListener('mouseenter',()=>showFb(k))});
 const tick=now=>{
  if(document.documentElement.classList.contains('sheet-on')){last=now;requestAnimationFrame(tick);return}
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;time+=dt;
  s=RM?sTarget:s+(sTarget-s)*Math.min(1,dt*3);
- const i=Math.min(N-2,Math.floor(s)),e=sm(Math.min(1,Math.max(0,s-i)));
+ const i=Math.min(NI-2,Math.floor(s)),e=sm(Math.min(1,Math.max(0,s-i)));
  const w=k=>Math.max(0,1-Math.abs(s-k));
  const MOB=vw<vh;
  {const tv=Math.tan(cam.fov*Math.PI/360),th=tv*cam.aspect,RX=R*4.85,el=MOB?.74:.56,bw=MOB?.94:.56,bh=MOB?.36:.8;
@@ -901,7 +920,7 @@ const tick=now=>{
  tmp.copy(camP).sub(camT);tmp.applyAxisAngle(UP,yawOff*near+(RM?0:mx*.1));camP.copy(camT).add(tmp);
  if(!RM)camP.y+=-my*10+Math.sin(time*.4)*1.5;
  cam.position.copy(camP);cam.lookAt(camT);cam.updateMatrixWorld();
- {const sx=(MOB?0:.4)*w(6)+(MOB?-.3:0)*w(0),sy=(MOB?.4:0)*w(6)+(MOB?.42:0)*w(7)+(MOB?.5:0)*w(0);cam.updateProjectionMatrix();const pe=cam.projectionMatrix.elements;pe[8]=-sx;pe[9]=-sy;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
+ {const sx=(MOB?0:.4)*w(6)+(MOB?-.3:0)*w(0)+(MOB?0:-.5)*w(3),sy=(MOB?.4:0)*w(6)+(MOB?.42:0)*w(7)+(MOB?.5:0)*w(0)+(MOB?.6:0)*w(3);cam.updateProjectionMatrix();const pe=cam.projectionMatrix.elements;pe[8]=-sx;pe[9]=-sy;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
  updLights();
 
  // swing and body
@@ -924,6 +943,11 @@ const tick=now=>{
   const tag=Math.min(1,1.4-1.4*s);
   lab($('twC'),[(bc.Hd[0]+CX)*S,(bc.Hd[1]+.28)*S,(bc.Hd[2]+CZ)*S],-10,tag);lab($('twY'),[b.Hd[0]*S,(b.Hd[1]+.28)*S,b.Hd[2]*S],-10,tag);
   lab($('twF'),[(b.P[0]+bc.P[0]+CX)*S/2,(b.P[1]+.12)*S,(b.P[2]+bc.P[2]+CZ)*S/2],-34,fixW*Math.min(1,1.4-1.4*s))}
+ {const hv=w(3),on=hv>.45,pt=MOB?c3p.getBoundingClientRect().top-12:vh;
+  HDOTS.forEach((h,k)=>{const v=b[HJ[k]];tmp.set(v[0]*S,v[1]*S,v[2]*S).project(cam);const yy=(-tmp.y*.5+.5)*vh,ok=on&&tmp.z<1&&yy<pt,x=(tmp.x*.5+.5)*vw,y=(-tmp.y*.5+.5)*vh;h.style.opacity=ok?Math.min(1,(hv-.45)/.3).toFixed(3):0;h.classList.toggle('on',ok);if(ok)h.style.transform=`translate(${x}px,${y}px)`;HP[k]=[x,y,ok]});
+  if(fbK>=0&&!HP[fbK][2])showFb(-1);
+  if(fbK>=0){const [x,y]=HP[fbK],bw=fbEl.offsetWidth,bh=fbEl.offsetHeight;let fx=(x<vw/2&&x-20-bw>12)?x-20-bw:x+20,fy=y-bh-16;if(fx+bw>vw-12)fx=x-20-bw;fx=Math.max(12,fx);if(MOB){fx=(vw-bw)/2;fy=Math.max(76,Math.min(fy,pt-bh-30))}fy=Math.max(76,Math.min(vh-bh-12,fy));fbEl.style.transform=`translate(${fx}px,${fy}px)`}
+  if(on&&hv>.8&&!fbAuto&&HP[0][2]){fbAuto=true;showFb(0)}}
  hotMat.uniforms.uO.value=slow;armMat.uniforms.uEm.value=slow*3;
 
  // capture rig
