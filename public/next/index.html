@@ -339,7 +339,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <div class="cta" style="justify-content:center"><a class="btn pri" href="https://apps.apple.com/app/apple-store/id6754829630" target="_blank" rel="noopener">Download the app</a></div>
 </div></section>
 </main>
-<footer><span>© 2026 Perflection.AI, Inc.</span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 24</span></footer>
+<footer><span>© 2026 Perflection.AI, Inc.</span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 25</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -629,12 +629,15 @@ const coachLines=new T.LineSegments(clGeo,clMat);coachLines.frustumCulled=false;
 const linkPos=new Float32Array(6),linkGeo=new T.BufferGeometry();linkGeo.setAttribute('position',new T.BufferAttribute(linkPos,3));
 const linkMat=new T.LineBasicMaterial({color:lin(0xf6c744).multiplyScalar(3),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
 const link=new T.Line(linkGeo,linkMat);link.frustumCulled=false;scene.add(link);
-const setCoach=b=>{let o=0;const X=v=>(v+CX)*S,Z=v=>(v+CZ)*S;
+const dly=new Float32Array(GN);for(let i=0;i<GN;i++)dly[i]=Math.random();
+const setCoach=(b,bs,m)=>{let o=0;const X=v=>(v+CX)*S,Z=v=>(v+CZ)*S;
  BONES.forEach((bn,bi)=>{const a=b[bn[0]],c=b[bn[1]],r=bn[2]*1.05;for(let k=0;k<PB;k++,o++){const u=jit[o*4];cpos[o*3]=X(a[0]+(c[0]-a[0])*u+jit[o*4+1]*r*36);cpos[o*3+1]=(a[1]+(c[1]-a[1])*u+jit[o*4+2]*r*36)*S;cpos[o*3+2]=Z(a[2]+(c[2]-a[2])*u+jit[o*4+3]*r*36)}});
  for(const q of headPts){cpos[o*3]=X(b.Hd[0]+q[0]);cpos[o*3+1]=(b.Hd[1]+q[1])*S;cpos[o*3+2]=Z(b.Hd[2]+q[2]);o++}
+ if(m>0)for(let i=0;i<GN;i++){let t=Math.min(1,Math.max(0,m*1.7-dly[i]*.7));if(t<=0)continue;t=t*t*(3-2*t);const k=i*3,arc=Math.sin(Math.PI*t);
+  cpos[k]+=(gpos[k]-cpos[k])*t+(dly[i]-.5)*.5*S*arc;cpos[k+1]+=(gpos[k+1]-cpos[k+1])*t+.45*S*arc*(.5+dly[i]);cpos[k+2]+=(gpos[k+2]-cpos[k+2])*t+Math.sin(i*1.7)*.3*S*arc}
  coachGeo.attributes.position.needsUpdate=true;
- let l=0;const put=v=>{clPos[l++]=X(v[0]);clPos[l++]=v[1]*S;clPos[l++]=Z(v[2])};
- BONES.forEach(bn=>{put(b[bn[0]]);put(b[bn[1]])});put(b.Hn);put(b.CH);clGeo.attributes.position.needsUpdate=true};
+ const mm=m*m*(3-2*m);let l=0;const put=(v,u)=>{clPos[l++]=X(v[0])+(u[0]*S-X(v[0]))*mm;clPos[l++]=v[1]*S+(u[1]-v[1])*S*mm;clPos[l++]=Z(v[2])+(u[2]*S-Z(v[2]))*mm};
+ BONES.forEach(bn=>{put(b[bn[0]],bs[bn[0]]);put(b[bn[1]],bs[bn[1]])});put(b.Hn,bs.Hn);put(b.CH,bs.CH);clGeo.attributes.position.needsUpdate=true};
 const setCloud=b=>{let o=0;
  BONES.forEach((bn,bi)=>{const a=b[bn[0]],c=b[bn[1]],r=bn[2]*1.05;for(let k=0;k<PB;k++,o++){const u=jit[o*4];gpos[o*3]=(a[0]+(c[0]-a[0])*u+jit[o*4+1]*r*36)*S;gpos[o*3+1]=(a[1]+(c[1]-a[1])*u+jit[o*4+2]*r*36)*S;gpos[o*3+2]=(a[2]+(c[2]-a[2])*u+jit[o*4+3]*r*36)*S}});
  for(const q of headPts){gpos[o*3]=(b.Hd[0]+q[0])*S;gpos[o*3+1]=(b.Hd[1]+q[1])*S;gpos[o*3+2]=(b.Hd[2]+q[2])*S;o++}
@@ -892,7 +895,7 @@ const tick=now=>{
  // swing and body
  const slow=w(3);
  if(!RM)swingT=(swingT+dt*(.13-.085*slow))%1;
- const pc=pose(swingT),stall=Math.exp(-(((swingT-.55)/.06)**2)),p=pc.slice();p[1]-=34*stall;const b=body(p),bc=body(pc);setGolfer(b);setCloud(b);setCoach(bc);
+ const merge=Math.min(1,Math.max(0,(s-.12)/1.55)),pc=pose(swingT),stall=Math.exp(-(((swingT-.55)/.06)**2)),p=pc.slice();p[1]-=34*stall*(1-merge);const b=body(p),bc=body(pc);setGolfer(b);setCloud(b);setCoach(bc,b,merge);
  if(phone.visible!==false&&w(0)+w(1)>.02&&(scFrame++&1)===0)drawScreen(b,p,phaseName(swingT));
  hp.textContent=phaseName(swingT);hs.textContent=Math.round(Math.abs(p[2]))+'°';
 
@@ -901,9 +904,9 @@ const tick=now=>{
  const cloudW=Math.min(1,Math.max(0,s-1.3)/.7)*(1-Math.min(1,Math.max(0,s-5.4)));
  const solid=1-.25*Math.min(1,Math.max(0,s-1.3)/.7)*(1-Math.min(1,Math.max(0,s-3.6)/.6));
  chrome.uniforms.uO.value=armMat.uniforms.uO.value=clubMat.uniforms.uO.value=darkSteel.uniforms.uO.value=solid;eyeMat.opacity=socketMat.opacity=solid;eyeGlow.forEach(m=>m.opacity=.9*solid*(.85+.15*Math.sin(time*3)));darkSteel.depthWrite=solid>.9;chrome.depthWrite=armMat.depthWrite=solid>.9;
- cloudMat.uniforms.uO.value=cloudW*(1-.6*w(4));
-  {const cw=Math.max(Math.min(1,1.6-1.6*s),w(4));coachMat.uniforms.uO.value=cw;clMat.opacity=.55*cw;coach.visible=coachLines.visible=cw>.01;
-  const fixW=cw*Math.min(1,Math.max(0,1-Math.abs(swingT-.55)/.12)*1.6);linkMat.opacity=.9*fixW;link.visible=fixW>.01;
+ cloudMat.uniforms.uO.value=0;cloud.visible=false;
+  {const cw=s<2?1:Math.min(1,Math.max(0,1-(s-5.4)))*(1-.6*w(4)),cw0=Math.min(1,1.6-1.6*s);coachMat.uniforms.uO.value=cw;clMat.opacity=.55*Math.max(0,1-merge*1.4);coach.visible=cw>.01;coachLines.visible=clMat.opacity>.01;
+  const fixW=Math.max(0,cw0)*Math.min(1,Math.max(0,1-Math.abs(swingT-.55)/.12)*1.6);linkMat.opacity=.9*fixW;link.visible=fixW>.01;
   linkPos[0]=b.P[0]*S;linkPos[1]=b.P[1]*S;linkPos[2]=b.P[2]*S;linkPos[3]=(bc.P[0]+CX)*S;linkPos[4]=bc.P[1]*S;linkPos[5]=(bc.P[2]+CZ)*S;linkGeo.attributes.position.needsUpdate=true;
   const lab=(el,v,dy,op)=>{tmp.set(v[0],v[1],v[2]).project(cam);const ok=op>.03&&tmp.z<1;el.style.opacity=ok?op:0;if(ok)el.style.transform=`translate(calc(${(tmp.x*.5+.5)*vw}px - 50%),${(-tmp.y*.5+.5)*vh+dy}px)`};
   const tag=Math.min(1,1.4-1.4*s);
