@@ -21,6 +21,18 @@
           {
             "/": "/student-invite/*",
             "comment": "Student login and explicit invitation consent"
+          },
+          {
+            "/": "/friend/*",
+            "comment": "Community: a golfer's friend code, from their link or QR"
+          },
+          {
+            "/": "/coach/*",
+            "comment": "Community: a coach's public page"
+          },
+          {
+            "/": "/group/*",
+            "comment": "Community: a group or a challenge, from its link or QR"
           }
         ]
       }

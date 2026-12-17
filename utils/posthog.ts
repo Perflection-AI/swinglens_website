@@ -106,7 +106,7 @@ export const loadPostHog = (): Promise<void> => {
           ? {
               dom_event_allowlist: ['click'],
               element_allowlist: ['a', 'button'],
-              url_ignorelist: [/\/(invite|f|student-invite|login)(\/|$|\?|#)/],
+              url_ignorelist: [/\/(invite|f|student-invite|login|friend|coach|group)(\/|$|\?|#)/],
               capture_copied_text: false,
             }
           : false,

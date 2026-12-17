@@ -6,7 +6,7 @@
 // Google was told "404 Not Found" and left those pages out of search.
 //
 // What it does:
-//   1. Copies index.html to 404.html, the fallback for /invite, /f/... links.
+//   1. Copies index.html to 404.html, the fallback for /invite, /f, /friend, /coach, /group links.
 //   2. Writes a real HTML file for each page in PAGES. GitHub Pages serves
 //      /about from about.html with a 200 and no redirect.
 //   3. Writes sitemap.xml and robots.txt from the same list.

@@ -5,6 +5,9 @@
  *   /student-invite/<id>?token=&email=  an account reservation token and the invitee's email
  *   /f/<token>                          a share token
  *   /login/<token>                      a one-use login token
+ *   /friend/<code>                      a golfer's friend code (Community)
+ *   /group/<code>                       a group's or a challenge's code (Community)
+ *   /coach/<id>                         a coach's public page (Community; not /coaches, the marketing page)
  *
  * Their URLs carry credentials or personal data, so analytics only ever see a path template
  * (`/invite/:id`), Clarity (session recording) never loads on them, and the site-wide promo banner
@@ -13,9 +16,9 @@
  * The inline script at the top of index.html repeats this pattern: it runs before the bundle loads.
  * Change both together.
  */
-export type LinkType = 'invite' | 'f' | 'student-invite' | 'login';
+export type LinkType = 'invite' | 'f' | 'student-invite' | 'login' | 'friend' | 'coach' | 'group';
 
-const LINK_PAGE = /^\/(invite|f|student-invite|login)(\/|$)/;
+const LINK_PAGE = /^\/(invite|f|student-invite|login|friend|coach|group)(\/|$)/;
 
 /** The link type of `pathname`, or null for every other page. */
 export const linkPageType = (pathname: string = window.location.pathname): LinkType | null => {
@@ -32,7 +35,7 @@ export const linkPageTemplate = (type: LinkType): string => `/${type}/:id`;
  * Used on every string an analytics event carries (current URL, referrer, session entry URL,
  * autocaptured hrefs), so a token can't leak through a property we did not think of.
  */
-const LINK_URL_IN_TEXT = /((?:https?:\/\/[^\s/"'?#]+)?)\/(invite|f|student-invite|login)(?=[/?#"'\s]|$)[^\s"']*/g;
+const LINK_URL_IN_TEXT = /((?:https?:\/\/[^\s/"'?#]+)?)\/(invite|f|student-invite|login|friend|coach|group)(?=[/?#"'\s]|$)[^\s"']*/g;
 
 export const scrubLinkUrls = (text: string): string =>
   text.replace(LINK_URL_IN_TEXT, (_match, origin: string, type: string) => `${origin}/${type}/:id`);
