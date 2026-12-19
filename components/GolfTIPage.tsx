@@ -369,7 +369,7 @@ function pickRandom<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-export const GolfTIPage: React.FC = () => {
+export const GolfTIPage: React.FC<{ bare?: boolean }> = ({ bare = false }) => {
   useDarkPage();
   const [state, setState] = useState<GolfTIState>(GolfTIState.IDLE);
   const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -512,7 +512,7 @@ export const GolfTIPage: React.FC = () => {
 
       {/* Content */}
       <div className="relative z-[2] min-h-screen flex flex-col">
-        <Header variant="dark" />
+        {!bare && <Header variant="dark" />}
         <main className="flex-1 pt-32 sm:pt-24">
           <section className="py-16 md:py-24">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -599,7 +599,7 @@ export const GolfTIPage: React.FC = () => {
             </div>
           </section>
         </main>
-        <Footer variant="dark" />
+        {!bare && <Footer variant="dark" />}
       </div>
     </div>
   );

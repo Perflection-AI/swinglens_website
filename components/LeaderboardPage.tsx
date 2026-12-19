@@ -131,7 +131,7 @@ const Board: React.FC<{ label: string; leaders: Leader[]; showMedals?: boolean; 
   </section>
 );
 
-export const LeaderboardPage: React.FC = () => {
+export const LeaderboardPage: React.FC<{ bare?: boolean }> = ({ bare = false }) => {
   useDarkPage();
 
   useEffect(() => {
@@ -147,7 +147,7 @@ export const LeaderboardPage: React.FC = () => {
       <div className="sa-dark-grid fixed inset-0 pointer-events-none z-0" />
 
       <div className="relative z-[1]">
-        <Header variant="dark" />
+        {!bare && <Header variant="dark" />}
         <main>
 
           {/* ── Hero ── */}
@@ -202,7 +202,7 @@ export const LeaderboardPage: React.FC = () => {
           </Reveal>
 
         </main>
-        <Footer variant="dark" />
+        {!bare && <Footer variant="dark" />}
       </div>
     </div>
   );
