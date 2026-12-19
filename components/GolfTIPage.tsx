@@ -7,7 +7,6 @@ import { runFullAnalysis } from '../services/golfTiService';
 import { AnalysisResult, GolfTIState, RadarItem, GolfTIMatch } from '../types';
 import { APP_STORE_URL, MAX_FILE_SIZE, ACCEPTED_TYPES, GOLFTI_TAGLINES, GOLFTI_TYPE_CODES, LOADING_MESSAGES, ANALYZING_SUBTITLES, CARD_SUBTITLES } from '../constants/golfTiData';
 import { getPath } from '../utils/paths';
-import { useDarkPage } from './useDarkPage';
 
 const TYPE_TO_FILENAME: Record<string, string> = {
   VOID: 'VOID', GOON: 'GOON', TURF: 'TUFT', BOZO: 'BOZO',
@@ -56,19 +55,19 @@ const RadarChartSVG: React.FC<{ data: RadarItem[]; animatePoints: boolean }> = (
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className="w-full h-full">
       {gridLevels.map((pts, i) => (
-        <polygon key={`g-${i}`} points={pts} fill="none" stroke="rgba(159,230,220,0.18)" strokeWidth={1} />
+        <polygon key={`g-${i}`} points={pts} fill="none" stroke="rgba(113,146,65,0.2)" strokeWidth={1} />
       ))}
       {axisLines.map((l, i) => (
-        <line key={`a-${i}`} x1={cx} y1={cy} x2={l.x2} y2={l.y2} stroke="rgba(159,230,220,0.14)" strokeWidth={1} />
+        <line key={`a-${i}`} x1={cx} y1={cy} x2={l.x2} y2={l.y2} stroke="rgba(113,146,65,0.15)" strokeWidth={1} />
       ))}
       <polygon
         points={dataPolygonStr}
-        fill={animatePoints ? 'rgba(159,230,220,0.22)' : 'rgba(159,230,220,0)'}
-        stroke="#9fe6dc" strokeWidth={2} strokeLinejoin="round"
+        fill={animatePoints ? 'rgba(184,208,133,0.3)' : 'rgba(184,208,133,0)'}
+        stroke="#719241" strokeWidth={2} strokeLinejoin="round"
         style={{ transition: 'fill 0.5s ease-out 0.3s' }}
       />
       {dataPoints.map((p, i) => (
-        <circle key={`d-${i}`} cx={p.x} cy={p.y} r={animatePoints ? 4 : 0} fill="#f6c744" stroke="#03070a" strokeWidth={2}
+        <circle key={`d-${i}`} cx={p.x} cy={p.y} r={animatePoints ? 4 : 0} fill="#719241" stroke="#fff" strokeWidth={2}
           style={{ transition: `r 0.25s ease-out ${0.5 + i * 0.06}s, cx 1.2s cubic-bezier(0.16,1,0.3,1) ${i * 0.04}s, cy 1.2s cubic-bezier(0.16,1,0.3,1) ${i * 0.04}s` }}
         />
       ))}
@@ -79,7 +78,7 @@ const RadarChartSVG: React.FC<{ data: RadarItem[]; animatePoints: boolean }> = (
         return (
           <text key={`l-${i}`} x={lp.x} y={lp.y} textAnchor="middle"
             dominantBaseline={isTop ? 'auto' : lp.y > cy ? 'hanging' : 'central'}
-            fill="#a9b8b6" fontSize={9} fontWeight={600} fontFamily="Manrope, system-ui, sans-serif"
+            fill="#828282" fontSize={9} fontFamily="DM Sans"
             style={{ transition: 'opacity 0.3s ease-out 0.7s', opacity: animatePoints ? 1 : 0.3 }}>
             {words.map((word, wi) => (
               <tspan key={wi} x={lp.x} dy={wi === 0 ? firstDy : 11}>{word}</tspan>
@@ -185,8 +184,7 @@ const SwipeableCardStack: React.FC<{
       {/* Left arrow */}
       {activeIndex > 0 && (
         <button onClick={goPrev}
-          aria-label="Previous card"
-          className="sa-arrow absolute -left-6 sm:-left-14 md:-left-20 top-1/2 -translate-y-1/2 z-20">
+          className="absolute -left-6 sm:-left-14 md:-left-20 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-soft-lg border border-green-light flex items-center justify-center text-green hover:bg-paper hover:shadow-soft-xl transition-all">
           <ChevronLeft className="w-5 h-5" />
         </button>
       )}
@@ -201,29 +199,29 @@ const SwipeableCardStack: React.FC<{
         style={{ cursor: isDragging ? 'grabbing' : 'grab', perspective: '1000px' }}
       >
         {/* Card 0: Radar */}
-        <div className="card-stack-item sa-card absolute inset-0 overflow-hidden" style={getCardStyle(0)}>
-          <div className="sa-card-strip" />
+        <div className="card-stack-item absolute inset-0 bg-white rounded-2xl shadow-soft-xl border border-green-light overflow-hidden" style={getCardStyle(0)}>
+          <div className="h-2 bg-gradient-to-r from-green-light to-green" />
           <div className="flex flex-col items-center px-6 pt-5 pb-4 h-full">
-            <p className="sa-ice text-xs font-semibold text-center mb-3">Based on your radar. Swipe to reveal your possible GolfTI</p>
+            <p className="text-subtle text-xs text-center mb-3">Based on your radar. Swipe to reveal your possible GolfTI</p>
             <div className="w-full max-w-[250px] flex-1 flex items-center justify-center">
               <RadarChartSVG data={radar} animatePoints={radarAnimated} />
             </div>
-            <p className="sa-mute text-xs text-center italic mt-auto pt-3 pb-2 px-2">{quote || "Your swing dimensions"}</p>
+            <p className="text-subtle/70 text-xs text-center italic mt-auto pt-3 pb-2 px-2">{quote || "Your swing dimensions"}</p>
           </div>
         </div>
 
         {/* Cards 1-3: Personality */}
         {matches.map((match, i) => (
-          <div key={match.type} className="card-stack-item sa-card absolute inset-0 overflow-hidden" style={getCardStyle(i + 1)}>
-            <div className="sa-card-strip" />
+          <div key={match.type} className="card-stack-item absolute inset-0 bg-white rounded-2xl shadow-soft-xl border border-green-light overflow-hidden" style={getCardStyle(i + 1)}>
+            <div className="h-2 bg-gradient-to-r from-green to-green-light" />
             <div className="flex flex-col items-center justify-center h-full px-6 py-6">
-              <p className="sa-lbl sa-amb text-center mb-4 !text-[11px]">{CARD_LABELS[i + 1]}</p>
+              <p className="text-subtle text-xs text-center mb-3">{CARD_LABELS[i + 1]}</p>
               <div className="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center mb-3">
-                <img src={typeImg(match.type)} alt={match.type} className="sa-type-img w-full h-full object-contain" draggable={false} />
+                <img src={typeImg(match.type)} alt={match.type} className="w-full h-full object-contain" draggable={false} />
               </div>
-              <div className="sa-hd text-5xl sm:text-6xl mb-1 !tracking-[0.04em]">{match.type}</div>
-              <p className="sa-ice font-bold text-sm mb-3">{match.label}</p>
-              <p className="sa-mute text-xs leading-relaxed text-center italic max-w-[240px]">
+              <div className="text-4xl sm:text-5xl font-display font-extrabold text-ink tracking-tight mb-1">{match.type}</div>
+              <p className="font-display font-semibold text-green text-sm mb-2">{match.label}</p>
+              <p className="text-subtle text-xs leading-relaxed text-center italic max-w-[240px]">
                 &ldquo;{GOLFTI_TAGLINES[match.type] || match.label}&rdquo;
               </p>
             </div>
@@ -231,19 +229,19 @@ const SwipeableCardStack: React.FC<{
         ))}
 
         {/* Card 4: Nutshell — flowing cards fill the frame */}
-        <div className="card-stack-item sa-card absolute inset-0 overflow-hidden" style={getCardStyle(4)}>
+        <div className="card-stack-item absolute inset-0 bg-white rounded-2xl shadow-soft-xl border border-green-light overflow-hidden" style={getCardStyle(4)}>
           <div className="h-full w-full relative">
-            <div className="absolute inset-0 overflow-hidden rounded-[18px]">
-              <div className="h-full">
+            <div className="absolute inset-0 overflow-hidden rounded-2xl">
+              <div className="bg-paper/40 h-full">
                 <div className="overflow-hidden h-full flex items-stretch">
                   <div className="scroll-strip flex items-stretch gap-3 w-max h-full py-0">
                     {[0, 1, 2].map(set => (
                       <React.Fragment key={set}>
-                        <div className="sa-card-tile w-[200px] sm:w-[240px] md:w-[260px] shrink-0 rounded-xl overflow-hidden p-4 flex items-center justify-center my-3">
+                        <div className="w-[200px] sm:w-[240px] md:w-[260px] shrink-0 rounded-xl overflow-hidden bg-white shadow-soft-md border border-green-light p-4 flex items-center justify-center my-3">
                           <RadarChartSVG data={radar} animatePoints={true} />
                         </div>
                         {['nutshell', 'fixes', 'drills', 'dynamics', 'home'].map(name => (
-                          <div key={`${set}-${name}`} className="sa-card-tile w-[200px] sm:w-[240px] md:w-[260px] shrink-0 rounded-xl overflow-hidden p-2 my-3">
+                          <div key={`${set}-${name}`} className="w-[200px] sm:w-[240px] md:w-[260px] shrink-0 rounded-xl overflow-hidden bg-white shadow-soft-md border border-green-light p-2 my-3">
                             <img src={getPath(`assets/${name}.jpg`)} alt={name} className="w-full h-full object-cover rounded-lg" draggable={false} />
                           </div>
                         ))}
@@ -254,19 +252,19 @@ const SwipeableCardStack: React.FC<{
               </div>
             </div>
             {/* Frosted overlay + CTA */}
-            <div className="sa-card-veil absolute inset-0 flex flex-col items-center justify-center rounded-[18px] px-6">
-              <Lock className="w-7 h-7 sa-amb mb-3" />
-              <p className="sa-hd text-3xl mb-2 text-center">Wanna know your type?</p>
-              <p className="sa-mute text-[13px] mb-5 text-center max-w-[230px] leading-relaxed">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-paper/40 backdrop-blur-[3px] rounded-2xl px-6">
+              <Lock className="w-7 h-7 text-green mb-3" />
+              <p className="text-ink text-lg font-bold mb-1 text-center">Wanna know your type?</p>
+              <p className="text-subtle text-[13px] mb-5 text-center max-w-[220px] leading-relaxed">
                 Unlock your 16-type deep dive, more insightful swing analysis, and advanced AI feedback
               </p>
               <StoreLink
                 href={APP_STORE_URL}
-                className="sa-btn sa-btn--pri sa-btn--sm"
+                className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-green rounded-xl shadow-card hover:bg-green hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-200 border border-green"
                 onClick={(e) => e.stopPropagation()}
               >
-                Download the app
-                <ArrowRight className="w-4 h-4" />
+                Download SneakySwing
+                <ArrowRight className="ml-2 w-4 h-4" />
               </StoreLink>
             </div>
           </div>
@@ -276,8 +274,7 @@ const SwipeableCardStack: React.FC<{
       {/* Right arrow */}
       {activeIndex < TOTAL_CARDS - 1 && (
         <button onClick={goNext}
-          aria-label="Next card"
-          className="sa-arrow absolute -right-6 sm:-right-14 md:-right-20 top-1/2 -translate-y-1/2 z-20">
+          className="absolute -right-6 sm:-right-14 md:-right-20 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-soft-lg border border-green-light flex items-center justify-center text-green hover:bg-paper hover:shadow-soft-xl transition-all">
           <ChevronRight className="w-5 h-5" />
         </button>
       )}
@@ -285,7 +282,7 @@ const SwipeableCardStack: React.FC<{
       {/* Dot indicators */}
       <div className="flex items-center gap-2 mt-6">
         {Array.from({ length: TOTAL_CARDS }, (_, i) => (
-          <div key={i} className={`sa-dot${i === activeIndex ? ' sa-dot--on' : ''}`} />
+          <div key={i} className={`w-2 h-2 rounded-full transition-all duration-300 ${i === activeIndex ? 'bg-green w-5' : i < activeIndex ? 'bg-green-light' : 'bg-green-light'}`} />
         ))}
       </div>
     </div>
@@ -370,7 +367,6 @@ function pickRandom<T>(arr: T[]): T {
 }
 
 export const GolfTIPage: React.FC = () => {
-  useDarkPage();
   const [state, setState] = useState<GolfTIState>(GolfTIState.IDLE);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState('');
@@ -469,12 +465,9 @@ export const GolfTIPage: React.FC = () => {
   const isSuccess = state === GolfTIState.SUCCESS;
 
   return (
-    <div className="sa-dark min-h-screen relative">
-      {/* Dusk sky and faint field grid */}
-      <div className="sa-dark-sky fixed inset-0 pointer-events-none z-0" />
-      <div className="sa-dark-grid fixed inset-0 pointer-events-none z-0" />
-      {/* Even grid background, evenly spaced, static */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" style={{ opacity: 0.1 }}>
+    <div className="min-h-screen bg-paper relative">
+      {/* Even grid background — evenly spaced, static */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" style={{ opacity: 0.22 }}>
         {gridItems.map((item) => (
           <div key={item.type} style={{
             position: 'absolute',
@@ -508,34 +501,34 @@ export const GolfTIPage: React.FC = () => {
         ))}
       </div>
       */}
-      <div className="fixed inset-0 z-[1] pointer-events-none" style={{ background: 'radial-gradient(closest-side at 50% 45%, rgba(3,7,10,0.72), rgba(3,7,10,0.35) 70%, rgba(3,7,10,0.15))' }} />
+      <div className="fixed inset-0 z-[1]" style={{ backgroundColor: 'rgba(255, 255, 255, 0.59)' }} />
 
       {/* Content */}
       <div className="relative z-[2] min-h-screen flex flex-col">
-        <Header variant="dark" />
+        <Header />
         <main className="flex-1 pt-32 sm:pt-24">
           <section className="py-16 md:py-24">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
               {/* Header — dynamic based on state */}
               <div className="text-center mb-10 md:mb-14">
-                <p className="sa-lbl sa-tag sa-tag--center mb-5">
+                <p className="text-green text-xs font-bold uppercase tracking-widest mb-4">
                   {isSuccess ? 'Your results' : 'Golf Personality Test'}
                 </p>
                 {isSuccess ? (
                   <>
-                    <h1 className="sa-hd mb-5" style={{ fontSize: 'clamp(44px, 7vw, 96px)' }}>
-                      Here's your <span className="sa-amb">analysis</span>.
+                    <h1 className="text-3xl md:text-5xl font-display font-bold text-ink mb-4">
+                      Here's your <span className="text-brand">analysis</span>.
                     </h1>
-                    <p className="sa-mute text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                    <p className="text-subtle text-base leading-relaxed max-w-2xl mx-auto">
                       Swipe through the cards to explore your results.
                     </p>
                   </>
                 ) : (
                   <>
-                    <h1 className="sa-hd mb-5" style={{ fontSize: 'clamp(44px, 7vw, 96px)' }}>
-                      What's your <span className="sa-amb">GolfTI</span>?
+                    <h1 className="text-3xl md:text-5xl font-display font-bold text-ink mb-4">
+                      What's your <span className="text-brand">GolfTI</span>?
                     </h1>
-                    <p className="sa-mute text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                    <p className="text-subtle text-base leading-relaxed max-w-2xl mx-auto">
                       Upload a swing video and our AI will reveal your true golf personality. It's like MBTI, but for the fairway.
                     </p>
                   </>
@@ -546,28 +539,28 @@ export const GolfTIPage: React.FC = () => {
                 <div
                   onDragOver={(e) => e.preventDefault()} onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className="sa-panel sa-cut sa-drop relative group cursor-pointer p-10 md:p-16 text-center"
+                  className="relative group cursor-pointer glass-green rounded-2xl p-10 md:p-16 text-center transition-all duration-300 hover:brightness-105"
                 >
                   <input ref={fileInputRef} type="file" accept="video/mp4,video/quicktime,video/webm" onChange={handleInputChange} className="hidden" />
-                  <div className="sa-icon-box mx-auto mb-6">
+                  <div className="w-16 h-16 bg-green/10 border border-green/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-green/20 transition-colors duration-300 text-green">
                     <Upload className="w-7 h-7" />
                   </div>
-                  <h3 className="sa-hd text-3xl md:text-4xl mb-3">Upload your swing video</h3>
-                  <p className="sa-lbl sa-ice">MP4, MOV, up to 18 MB</p>
-                  <p className="sa-mute text-xs mt-4 opacity-80">Your video is analyzed and discarded. Nothing is stored.</p>
+                  <h3 className="text-xl font-display font-bold text-ink mb-2">Upload your swing video</h3>
+                  <p className="text-subtle text-sm">MP4, MOV, up to 18 MB</p>
+                  <p className="text-subtle/50 text-xs mt-3">Your video is analyzed and discarded. Nothing is stored.</p>
                 </div>
               )}
 
               {isLoading && (
-                <div className="sa-panel sa-cut p-10 md:p-16 text-center">
-                  <div className="sa-icon-box mx-auto mb-6">
-                    <Loader2 className="w-8 h-8 animate-spin" />
+                <div className="glass-green rounded-2xl p-10 md:p-16 text-center">
+                  <div className="w-16 h-16 bg-green/10 border border-green/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                    <Loader2 className="w-8 h-8 text-green animate-spin" />
                   </div>
-                  <h3 className="sa-hd text-3xl md:text-4xl mb-3">{loadingMsg.title}</h3>
-                  <p className="sa-mute text-sm">{displaySubtitle}</p>
-                  <div className="mt-7 max-w-xs mx-auto">
-                    <div className="sa-progress">
-                      <div className="transition-all duration-300 ease-out" style={{ width: `${progress * 100}%` }} />
+                  <h3 className="text-xl font-display font-bold text-ink mb-2">{loadingMsg.title}</h3>
+                  <p className="text-subtle text-sm">{displaySubtitle}</p>
+                  <div className="mt-6 max-w-xs mx-auto">
+                    <div className="h-1 bg-green/15 rounded-full overflow-hidden">
+                      <div className="h-full bg-green rounded-full transition-all duration-300 ease-out" style={{ width: `${progress * 100}%` }} />
                     </div>
                   </div>
                 </div>
@@ -577,7 +570,7 @@ export const GolfTIPage: React.FC = () => {
                 <div className="flex flex-col items-center">
                   <SwipeableCardStack matches={shuffledMatches} radar={result.radar} quote={result.quote || ""} onIndexChange={handleIndexChange} />
                   <div className="text-center mt-10">
-                    <button onClick={handleReset} className="sa-link sa-lbl inline-flex items-center gap-2">
+                    <button onClick={handleReset} className="inline-flex items-center gap-2 text-sm font-medium text-subtle hover:text-green transition-colors">
                       <RotateCcw className="w-4 h-4" /> Try another swing
                     </button>
                   </div>
@@ -585,13 +578,13 @@ export const GolfTIPage: React.FC = () => {
               )}
 
               {state === GolfTIState.ERROR && (
-                <div className="sa-panel sa-cut p-10 md:p-16 text-center" style={{ borderColor: 'rgba(255,107,107,0.35)' }}>
-                  <div className="sa-icon-box mx-auto mb-6" style={{ color: '#ff8a8a', borderColor: 'rgba(255,107,107,0.35)', background: 'rgba(255,107,107,0.08)' }}>
-                    <XCircle className="w-8 h-8" />
+                <div className="bg-white rounded-2xl border border-ink/10 shadow-soft-xl p-10 md:p-16 text-center">
+                  <div className="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                    <XCircle className="w-8 h-8 text-red-500" />
                   </div>
-                  <h3 className="sa-hd text-4xl mb-3">Oops!</h3>
-                  <p className="sa-mute text-sm mb-7">{error}</p>
-                  <button onClick={handleReset} className="sa-btn sa-btn--pri">
+                  <h3 className="text-xl font-display font-bold text-ink mb-2">Oops!</h3>
+                  <p className="text-subtle text-sm mb-6">{error}</p>
+                  <button onClick={handleReset} className="inline-flex items-center gap-2 px-6 py-3 bg-green text-white rounded-xl font-semibold shadow-card hover:bg-green hover:shadow-soft-lg transition-all duration-200">
                     <RotateCcw className="w-4 h-4" /> Try Again
                   </button>
                 </div>
@@ -599,7 +592,7 @@ export const GolfTIPage: React.FC = () => {
             </div>
           </section>
         </main>
-        <Footer variant="dark" />
+        <Footer />
       </div>
     </div>
   );
