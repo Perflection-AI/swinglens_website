@@ -6,10 +6,6 @@
 export const getBasePath = (): string => {
   // Check if we're on a custom domain (not github.io)
   if (typeof window !== 'undefined') {
-    // Pages built into the Perflection Next preview (public/next/*) set a
-    // relative base so their assets load wherever the preview is hosted.
-    const override = (window as unknown as { __SITE_BASE__?: string }).__SITE_BASE__;
-    if (override) return override;
     const hostname = window.location.hostname;
     // If it's not a github.io domain, use root path
     if (!hostname.includes('github.io')) {

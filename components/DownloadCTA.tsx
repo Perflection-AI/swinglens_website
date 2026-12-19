@@ -7,11 +7,6 @@ import { websiteAppStoreUrl } from '../utils/visitSource';
 const APP_STORE_URL = websiteAppStoreUrl();
 
 const navigateTo = (path: string) => {
-  const nextContact = (window as unknown as { __NEXT_CONTACT__?: string }).__NEXT_CONTACT__;
-  if (path === 'contact' && nextContact) {
-    window.location.href = nextContact;
-    return;
-  }
   const base = getBasePath();
   window.history.pushState({}, '', `${base}${path}`.replace(/\/+/g, '/'));
   window.dispatchEvent(new PopStateEvent('popstate'));
