@@ -257,6 +257,74 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:16px}.fst{margin:0!important;color:var(--mute)}.fst.ok{color:var(--ice)}.fst.err{color:#ff9b8f}
 .cform button[disabled]{opacity:.6;cursor:wait}
 footer .fsoc{display:flex;gap:14px;align-items:center}footer .fsoc a{display:inline-flex;color:var(--mute)}footer .fsoc a:hover{color:var(--ink)}footer .fsoc svg{width:18px;height:18px;fill:currentColor}
+
+/* personality test and leaderboard sheets */
+.gt{margin:40px 0 10px;max-width:760px}
+.gt [hidden]{display:none!important}
+.gt-drop,.gt-load,.gt-err{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 24px;border:1px dashed rgba(159,230,220,.35);background:linear-gradient(180deg,rgba(159,230,220,.06),rgba(159,230,220,.015));clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.gt-load,.gt-err{border-style:solid;border-color:var(--line)}
+.gt-err{border-color:rgba(255,120,120,.4)}
+.gt-drop{cursor:pointer;transition:border-color .2s,background .2s}
+.gt-drop:hover,.gt-drop.over{border-color:var(--amb);background:rgba(246,199,68,.06)}
+.gt-drop b,.gt-load b,.gt-err b{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;line-height:1;color:var(--ink)}
+.gt small{color:var(--mute);font-size:14px}
+.gt .gt-fine{font-size:12px;opacity:.8}
+.gt-ic{display:grid;place-items:center;width:56px;height:56px;border:1px solid var(--line);color:var(--amb);font-size:24px;margin-bottom:8px}
+.gt-spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(159,230,220,.2);border-top-color:var(--amb);animation:gtspin .9s linear infinite;margin-bottom:8px}
+@keyframes gtspin{to{transform:rotate(360deg)}}
+.gt-prog{width:min(280px,80%);height:4px;background:rgba(159,230,220,.15);margin-top:14px}
+.gt-prog span{display:block;height:100%;width:0;background:var(--amb);transition:width .3s}
+.gt-err .btn{margin-top:14px}
+.gt-res{display:flex;flex-direction:column;align-items:center}
+.gt-hint{color:var(--ice);font-size:14px;margin:0 0 18px!important}
+.gt-stage{position:relative;display:flex;align-items:center;gap:18px}
+.gt-stack{position:relative;width:320px;height:450px;touch-action:pan-y;cursor:grab;user-select:none}
+.gt-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 22px;text-align:center;border:1px solid var(--line);background:linear-gradient(180deg,#0b1a1c,#060d10);box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:18px;overflow:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s}
+.gt-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--amb),var(--ice))}
+.gt-card .lbl{font-size:11px;margin-bottom:12px}
+.gt-card img.ty{width:120px;height:120px;object-fit:contain;margin-bottom:10px}
+.gt-card .gt-code{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:56px;letter-spacing:.04em;line-height:1}
+.gt-card .nm{color:var(--ice);font-weight:700;font-size:14px;margin:6px 0 10px}
+.gt-card .q{color:var(--mute);font-size:13px;font-style:italic;line-height:1.5;max-width:250px;margin:0}
+.gt-card svg{width:100%;max-width:260px}
+.gt-card .rq{color:var(--mute);font-size:12px;font-style:italic;margin-top:auto}
+.gt-card .rt{color:var(--ice);font-size:12px;font-weight:600;margin-bottom:6px}
+.gt-tiles{position:absolute;inset:0;display:flex;gap:12px;padding:12px;width:max-content;animation:gtscroll 40s linear infinite}
+.gt-tiles img{width:210px;height:100%;object-fit:cover;border-radius:12px}
+@keyframes gtscroll{to{transform:translateX(-50%)}}
+.gt-veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:rgba(3,7,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gt-veil b{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:32px;text-transform:uppercase;line-height:1}
+.gt-veil small{max-width:230px}
+.gt-ar{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);color:var(--ink);font-size:26px;line-height:1;background:rgba(2,4,7,.55)}
+.gt-ar:hover{border-color:var(--amb);color:var(--amb)}
+.gt-ar[disabled]{opacity:.25;cursor:default}
+.gt-dots{display:flex;gap:8px;margin-top:20px}
+.gt-dots i{width:8px;height:8px;border-radius:50%;background:rgba(159,230,220,.25)}
+.gt-dots i.on{background:var(--amb);width:22px;border-radius:4px}
+.gt-again{all:unset;cursor:pointer;margin-top:22px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gt-again:hover{color:var(--ink)}
+@media(max-width:560px){.gt-stack{width:270px;height:410px}.gt-ar{position:absolute;z-index:20;width:38px;height:38px}.gt-ar.l{left:-14px}.gt-ar.r{right:-14px}.gt-stage{gap:0}}
+.lb-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:40px 0 0;max-width:820px}
+.lb-cta h3{margin:0!important;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-size:clamp(24px,3vw,32px)!important;text-transform:uppercase;line-height:1.05}
+.lb-board{max-width:820px;margin:46px 0 0}
+.lb-board>.lbl{margin-bottom:14px}
+.lb-list{border:1px solid var(--line);background:linear-gradient(180deg,rgba(159,230,220,.05),rgba(159,230,220,.01))}
+.lb-row{display:flex;align-items:center;gap:14px;padding:14px 22px;border-top:1px solid var(--line)}
+.lb-row:first-child{border-top:0}
+.lb-rk{width:30px;flex:none;text-align:center;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:22px;color:var(--mute)}
+.lb-rk.m1{color:#f6c744}.lb-rk.m2{color:#c9d6d4}.lb-rk.m3{color:#d99a5b}
+.lb-av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ice)}
+.lb-mid{flex:1;min-width:0}
+.lb-nm{font-weight:700;font-size:16px;color:var(--ink)}
+.lb-pill{margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);border:1px solid rgba(246,199,68,.4);padding:2px 7px;vertical-align:2px}
+.lb-ty{font-size:12px;color:var(--mute)}
+.lb-ty b{color:var(--ice);letter-spacing:.06em}
+.lb-bar{height:3px;max-width:220px;margin-top:6px;background:rgba(159,230,220,.12)}
+.lb-bar span{display:block;height:100%;background:var(--ice)}
+.lb-row.top .lb-bar span{background:var(--amb)}
+.lb-sc{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--ink)}
+.lb-row.top .lb-sc{color:var(--amb)}
+@media(max-width:560px){.lb-row{padding:12px 14px;gap:10px}.lb-av{display:none}.lb-sc{font-size:28px}}
 </style>
 </head>
 <body>
@@ -270,16 +338,16 @@ footer .fsoc{display:flex;gap:14px;align-items:center}footer .fsoc a{display:inl
 <a href="#/golfers" data-p="golfers">Golfers</a>
 <a href="#/coaches" data-p="coaches">Coaches</a>
 <a href="#/about" data-p="about">About</a>
-<a href="golfti/index.html">Personality test</a>
-<a href="leaderboard/index.html">Leaderboard</a>
+<a href="#/golfti" data-p="golfti">Personality test</a>
+<a href="#/leaderboard" data-p="leaderboard">Leaderboard</a>
 <a href="#/contact" data-p="contact">Contact</a>
 </nav>
 <div class="top-r"><a class="btn pri hcta" href="https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&amp;ct=web_home&amp;mt=8" target="_blank" rel="noopener">Download the app</a><button class="menu-b" type="button" id="menuB" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
 <div class="mnav" id="mnav" aria-label="Menu">
 <a href="#/golfers">Golfers</a><a href="#/coaches">Coaches</a><a href="#/about">About</a>
-<a href="golfti/index.html">Personality test</a>
-<a href="leaderboard/index.html">Leaderboard</a>
+<a href="#/golfti">Personality test</a>
+<a href="#/leaderboard">Leaderboard</a>
 <a href="#/contact">Contact</a>
 <div class="cta"><a class="btn" href="https://youtu.be/R5ewWgLSDpY" target="_blank" rel="noopener" data-play="R5ewWgLSDpY">Watch the demo</a></div>
 </div>
@@ -360,6 +428,26 @@ footer .fsoc{display:flex;gap:14px;align-items:center}footer .fsoc a{display:inl
 <div class="cta rv"><a class="btn" href="https://www.linkedin.com/company/perflection-ai/jobs/" target="_blank" rel="noopener">Careers</a><a class="btn" href="#/contact">Contact</a></div>
 </template>
 
+<template id="p-golfti">
+<p class="tag rv">Golf personality test</p>
+<h2 class="hd rv" style="--d:.06s">What's your<br>GolfTI?</h2>
+<p class="lead rv" style="--d:.12s">Upload a swing video and our AI reveals your golf personality. It's like MBTI, but for the fairway.</p>
+<div class="gt rv" style="--d:.18s" id="gtApp">
+<label class="gt-drop" id="gtDrop"><input type="file" id="gtFile" accept="video/mp4,video/quicktime,video/webm" hidden><span class="gt-ic" aria-hidden="true">↑</span><b>Upload your swing video</b><small>MP4, MOV or WebM, up to 18 MB</small><small class="gt-fine">Your video is analyzed and discarded. Nothing is stored.</small></label>
+<div class="gt-load" id="gtLoad" hidden><span class="gt-spin" aria-hidden="true"></span><b id="gtLT">Preparing upload</b><small id="gtLS"></small><div class="gt-prog"><span id="gtP"></span></div></div>
+<div class="gt-err" id="gtErr" hidden><b>Something went wrong</b><small id="gtEM"></small><button class="btn" type="button" data-gt="reset">Try again</button></div>
+<div class="gt-res" id="gtRes" hidden><p class="gt-hint">Swipe or use the arrows to see your results.</p><div class="gt-stage"><button class="gt-ar l" type="button" data-gt="prev" aria-label="Previous card">‹</button><div class="gt-stack" id="gtStack"></div><button class="gt-ar r" type="button" data-gt="next" aria-label="Next card">›</button></div><div class="gt-dots" id="gtDots"></div><button class="gt-again" type="button" data-gt="reset">Try another swing</button></div>
+</div>
+</template>
+
+<template id="p-leaderboard">
+<p class="tag rv">Leaderboard</p>
+<h2 class="hd rv" style="--d:.06s">Who swings<br>it best?</h2>
+<p class="lead rv" style="--d:.12s">Swing Scores for celebs and pros, analyzed by SneakySwing.</p>
+<div class="lb-cta card rv" style="--d:.18s"><div><span class="lbl">Get on the board</span><h3>Analyze a swing, earn your Swing Score.</h3></div><a class="btn pri" href="https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&amp;ct=web_home&amp;mt=8" target="_blank" rel="noopener">Download the app</a></div>
+<div id="lbBoards"></div>
+</template>
+
 <template id="p-contact">
 <p class="tag rv">Contact</p>
 <h2 class="hd rv" style="--d:.06s">Let's talk.</h2>
@@ -438,7 +526,7 @@ footer .fsoc{display:flex;gap:14px;align-items:center}footer .fsoc a{display:inl
 <div class="cta" style="justify-content:center"><a class="btn pri" href="https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&amp;ct=web_home&amp;mt=8" target="_blank" rel="noopener">Download the app</a></div>
 </div></section>
 </main>
-<footer><span>© 2026 Perflection.AI, Inc.</span><span class="fsoc"><a href="https://www.instagram.com/trysneakyswing/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@trysneakyswing" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.linkedin.com/company/perflection-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-li"/></svg></a><a href="https://discord.gg/9mEKxpWuDR" target="_blank" rel="noopener" aria-label="Discord"><svg aria-hidden="true"><use href="#i-dc"/></svg></a></span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 36</span></footer>
+<footer><span>© 2026 Perflection.AI, Inc.</span><span class="fsoc"><a href="https://www.instagram.com/trysneakyswing/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.tiktok.com/@trysneakyswing" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a><a href="https://www.linkedin.com/company/perflection-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-li"/></svg></a><a href="https://discord.gg/9mEKxpWuDR" target="_blank" rel="noopener" aria-label="Discord"><svg aria-hidden="true"><use href="#i-dc"/></svg></a></span><span class="flinks"><a href="https://perflection.ai/legal/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://perflection.ai/legal/terms" target="_blank" rel="noopener">Terms</a></span><span>Preview of the next perflection.ai · Build 37</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1113,10 +1201,10 @@ var COACHES;{COACHES=[['Shannon Kneisler','Former LPGA Tour player · LPGA Class
  mnav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
  const onScroll=()=>{hdr.classList.toggle('scrolled',scrollY>40);hdr.classList.toggle('past',scrollY>innerHeight*.7)};addEventListener('scroll',onScroll,{passive:true});onScroll();
  let lastFocus=null;
- const route=()=>{const m=location.hash.match(/^#\/(golfers|coaches|about|contact)$/),p=m&&m[1];
+ const route=()=>{const m=location.hash.match(/^#\/(golfers|coaches|about|contact|golfti|leaderboard)$/),p=m&&m[1];
   document.querySelectorAll('.nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
   if(p){const t=$('p-'+p);sc.innerHTML='';sc.appendChild(t.content.cloneNode(true));sheet.scrollTop=0;
-   if(!sheet.classList.contains('on'))lastFocus=document.activeElement;sheet.classList.remove('on');void sheet.offsetWidth;sheet.classList.add('on');H.classList.add('sheet-on');sheet.setAttribute('aria-label',t.content.querySelector('.hd').textContent);$('sheetX').focus({preventScroll:true})}
+   if(!sheet.classList.contains('on'))lastFocus=document.activeElement;sheet.classList.remove('on');void sheet.offsetWidth;sheet.classList.add('on');H.classList.add('sheet-on');sheet.setAttribute('aria-label',t.content.querySelector('.hd').textContent);$('sheetX').focus({preventScroll:true});try{dispatchEvent(new CustomEvent('sheet',{detail:p}))}catch(_){}}
   else{sheet.classList.remove('on');H.classList.remove('sheet-on');$('sheetC').querySelectorAll('.vid.live').forEach(o=>{o.classList.remove('live');o.querySelectorAll('iframe').forEach(f=>f.remove())});if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}};
  const close=()=>{if(/^#\//.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){location.hash=''}}route()};
  $('sheetX').addEventListener('click',close);
@@ -1150,5 +1238,75 @@ var COACHES;{COACHES=[['Shannon Kneisler','Former LPGA Tour player · LPGA Class
  addEventListener('hashchange',route);route()}
 </script>
 
+<script>
+{
+const API='https://pl5f4r3thfntwwrepbjk36whhq0cfcou.lambda-url.us-east-1.on.aws/';
+const AS='https://perflection.ai/assets/';
+const DL='https://apps.apple.com/app/apple-store/id6754829630?pt=127675982&ct=web_home&mt=8';
+const FILE={TURF:'TUFT'};
+const TAG={VOID:'Gives off the energy of someone who has already left this world, yet somehow keeps producing disgustingly clean contact.',GOON:"Brings relentless energy and zero compression. The engine runs hot but the wheels don't turn.",TURF:'Leaves behind so much turf damage it looks less like golf and more like a hate crime against grass.',BOZO:'Brings nuclear power to every shot and negotiates exactly zero of it.',BRUH:'Everything looks fine until the downswing suddenly turns into a medical emergency.',COOM:'Could write a textbook on swing mechanics. The actual swing suggests the textbook was never opened.',PSSS:'The ball starts leaking right so fast it feels like the clubface already gave up at impact.',DUMB:'No setup, no plan, no visible brain activity, just vibes and blunt force trauma.',RIZZ:'Brings elite swagger, premium confidence, and a surprisingly high ratio of air swings to solid ones.',CRYK:'One bad shot is enough to send them into a full bucket-long emotional collapse.',SIMP:'Copies every coach drill with religious devotion and understands exactly none of it.',COPE:'Calls every horrifying miss "actually not bad" like denial is part of the pre-shot routine.',FERL:'Moves through the swing with the raw, unlicensed energy of a feral dog chasing a shopping cart.',DEAD:'No tempo, no rotation, no pulse, just a legally observable golf swing.',FLAIR:'Came to the range for one clean strike and twelve opportunities to look mysterious in the finish pose.',TRSH:'Fearless. Will swing at anything with zero survival instinct. The commitment is admirable, the result is not.'};
+const SUBS=['Studying every frame of your swing','Measuring clubhead speed and tempo','Mapping your wrist hinge and release','Comparing your swing plane to tour pros','Analyzing your weight shift and balance','Calculating club path and face angle','Detecting your power sequence','Scanning impact and follow-through','Cross-referencing 16 GolfTI types','Almost there, putting it all together'];
+const LBL=['Your GolfTI could be...','Or it could also be...','And it might just be...'];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=t=>AS+'golfti/'+(FILE[t]||t)+'.svg';
+const radar=d=>{const cx=125,cy=125,R=85,n=d.length||1,st=2*Math.PI/n,a0=-Math.PI/2,P=(i,r)=>[cx+r*Math.cos(a0+i*st),cy+r*Math.sin(a0+i*st)];let g='';
+ for(let l=1;l<=4;l++)g+='<polygon points="'+d.map((_,i)=>P(i,R*l/4).join(',')).join(' ')+'" fill="none" stroke="rgba(159,230,220,.18)"/>';
+ d.forEach((_,i)=>{const p=P(i,R);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="rgba(159,230,220,.14)"/>'});
+ const pts=d.map((x,i)=>P(i,Math.max(0,Math.min(10,+x.value||0))/10*R));
+ g+='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="rgba(159,230,220,.22)" stroke="#9fe6dc" stroke-width="2" stroke-linejoin="round"/>';
+ pts.forEach(p=>{g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#f6c744" stroke="#03070a" stroke-width="2"/>'});
+ d.forEach((x,i)=>{const p=P(i,R+18),top=p[1]<cy;const w=String(x.name||'').split(' ');g+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" dominant-baseline="'+(top?'auto':p[1]>cy?'hanging':'central')+'" fill="#a9b8b6" font-size="9" font-weight="600" font-family="Manrope,system-ui,sans-serif">'+w.map((t,j)=>'<tspan x="'+p[0]+'" dy="'+(j?11:(top?-8*(w.length-1):0))+'">'+esc(t)+'</tspan>').join('')+'</text>'});
+ return '<svg viewBox="0 0 250 250" aria-hidden="true">'+g+'</svg>'};
+async function call(body,tries=2){for(let a=0;;a++){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(r.status===502&&a<tries){await new Promise(z=>setTimeout(z,1500*(a+1)));continue}const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'Analysis failed');return j}catch(e){if(a>=tries)throw e;await new Promise(z=>setTimeout(z,1000*(a+1)))}}}
+function golfti(root){
+ const $=id=>root.querySelector('#'+id),drop=$('gtDrop'),inp=$('gtFile'),load=$('gtLoad'),err=$('gtErr'),res=$('gtRes'),stack=$('gtStack'),dots=$('gtDots');
+ let timers=[],idx=0,N=5,run=0;
+ const show=el=>{[drop,load,err,res].forEach(x=>x.hidden=x!==el)};
+ const clear=()=>{timers.forEach(clearInterval);timers=[]};
+ const fail=m=>{clear();$('gtEM').textContent=m;show(err)};
+ const place=()=>{[...stack.children].forEach((c,i)=>{const o=i-idx,a=Math.abs(o);c.style.transform='translateX('+(o*28)+'px) scale('+(1-a*.07)+') rotate('+(o*2.5)+'deg)';c.style.opacity=a>2?0:a===0?1:a===1?.55:.2;c.style.zIndex=10-a;c.style.pointerEvents=a?'none':'auto'});
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));root.querySelector('[data-gt=prev]').disabled=idx===0;root.querySelector('[data-gt=next]').disabled=idx===N-1};
+ const go=d=>{idx=Math.max(0,Math.min(N-1,idx+d));place()};
+ const results=r=>{const m=(r.matches||[]).slice(0,3);for(let i=m.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[m[i],m[j]]=[m[j],m[i]]}
+  let h='<div class="gt-card"><p class="rt">Based on your radar. Swipe to reveal your possible GolfTI</p>'+radar(r.radar||[])+'<p class="rq">'+esc(r.quote||'Your swing dimensions')+'</p></div>';
+  m.forEach((x,i)=>{h+='<div class="gt-card"><span class="lbl">'+LBL[i]+'</span><img class="ty" src="'+img(x.type)+'" alt="'+esc(x.type)+'" draggable="false"><div class="gt-code">'+esc(x.type)+'</div><p class="nm">'+esc(x.label)+'</p><p class="q">"'+esc(TAG[x.type]||x.label)+'"</p></div>'});
+  const tiles=['nutshell','fixes','drills','dynamics','home'];let t='';for(let k=0;k<2;k++)tiles.forEach(n=>{t+='<img src="'+AS+n+'.jpg" alt="" draggable="false">'});
+  h+='<div class="gt-card"><div class="gt-tiles">'+t+'</div><div class="gt-veil"><b>Wanna know your type?</b><small>Unlock your 16-type deep dive, deeper swing analysis and AI feedback.</small><a class="btn pri" href="'+DL+'" target="_blank" rel="noopener">Download the app</a></div></div>';
+  stack.innerHTML=h;N=stack.children.length;dots.innerHTML='<i></i>'.repeat(N);idx=0;place();show(res)};
+ const handle=async f=>{if(!f)return;
+  if(!/^video\/(mp4|quicktime|webm)$/.test(f.type)&&!/\.(mp4|mov|webm)$/i.test(f.name))return fail('Please upload a video file (MP4, MOV or WebM).');
+  if(f.size>18*1024*1024)return fail('That file is over 18 MB. Try a shorter clip.');
+  const my=++run;clear();show(load);const T=$('gtLT'),S=$('gtLS'),Pg=$('gtP');T.textContent='Preparing upload';S.textContent='Getting things ready';Pg.style.width='0';
+  const t0=Date.now();timers.push(setInterval(()=>{const t=Math.min((Date.now()-t0)/20000,.92);Pg.style.width=(Math.min(1-Math.pow(1-t,2.5),.92)*100)+'%'},200));
+  try{const p=await call({action:'presign'});if(my!==run)return;
+   T.textContent='Uploading your swing';S.textContent='Sending your video to our AI';
+   const u=await fetch(p.uploadUrl,{method:'PUT',headers:{'Content-Type':'video/mp4'},body:f});if(!u.ok)throw new Error('Video upload failed');if(my!==run)return;
+   T.textContent='Analyzing your GolfTI';let k=0;const sub=SUBS.slice().sort(()=>Math.random()-.5);S.textContent=sub[0];timers.push(setInterval(()=>{S.textContent=sub[++k%sub.length]},2500));
+   const r=await call({key:p.key});if(my!==run)return;clear();Pg.style.width='100%';results(r)}
+  catch(e){if(my===run)fail(e&&e.message?e.message:'Something went wrong.')}};
+ inp.addEventListener('change',()=>{handle(inp.files[0]);inp.value=''});
+ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+ drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');handle(e.dataTransfer.files[0])});
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(!b)return;const a=b.dataset.gt;if(a==='prev')go(-1);else if(a==='next')go(1);else if(a==='reset'){run++;clear();stack.innerHTML='';show(drop)}});
+ let x0=null;const down=x=>{x0=x},up=x=>{if(x0==null)return;const d=x-x0;x0=null;if(d<-50)go(1);else if(d>50)go(-1)};
+ stack.addEventListener('touchstart',e=>down(e.touches[0].clientX),{passive:true});
+ stack.addEventListener('touchend',e=>up(e.changedTouches[0].clientX));
+ stack.addEventListener('mousedown',e=>{if(e.target.closest('a'))return;e.preventDefault();down(e.clientX)});
+ addEventListener('mouseup',e=>up(e.clientX));
+ root.addEventListener('keydown',e=>{if(!res.hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});
+ return clear;
+}
+const BOARDS=[['Celebs &amp; pros',1,1,[['Sean Walsh','pro/celeb','VOID',93,1],['Luke Kwon','celeb','FLAIR',92,2],['Bryson DeChambeau','pro','VOID',92,2],['Sam Burns','pro','VOID',90,4],['Grant Horvat','celeb','RIZZ',90,4],['Jennie K-pop','celeb','VOID',86,6],['Micah Morris','celeb','VOID',86,7],['Brad Dalke','pro/celeb','COPE',84,8],['Garrett Clark','celeb','VOID',84,8],['Roger Federer','celeb','VOID',84,8],['David Raya','celeb','BRUH',84,8],['Matt Scharff','celeb','FERL',82,11],['Lebron James','celeb','BRUH',75,12],['Phil Mickelson','pro','FLAIR',74,13],['Tom Holland','celeb','RIZZ',74,14],['Kevin Hart','celeb','RIZZ',68,15],['Bubbie Golf','celeb','BRUH',68,16],['Steve Castaneda','celeb','BRUH',68,17],['Erling Haaland','celeb','BOZO',48,18]]],
+ ['Good Good',0,0,[['Sean Walsh','','RIZZ',93,1],['Luke Kwon','','FLAIR',92,2],['Grant Horvat','','RIZZ',90,3],['Brad Dalke','','COPE',84,4],['Garrett Clark','','VOID',84,4],['Bubbie Golf','','BRUH',68,6],['Steve Castaneda','','BRUH',68,6]]],
+ ['Soccer',0,0,[['David Raya','','BRUH',84,1],['Erling Haaland','','BOZO',48,2]]]];
+function boards(root){const el=root.querySelector('#lbBoards');if(!el)return;
+ el.innerHTML=BOARDS.map(([t,med,tag,rows])=>'<section class="lb-board rv"><span class="lbl">'+t+' leaderboard</span><div class="lb-list">'+rows.map(([n,tg,ty,sc,rk])=>{const m=med&&rk<=3;return '<div class="lb-row'+(m?' top':'')+'"><span class="lb-rk'+(m?' m'+rk:'')+'">'+(m?'★':rk)+'</span><span class="lb-av" aria-hidden="true">'+esc(n.split(' ').map(p=>p[0]).join(''))+'</span><div class="lb-mid"><div class="lb-nm">'+esc(n)+(tag&&tg?'<span class="lb-pill">'+esc(tg)+'</span>':'')+'</div><div class="lb-ty">Golf-MBTI: <b>'+esc(ty)+'</b></div><div class="lb-bar" aria-hidden="true"><span style="width:'+sc+'%"></span></div></div><span class="lb-sc" aria-label="Swing Score '+sc+'">'+sc+'</span></div>'}).join('')+'</div></section>').join('');}
+let stop=null;
+addEventListener('sheet',e=>{if(stop){stop();stop=null}const c=document.getElementById('sheetC');if(e.detail==='golfti')stop=golfti(c);else if(e.detail==='leaderboard')boards(c)});
+addEventListener('hashchange',()=>{if(!/^#\/golfti$/.test(location.hash)&&stop){stop();stop=null}});
+}
+
+</script>
 </body>
 </html>
