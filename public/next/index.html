@@ -1305,6 +1305,7 @@ function boards(root){const el=root.querySelector('#lbBoards');if(!el)return;
 let stop=null;
 addEventListener('sheet',e=>{if(stop){stop();stop=null}const c=document.getElementById('sheetC');if(e.detail==='golfti')stop=golfti(c);else if(e.detail==='leaderboard')boards(c)});
 addEventListener('hashchange',()=>{if(!/^#\/golfti$/.test(location.hash)&&stop){stop();stop=null}});
+{const m=location.hash.match(/^#\/(golfti|leaderboard)$/);if(m&&document.querySelector('#sheetC .gt,#sheetC #lbBoards'))dispatchEvent(new CustomEvent('sheet',{detail:m[1]}))}
 }
 
 </script>
