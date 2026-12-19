@@ -6,12 +6,7 @@ import { websiteAppStoreUrl } from '../utils/visitSource';
 // Tagged with where this visit came from (utils/visitSource.ts).
 const APP_STORE_URL = websiteAppStoreUrl();
 
-interface HeaderProps {
-  /** 'dark' is the Perflection Next look, used by the Golf Personality Test and Leaderboard pages. */
-  variant?: 'light' | 'dark';
-}
-
-export const Header: React.FC<HeaderProps> = ({ variant = 'light' }) => {
+export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -118,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'light' }) => {
   const logoUrl = getPath('assets/sneakyswing.png');
 
   return (
-    <header ref={navRef} className={`float-nav${variant === 'dark' ? ' float-nav--dark' : ''}${scrolled ? ' scrolled' : ''}`} id="nav">
+    <header ref={navRef} className={`float-nav${scrolled ? ' scrolled' : ''}`} id="nav">
       {/* Logo + Brand name */}
       <a
         className="float-nav__logo-group"

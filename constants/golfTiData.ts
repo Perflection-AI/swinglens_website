@@ -11,7 +11,7 @@ export type GolfTIType = typeof GOLFTI_TYPE_CODES[number];
 
 export const GOLFTI_TAGLINES: Record<string, string> = {
   VOID: 'Gives off the energy of someone who has already left this world, yet somehow keeps producing disgustingly clean contact.',
-  GOON: 'Brings relentless energy and zero compression. The engine runs hot but the wheels don\'t turn.',
+  GOON: 'Brings relentless energy and zero compression — the engine runs hot but the wheels don\'t turn.',
   TURF: 'Leaves behind so much turf damage it looks less like golf and more like a hate crime against grass.',
   BOZO: 'Brings nuclear power to every shot and negotiates exactly zero of it.',
   BRUH: 'Everything looks fine until the downswing suddenly turns into a medical emergency.',
@@ -54,7 +54,7 @@ export const ANALYZING_SUBTITLES = [
   'Analyzing your setup posture and alignment...',
   'Mapping your downswing transition move...',
   'Evaluating your finish position and balance...',
-  'Almost there, putting it all together...',
+  'Almost there — putting it all together...',
 ];
 
 // Card-specific subtitles — randomized each time user flips to that card
