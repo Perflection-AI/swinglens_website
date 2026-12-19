@@ -47,11 +47,17 @@ const social = [
   { href: 'https://discord.gg/9mEKxpWuDR', label: 'Discord', icon: <DiscordIcon className="w-4 h-4" /> },
 ];
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  /** 'dark' is the Perflection Next look, used by the Golf Personality Test and Leaderboard pages. */
+  variant?: 'default' | 'dark';
+}
+
+export const Footer: React.FC<FooterProps> = ({ variant = 'default' }) => {
   const logoUrl = getPath('assets/sneakyswing.png');
+  const isDark = variant === 'dark';
 
   return (
-    <footer style={{ background: '#111A05' }}>
+    <footer style={{ background: isDark ? '#03070a' : '#111A05' }} className={isDark ? 'sa-footer-dark' : undefined}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-8">
 
         {/* Top row */}
@@ -61,7 +67,7 @@ export const Footer: React.FC = () => {
           <div className="lg:flex-shrink-0 lg:w-64">
             <div className="flex items-center gap-2.5 mb-5">
               <img src={logoUrl} alt="Sneaky Academy" className="w-8 h-8 rounded-[8px]" />
-              <span className="font-display font-bold text-white text-base tracking-tight">Sneaky Academy</span>
+              <span className={isDark ? 'sa-footer-brand' : 'font-display font-bold text-white text-base tracking-tight'}>Sneaky Academy</span>
             </div>
             <p className="text-white/40 text-sm leading-relaxed mb-6 max-w-[220px]">
               Data-driven golf academy. Built for modern players and coaches worldwide.
