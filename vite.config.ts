@@ -26,6 +26,16 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
-      }
+      },
+      build: {
+        rollupOptions: {
+          // next-analytics: cookie banner and analytics for the marketing pages that
+          // scripts/postbuild.mjs builds from site/next.html.
+          input: {
+            main: path.resolve(__dirname, 'index.html'),
+            'next-analytics': path.resolve(__dirname, 'next-analytics.ts'),
+          },
+        },
+      },
     };
 });

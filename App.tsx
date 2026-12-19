@@ -25,11 +25,33 @@ import { getPath } from './utils/paths';
 import { linkPageType } from './utils/linkPages';
 import { startConsentedAnalytics } from './utils/consent';
 
+// Served as static pages built from site/next.html (scripts/postbuild.mjs PAGES with a sheet).
+const MARKETING_PATHS = ['/', '/students', '/coaches', '/about', '/golfti', '/leaderboard', '/contact'];
+
 const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   useEffect(() => {
+    let firstLoad = true;
     const handleLocationChange = () => {
+      // The marketing pages (/, /students, /coaches, ...) are built from site/next.html by
+      // scripts/postbuild.mjs. When a link inside the app (legal pages, invite pages) moves to
+      // one of them, load that page at the same address instead of the old React version.
+      // Only after a move inside the app: on the first load the static page was not found (for
+      // example /about/ with a slash), so go to the address without the slash once, or show the
+      // React page, and never reload the same address in a loop.
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (import.meta.env.PROD && MARKETING_PATHS.includes(path)) {
+        if (!firstLoad) {
+          window.location.replace(window.location.href);
+          return;
+        }
+        if (path !== window.location.pathname) {
+          window.location.replace(path + window.location.search + window.location.hash);
+          return;
+        }
+      }
+      firstLoad = false;
       setCurrentPath(window.location.pathname);
     };
 
