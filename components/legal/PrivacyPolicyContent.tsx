@@ -161,6 +161,18 @@ export const PrivacyPolicyContent: React.FC = () => {
             about SneakySwing), crash reports, and support communications that help us debug and
             improve the App.
           </li>
+          <li>
+            How you found the App: the ad, link, or QR code that led to your install, when you
+            installed and opened the App, that you created an account and how you signed up (such
+            as Apple, Google, or email), our internal account number, your IP address, device and
+            iOS details, and, only if you tap Allow when iPhone asks about tracking, your
+            device&apos;s advertising identifier.
+          </li>
+          <li>
+            Recordings of the screens between sign-up and your first swing analysis, so we can see
+            where new golfers get stuck. Text, pictures, and videos are covered before anything
+            leaves your phone. We never record coach, chat, camera, or video screens.
+          </li>
         </ul>
 
         <h3 className="mt-6 text-xl font-display font-bold text-ink">Website visits</h3>
@@ -178,6 +190,11 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>
             With your OK, Microsoft Clarity records how you move through pages (mouse movement,
             taps, and scrolling) as session recordings and heatmaps.
+          </li>
+          <li>
+            The pages you open, whether you read about the App&apos;s features, and whether you
+            tap a download button, together with Meta&apos;s cookies, your IP address, and your
+            browser type, which Meta Pixel sends to Meta.
           </li>
         </ul>
 
@@ -218,6 +235,10 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>
             To understand how people find and use the Site, which sources and campaigns bring visitors
             who download the App, and how our ads perform.
+          </li>
+          <li>
+            To measure which ads, links, creators, and events bring people who install the App and
+            create an account, and to show our ads to people who are more likely to want it.
           </li>
           <li>To comply with legal obligations and enforce our terms.</li>
         </ul>
@@ -264,21 +285,40 @@ export const PrivacyPolicyContent: React.FC = () => {
             payouts. Stripe handles this information under its own privacy policy.
           </li>
           <li>
-            <strong>PostHog:</strong> for product analytics about App and Site usage. We use PostHog
-            to understand feature usage, quality, and where visitors come from, not for targeted
-            advertising.
+            <strong>PostHog:</strong> for product analytics about App and Site usage. We use PostHog to understand feature usage, quality, and where visitors come from,
+            including the App recordings described in Section 2. We do not use PostHog data to
+            target ads.
           </li>
           <li>
             <strong>Google Analytics:</strong> for Site analytics, including Google signals, which
             lets Google add aggregated reports such as cross-device use and demographics for visitors
             signed in to a Google account who allow ad personalisation in their Google settings. We
-            also use it to measure how our ads perform. We do not use Site data for remarketing or
+            also use it to measure how our ads perform. We do not let Google use Site data for remarketing or
             personalised ads.
           </li>
           <li>
             <strong>Microsoft Clarity:</strong> for Site session recordings and heatmaps, only after
             you tap OK or Accept in the Site&apos;s analytics banner. It never runs on our invite, share,
             or login link pages.
+          </li>
+          <li>
+            <strong>Meta, on the Site:</strong> for Meta Pixel on the Site, which tells Meta about
+            the visits described in Section 2. Meta uses this to measure our ads on Facebook and
+            Instagram and to choose who sees them, and may also use it under its own privacy
+            policy. Meta Pixel never runs on our invite, share, login, or legal pages.
+          </li>
+          <li>
+            <strong>AppsFlyer:</strong> to tell us which ad, link, or QR code an install came
+            from. AppsFlyer receives the "How you found the App" details in Section 2. It does not
+            receive your swing videos, scores, reports, or chats.
+          </li>
+          <li>
+            <strong>Meta and TikTok, for the App:</strong> if you tap Allow when iPhone asks about
+            tracking, AppsFlyer can tell Meta and TikTok that the App was installed and an account
+            was created, with your device&apos;s advertising identifier, so they can count which
+            ads worked and improve who sees our ads. If you tap Ask App Not to Track, or were
+            never asked, we tell them nothing about you; Apple gives them anonymous ad results
+            only.
           </li>
           <li>
             <strong>Coaches you are connected with:</strong> you connect with a coach when you accept
@@ -319,8 +359,13 @@ export const PrivacyPolicyContent: React.FC = () => {
         </p>
         <p className="text-subtle">
           We do not sell personal information to data brokers. We do not share App data with data
-          brokers. We do not link data collected from the App with third-party data for
-          cross-app, cross-site, or advertising purposes. Site analytics are described in Section 5.
+          brokers. We link App data with other companies&apos; data for advertising only if you tap Allow
+          when iPhone asks about tracking, and only as described above. We never send ad companies
+          your name, email address, exact location, height, weight, swing videos, scores, reports, or
+          messages from the App, and we send them nothing about App users we know are under 18.
+          Some US state laws call letting Meta use Site visits for ads "sharing" or "targeted
+          advertising"; you can opt out under Cookie settings in the Site footer or with a Global
+          Privacy Control signal. Site analytics are described in Section 5.
         </p>
       </section>
 
@@ -329,19 +374,20 @@ export const PrivacyPolicyContent: React.FC = () => {
           5. Cookies and Tracking Technologies
         </h2>
         <p className="text-subtle">
-          <strong>On the Site.</strong> We use Google Analytics and PostHog to measure visits, and
-          Microsoft Clarity for session recordings. What runs depends on where your browser says you
-          are:
+          <strong>On the Site.</strong> We use Google Analytics and PostHog to measure visits, Meta Pixel to measure our ads,
+          and Microsoft Clarity for session recordings. What runs depends on where your browser
+          says you are:
         </p>
         <ul className="list-disc space-y-2 pl-6 text-subtle">
           <li>
             <strong>Europe (the EU and EEA, the United Kingdom, and Switzerland):</strong> nothing
             optional runs until you tap Accept. If you decline, Google Analytics sets no cookies and
-            receives only cookieless counts, and PostHog and Clarity do not load.
+            receives only cookieless counts, and PostHog, Meta Pixel, and Clarity do not
+            load.
           </li>
           <li>
-            <strong>Everywhere else:</strong> Google Analytics and PostHog run from your first visit,
-            and the banner tells you so. Tap Opt out to turn them off; Clarity runs only if you tap OK.
+            <strong>Everywhere else:</strong> Google Analytics, PostHog, and Meta Pixel run
+            from your first visit, and the banner tells you so. Tap Opt out to turn them off; Clarity runs only if you tap OK.
           </li>
           <li>
             If your browser sends a Global Privacy Control signal, we treat it as an opt-out and
@@ -360,9 +406,11 @@ export const PrivacyPolicyContent: React.FC = () => {
         </p>
         <p className="text-subtle">
           The App itself may use SDK-based diagnostics and product analytics to understand crashes,
-          feature usage, and service quality. Those tools are used to operate and improve the App,
-          not to serve targeted advertising and not to combine your App activity with third-party
-          advertising profiles.
+          feature usage, and service quality. Most of those tools are used only to operate and improve the App. AppsFlyer is
+          different: it measures which ads and links bring people to the App. iPhone asks new
+          golfers once whether the App may track them. If you tap Allow, AppsFlyer can use your
+          device&apos;s advertising identifier and tell Meta and TikTok about your install and
+          sign-up. If you do not, it does neither. The App works the same either way.
         </p>
       </section>
 
@@ -431,9 +479,13 @@ export const PrivacyPolicyContent: React.FC = () => {
             match, and report or block another golfer.
           </li>
           <li>
-            You can turn Site analytics on or off under Cookie settings in the Site footer, send a
+            You can turn Site analytics and Meta Pixel on or off under Cookie settings in the Site footer, send a
             Global Privacy Control signal from your browser, or use Google&apos;s Analytics opt-out
             browser add-on. You can turn off ad personalisation in your Google account settings.
+          </li>
+          <li>
+            You can change whether the App may track you at any time in iPhone Settings &gt;
+            Privacy &amp; Security &gt; Tracking.
           </li>
           <li>
             You can request access, correction, or deletion by contacting{' '}
@@ -465,8 +517,7 @@ export const PrivacyPolicyContent: React.FC = () => {
         <p className="text-subtle">
           The App is not intended for children under 13. If you believe a child under 13 has
           provided personal information through the App, contact us and we will take appropriate
-          steps to investigate and remove the data where required. Match is only for people 18 and
-          older.
+          steps to investigate and remove the data where required. Match is only for people 18 and older, and we aim our ads at people 18 and older.
         </p>
       </section>
 
