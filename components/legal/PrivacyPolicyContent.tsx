@@ -164,7 +164,7 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>
             How you found the App: the ad, link, or QR code that led to your install, when you
             installed and opened the App, that you created an account and how you signed up (such
-            as Apple, Google, or email), when your first swing analysis started, when you bought a
+            as Apple, Google, or email), when your first swing was uploaded and when its analysis started, when you bought a
             subscription (not which plan or the price), our internal account number, your IP address, device and
             iOS details, and, only if you tap Allow when iPhone asks about tracking, your
             device&apos;s advertising identifier.
@@ -315,8 +315,7 @@ export const PrivacyPolicyContent: React.FC = () => {
           </li>
           <li>
             <strong>Meta and TikTok, for the App:</strong> if you tap Allow when iPhone asks about
-            tracking, AppsFlyer can tell Meta and TikTok that the App was installed and an account
-            was created, with your device&apos;s advertising identifier, so they can count which
+            tracking, AppsFlyer can tell Meta and TikTok that the App was installed, an account was created, your first swing was uploaded and analyzed, and a subscription was bought (not which plan or the price), with your device&apos;s advertising identifier, so they can count which
             ads worked and improve who sees our ads. If you tap Ask App Not to Track, or were
             never asked, we tell them nothing about you; Apple gives them anonymous ad results
             only.
@@ -410,8 +409,7 @@ export const PrivacyPolicyContent: React.FC = () => {
           feature usage, and service quality. Most of those tools are used only to operate and improve the App. AppsFlyer is
           different: it measures which ads and links bring people to the App. iPhone asks new
           golfers once whether the App may track them. If you tap Allow, AppsFlyer can use your
-          device&apos;s advertising identifier and tell Meta and TikTok about your install and
-          sign-up. If you do not, it does neither. The App works the same either way.
+          device&apos;s advertising identifier and tell Meta and TikTok about your install, sign-up, first swing, and subscription. If you do not, it does neither. The App works the same either way.
         </p>
       </section>
 
