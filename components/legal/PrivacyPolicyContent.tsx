@@ -164,7 +164,8 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>
             How you found the App: the ad, link, or QR code that led to your install, when you
             installed and opened the App, that you created an account and how you signed up (such
-            as Apple, Google, or email), our internal account number, your IP address, device and
+            as Apple, Google, or email), when your first swing analysis started, when you bought a
+            subscription (not which plan or the price), our internal account number, your IP address, device and
             iOS details, and, only if you tap Allow when iPhone asks about tracking, your
             device&apos;s advertising identifier.
           </li>
