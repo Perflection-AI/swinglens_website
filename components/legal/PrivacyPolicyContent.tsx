@@ -157,22 +157,19 @@ export const PrivacyPolicyContent: React.FC = () => {
           </li>
           <li>Push notification token so we can deliver service notifications.</li>
           <li>
-            Product analytics (such as which features you use and, if you tell us, how you heard
+            Product analytics (such as which features you use; in your first week, the order of the buttons and screens you tap and the time between them, by button name only, never what you type or what is on the screen; and, if you tell us, how you heard
             about SneakySwing), crash reports, and support communications that help us debug and
             improve the App.
           </li>
           <li>
             How you found the App: the ad, link, or QR code that led to your install, when you
             installed and opened the App, that you created an account and how you signed up (such
-            as Apple, Google, or email), when your first swing was uploaded and when its analysis started, when you bought a
-            subscription (not which plan or the price), our internal account number, your IP address, device and
+            as Apple, Google, or email), when your first swing was uploaded and when its analysis started, when you paid for something in the App and how much (a trial, subscription, renewal, or coach review; not which plan or item), for coaches when a golfer first paid you for a review (not how much), our internal account number, your IP address, device and
             iOS details, and, only if you tap Allow when iPhone asks about tracking, your
             device&apos;s advertising identifier.
           </li>
           <li>
-            Recordings of the screens between sign-up and your first swing analysis, so we can see
-            where new golfers get stuck. Text, pictures, and videos are covered before anything
-            leaves your phone. We never record coach, chat, camera, or video screens.
+            Recordings of the App&apos;s first screens (the welcome screens, and where you choose to log in or sign up and whether you&apos;re a golfer or a coach), of the screens between a golfer&apos;s sign-up and their first swing analysis, and of a new coach&apos;s first week on screens with no golfer on them (Home before your first student, your review price, your own page, and your own reference clips), so we can see where new people get stuck. Text, pictures, and videos are covered before anything leaves your phone. We never record the screens where you type an email, password, or code, or any chat, camera, video, or screen that shows a golfer to a coach.
           </li>
         </ul>
 
@@ -313,13 +310,12 @@ export const PrivacyPolicyContent: React.FC = () => {
             from. AppsFlyer receives the "How you found the App" details in Section 2. It also
             learns the first time you do a few things in the App, such as uploading or analyzing a
             swing, adding a friend, posting, joining a group, finishing a round, or chatting with
-            Sneakie, and for coaches, sending feedback, getting a first student, or setting up
-            payouts. It learns only that it happened. It does not receive your swing videos, scores,
+            Sneakie, and for coaches, sending feedback, getting a first student, setting up payouts, or getting a first paid review. It learns only that it happened, and for a payment how much was paid. It does not receive your swing videos, scores,
             reports, or chats.
           </li>
           <li>
             <strong>Meta and TikTok, for the App:</strong> if you tap Allow when iPhone asks about
-            tracking, AppsFlyer can tell Meta and TikTok that the App was installed, an account was created, your first swing was uploaded and analyzed, you came back on a second day, you first sent a swing to a coach, and a trial, subscription, or other purchase was made (not which plan, item, or price), with your device&apos;s advertising identifier, so they can count which
+            tracking, AppsFlyer can tell Meta and TikTok that the App was installed, an account was created, your first swing was uploaded and analyzed, you came back on a second day, you first sent a swing to a coach, a trial, subscription, renewal, or other purchase was made and how much was paid (not which plan or item), and, for coaches, that a golfer first paid you for a review (not how much), with your device&apos;s advertising identifier, so they can count which
             ads worked and improve who sees our ads. If you tap Ask App Not to Track, or were
             never asked, we tell them nothing about you; Apple gives them anonymous ad results
             only.
