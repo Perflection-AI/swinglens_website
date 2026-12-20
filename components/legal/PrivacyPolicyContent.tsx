@@ -310,12 +310,16 @@ export const PrivacyPolicyContent: React.FC = () => {
           </li>
           <li>
             <strong>AppsFlyer:</strong> to tell us which ad, link, or QR code an install came
-            from. AppsFlyer receives the "How you found the App" details in Section 2. It does not
-            receive your swing videos, scores, reports, or chats.
+            from. AppsFlyer receives the "How you found the App" details in Section 2. It also
+            learns the first time you do a few things in the App, such as uploading or analyzing a
+            swing, adding a friend, posting, joining a group, finishing a round, or chatting with
+            Sneakie, and for coaches, sending feedback, getting a first student, or setting up
+            payouts. It learns only that it happened. It does not receive your swing videos, scores,
+            reports, or chats.
           </li>
           <li>
             <strong>Meta and TikTok, for the App:</strong> if you tap Allow when iPhone asks about
-            tracking, AppsFlyer can tell Meta and TikTok that the App was installed, an account was created, your first swing was uploaded and analyzed, and a subscription was bought (not which plan or the price), with your device&apos;s advertising identifier, so they can count which
+            tracking, AppsFlyer can tell Meta and TikTok that the App was installed, an account was created, your first swing was uploaded and analyzed, you came back on a second day, you first sent a swing to a coach, and a trial, subscription, or other purchase was made (not which plan, item, or price), with your device&apos;s advertising identifier, so they can count which
             ads worked and improve who sees our ads. If you tap Ask App Not to Track, or were
             never asked, we tell them nothing about you; Apple gives them anonymous ad results
             only.
@@ -409,7 +413,7 @@ export const PrivacyPolicyContent: React.FC = () => {
           feature usage, and service quality. Most of those tools are used only to operate and improve the App. AppsFlyer is
           different: it measures which ads and links bring people to the App. iPhone asks new
           golfers once whether the App may track them. If you tap Allow, AppsFlyer can use your
-          device&apos;s advertising identifier and tell Meta and TikTok about your install, sign-up, first swing, and subscription. If you do not, it does neither. The App works the same either way.
+          device&apos;s advertising identifier and tell Meta and TikTok about your install, sign-up, first swing, return visit, first swing sent to a coach, and purchases. If you do not, it does neither. The App works the same either way.
         </p>
       </section>
 
