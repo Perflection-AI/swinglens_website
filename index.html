@@ -4,15 +4,16 @@
     <script>
       // Analytics bootstrap. Runs before anything else on the page.
       //
-      // One analytics choice covers Google Analytics, Microsoft Clarity and PostHog (utils/consent.ts).
+      // One analytics choice covers Google Analytics, Microsoft Clarity, PostHog and Meta Pixel (utils/consent.ts).
       // Here, before gtag.js loads, Google gets its Consent Mode v2 default:
       //  - granted if this visitor accepted on an earlier visit, or has made no choice yet and is in
       //    an opt-out ("notice") region: a non-European time zone and no Global Privacy Control;
       //  - denied otherwise (European / UTC / unknown time zone, GPC, or an earlier Decline / Opt out).
       //    Denied, gtag.js sets no cookies and sends only cookieless pings.
       // With no choice yet, a second default keeps visitors whose IP address Google places in the
-      // EEA, the UK or Switzerland denied whatever their time zone. Clarity and PostHog load later from
-      // the bundle (PostHog by default in notice regions, Clarity only after an explicit OK/Accept).
+      // EEA, the UK or Switzerland denied whatever their time zone. Clarity, PostHog and Meta Pixel load
+      // later from the bundle (PostHog and Meta Pixel by default in notice regions, Clarity only after an
+      // explicit OK/Accept).
       (function () {
         var path = window.location.pathname || '/';
         var normalizedPath = path.replace(/\/+$/, '') || '/';
@@ -38,17 +39,22 @@
           document.head.appendChild(referrerPolicy);
         }
 
-        // Same key, lifetime, states and opt-in rule as utils/consent.ts (OPT_IN_TIME_ZONE, bannerMode).
-        var choice = null;
-        try {
-          var stored = JSON.parse(window.localStorage.getItem('sl_consent_v1') || 'null');
-          if (stored && (stored.choice === 'granted' || stored.choice === 'denied') &&
-            typeof stored.at === 'number' && Date.now() - stored.at <= 365 * 24 * 60 * 60 * 1000) {
-            choice = stored.choice;
+        // Same keys, lifetime, states and opt-in rule as utils/consent.ts (readConsent, OPT_IN_TIME_ZONE,
+        // bannerMode). sl_consent_v1 is the choice from before Meta Pixel: only a "denied" still counts.
+        var readChoice = function (key) {
+          try {
+            var stored = JSON.parse(window.localStorage.getItem(key) || 'null');
+            if (stored && (stored.choice === 'granted' || stored.choice === 'denied') &&
+              typeof stored.at === 'number' && Date.now() - stored.at <= 365 * 24 * 60 * 60 * 1000) {
+              return stored.choice;
+            }
+          } catch (e) {
+            // Unreadable storage: no choice.
           }
-        } catch (e) {
-          choice = null;
-        }
+          return null;
+        };
+        var choice = readChoice('sl_consent_v2') ||
+          (readChoice('sl_consent_v1') === 'denied' ? 'denied' : null);
         var zone = '';
         try {
           zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';

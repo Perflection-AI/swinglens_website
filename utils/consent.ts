@@ -1,4 +1,5 @@
 import { linkPageType } from './linkPages';
+import { loadMetaPixel, shutDownMetaPixel } from './metaPixel';
 import { loadPostHog, shutDownPostHog } from './posthog';
 
 /**
@@ -7,25 +8,28 @@ import { loadPostHog, shutDownPostHog } from './posthog';
  *  - Opt-in ("choice" banner): visitors whose browser is set to a European time zone (the EU/EEA,
  *    the UK and Switzerland need consent before analytics cookies), an unknown or UTC time zone, or
  *    who send Global Privacy Control. Nothing optional runs until Accept: Google Analytics stays in
- *    Consent Mode v2 with every storage type denied (no cookies, cookieless pings only); Clarity
- *    and PostHog never load.
- *  - Opt-out ("notice" banner): everyone else. Google Analytics and PostHog run from the first page
- *    view; the banner says so and offers OK and Opt out. Opt out turns them off for real. Clarity
+ *    Consent Mode v2 with every storage type denied (no cookies, cookieless pings only); Clarity,
+ *    PostHog and Meta Pixel never load.
+ *  - Opt-out ("notice" banner): everyone else. Google Analytics, PostHog and Meta Pixel run from the
+ *    first page view; the banner says so and offers OK and Opt out. Opt out turns them off for real. Clarity
  *    (session recordings) still waits for an explicit OK/Accept everywhere: recording tools are
  *    what US wiretap-law suits target.
- *  - Accept / OK: Google Analytics gets analytics and ads storage, PostHog loads, Clarity loads
- *    (never on link pages, see utils/linkPages.ts).
+ *  - Accept / OK: Google Analytics gets analytics and ads storage, PostHog loads, and Meta Pixel and
+ *    Clarity load (neither ever on link pages, see utils/linkPages.ts).
  *  - Legal pages (/privacy, /terms, /legal/…) load no analytics whatever the choice.
  *
  * The choice is kept in localStorage for a year, then the banner asks again. The inline script at
- * the top of index.html reads the same key and repeats the time-zone and GPC rule to set Google's
- * consent default before gtag.js loads: keep STORAGE_KEY, MAX_AGE_MS, OPT_IN_TIME_ZONE and the
+ * the top of index.html reads the same keys and repeats the time-zone and GPC rule to set Google's
+ * consent default before gtag.js loads: keep STORAGE_KEY, OLD_STORAGE_KEY, MAX_AGE_MS, OPT_IN_TIME_ZONE and the
  * consent states below in step with it. Google also gets a region default that keeps visitors whose
  * IP address is in the EEA, the UK or Switzerland denied until they choose, whatever their time zone.
  */
 export type ConsentChoice = 'granted' | 'denied';
 
-const STORAGE_KEY = 'sl_consent_v1';
+const STORAGE_KEY = 'sl_consent_v2';
+// The choice made before Meta Pixel was on the site (December 2026). A Decline / Opt out still
+// stands. An OK / Accept did not cover Meta, so those visitors see the new banner.
+const OLD_STORAGE_KEY = 'sl_consent_v1';
 const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 const OPEN_SETTINGS_EVENT = 'sl:open-cookie-settings';
 
@@ -55,9 +59,9 @@ declare global {
 /** Legal pages: the inline script in index.html set this and loaded nothing. */
 export const analyticsDisabledHere = (): boolean => window.__DISABLE_SITE_ANALYTICS__ === true;
 
-export const readConsent = (): ConsentChoice | null => {
+const readStored = (key: string): ConsentChoice | null => {
   try {
-    const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null');
+    const stored = JSON.parse(window.localStorage.getItem(key) ?? 'null');
     if (!stored || (stored.choice !== 'granted' && stored.choice !== 'denied')) return null;
     if (typeof stored.at !== 'number' || Date.now() - stored.at > MAX_AGE_MS) return null;
     return stored.choice;
@@ -65,6 +69,9 @@ export const readConsent = (): ConsentChoice | null => {
     return null;
   }
 };
+
+export const readConsent = (): ConsentChoice | null =>
+  readStored(STORAGE_KEY) ?? (readStored(OLD_STORAGE_KEY) === 'denied' ? 'denied' : null);
 
 /**
  * Time zones where analytics wait for Accept: Europe (EU/EEA, UK, Switzerland and their neighbours),
@@ -100,10 +107,11 @@ export const effectiveConsent = (): ConsentChoice | null =>
 
 let postHogStarted = false;
 let clarityStarted = false;
+let pixelStarted = false;
 
 /**
- * PostHog whenever analytics are on; Clarity only after an explicit OK/Accept. Once each per page
- * view, never on legal pages, Clarity never on link pages.
+ * PostHog and Meta Pixel whenever analytics are on; Clarity only after an explicit OK/Accept. Once
+ * each per page view, never on legal pages, Meta Pixel and Clarity never on link pages.
  */
 const loadOptionalTools = (explicitOk: boolean): void => {
   if (analyticsDisabledHere()) return;
@@ -111,6 +119,7 @@ const loadOptionalTools = (explicitOk: boolean): void => {
     postHogStarted = true;
     void loadPostHog();
   }
+  pixelStarted = loadMetaPixel();
   if (explicitOk && !clarityStarted && !linkPageType()) {
     clarityStarted = true;
     loadClarity();
@@ -141,10 +150,11 @@ export const saveConsent = (choice: ConsentChoice): void => {
   }
 
   // Decline / Opt out while tools ran (the notice default, or an earlier Accept): drop what they
-  // stored, and reload so Clarity and PostHog, if they were running on this page, are gone too.
+  // stored, and reload so Clarity, PostHog and Meta Pixel, if they ran on this page, are gone too.
   shutDownPostHog();
+  shutDownMetaPixel();
   const hadData = clearAnalyticsStorage();
-  if (postHogStarted || clarityStarted || hadData) window.location.reload();
+  if (postHogStarted || clarityStarted || pixelStarted || hadData) window.location.reload();
 };
 
 /** The footer's "Cookie settings" link. */
@@ -170,10 +180,10 @@ const loadClarity = (): void => {
   })(window, document, 'clarity', 'script', 'xxdpzczu01');
 };
 
-// First-party cookies the three tools set: Google Analytics / Ads (_ga, _ga_<id>, _gid, _gat,
-// _gcl_*), Clarity (_clck, _clsk) and PostHog (ph_*). Clarity's own clarity.ms cookies belong to
+// First-party cookies the tools set: Google Analytics / Ads (_ga, _ga_<id>, _gid, _gat, _gcl_*),
+// Clarity (_clck, _clsk), PostHog (ph_*) and Meta Pixel (_fbp, _fbc). Clarity's own clarity.ms cookies belong to
 // Microsoft's domain and can't be removed from here.
-const ANALYTICS_COOKIE = /^(_ga|_gid|_gat|_gcl_|_clck|_clsk|ph_)/;
+const ANALYTICS_COOKIE = /^(_ga|_gid|_gat|_gcl_|_clck|_clsk|_fbp|_fbc|ph_)/;
 
 /** Removes the tools' cookies and PostHog's storage. Returns whether anything was there. */
 const clearAnalyticsStorage = (): boolean => {

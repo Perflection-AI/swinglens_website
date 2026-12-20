@@ -16,7 +16,7 @@ import { getPath } from '../utils/paths';
  * one tap each.
  *  - "choice" (Europe, UTC/unknown time zone, Global Privacy Control): Decline / Accept; nothing
  *    optional runs until Accept.
- *  - "notice" (everywhere else): Opt out / OK; Google Analytics and PostHog already run, OK also
+ *  - "notice" (everywhere else): Opt out / OK; Google Analytics, PostHog and Meta Pixel already run, OK also
  *    allows Clarity's session recordings, Opt out turns everything off.
  * Legal pages never open it on their own: they load no analytics.
  *
@@ -78,15 +78,16 @@ export const ConsentBanner: React.FC = () => {
         <p id="cookie-banner-text" className="text-subtle text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed">
           {mode === 'notice' ? (
             <>
-              We use Google Analytics and PostHog to learn how people find and use this site. OK
-              also allows Microsoft Clarity session recordings; Opt out turns all of them off. Change
-              it later in{' '}
+              We use Google Analytics, PostHog and Meta Pixel to learn how people find and use this
+              site and how our ads perform; Meta can also use your visit for ads. OK also allows
+              Microsoft Clarity session recordings; Opt out turns all of them off. Change it later in{' '}
             </>
           ) : (
             <>
-              With your OK, Google Analytics, Microsoft Clarity (session recordings) and PostHog
-              measure how visitors use this site and how our ads perform. Decline and they set no
-              cookies; Google gets only cookieless counts. Change it later in{' '}
+              With your OK, Google Analytics, Microsoft Clarity (session recordings), PostHog and Meta
+              Pixel measure how visitors use this site and how our ads perform, and Meta can use your
+              visit for ads. Decline and they set no cookies; Google gets only cookieless counts.
+              Change it later in{' '}
             </>
           )}
           <span className="text-ink font-semibold">Cookie settings</span>, in the site footer.{' '}

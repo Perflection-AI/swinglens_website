@@ -16,6 +16,7 @@ import {
   startConsentedAnalytics,
 } from './utils/consent';
 import { trackAppStoreTap } from './utils/analytics';
+import { trackFeaturesRead } from './utils/metaPixel';
 import { websiteAppStoreUrl } from './utils/visitSource';
 
 startConsentedAnalytics();
@@ -38,6 +39,28 @@ document.addEventListener(
   },
   true,
 );
+
+// "Read what the app does": the Capture or Diagnose chapter on screen for two seconds, or the
+// golfers' page open. Meta Pixel's ViewContent, at most once per page load.
+const READ_MS = 2000;
+const features = document.querySelectorAll('#c1, #c3');
+if (features.length && 'IntersectionObserver' in window) {
+  const timers = new Map<Element, number>();
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ target, isIntersecting }) => {
+        window.clearTimeout(timers.get(target));
+        if (isIntersecting) timers.set(target, window.setTimeout(trackFeaturesRead, READ_MS));
+      }),
+    { threshold: 0.4 },
+  );
+  features.forEach((chapter) => observer.observe(chapter));
+}
+const onSheet = (name: unknown) => {
+  if (name === 'golfers') window.setTimeout(trackFeaturesRead, READ_MS);
+};
+window.addEventListener('sheet', (e) => onSheet((e as CustomEvent).detail));
+onSheet((window as Window & { __nxSheet?: string | null }).__nxSheet);
 
 // Footer "Cookie settings".
 const settings = document.getElementById('ckSet');
@@ -86,8 +109,8 @@ const open = () => {
   box.setAttribute('aria-labelledby', 'sa-ck-t');
   box.setAttribute('aria-describedby', 'sa-ck-d');
   const text = notice
-    ? 'We use Google Analytics and PostHog to learn how people find and use this site. OK also allows Microsoft Clarity session recordings; Opt out turns all of them off. Change it later in '
-    : 'With your OK, Google Analytics, Microsoft Clarity (session recordings) and PostHog measure how visitors use this site and how our ads perform. Decline and they set no cookies; Google gets only cookieless counts. Change it later in ';
+    ? 'We use Google Analytics, PostHog and Meta Pixel to learn how people find and use this site and how our ads perform; Meta can also use your visit for ads. OK also allows Microsoft Clarity session recordings; Opt out turns all of them off. Change it later in '
+    : 'With your OK, Google Analytics, Microsoft Clarity (session recordings), PostHog and Meta Pixel measure how visitors use this site and how our ads perform, and Meta can use your visit for ads. Decline and they set no cookies; Google gets only cookieless counts. Change it later in ';
   const currentLabel = current
     ? current === 'granted'
       ? notice ? 'OK' : 'Accepted'
