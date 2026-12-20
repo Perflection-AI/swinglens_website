@@ -1168,14 +1168,14 @@ const tick=now=>{
  orbitMat.opacity=.2*sysW;orbitG.visible=sysW>.01;
  // ball labels: golf first, then nearest moons; a label that would collide with one already placed (or the chapter rail) hides
  const placed=[],railX=vw>760?vw-190:vw+999;
- {tmp.copy(CEN).project(cam);const vis=w6>.3;goldEl.style.opacity=vis?(w6-.3)/.7:0;
-  if(vis){const pr=R/cam.position.distanceTo(CEN)/Math.tan(cam.fov*Math.PI/360)*vh*.5,x=(tmp.x*.5+.5)*vw,y=(-tmp.y*.5+.5)*vh+pr+6;goldEl.style.transform=`translate(calc(${x}px - 50%),${y}px)`;placed.push([x,y+8,goldEl.offsetWidth||40])}}
+ // on phones the planet labels stay off the chapter text
+ let txtR=null;if(vw<760&&w6>.3){for(const p of pnls){const r=p.getBoundingClientRect();if(r.bottom>0&&r.top<vh){txtR=r;break}}}
+ {tmp.copy(CEN).project(cam);let vis=w6>.3;
+  if(vis){const pr=R/cam.position.distanceTo(CEN)/Math.tan(cam.fov*Math.PI/360)*vh*.5,x=(tmp.x*.5+.5)*vw,y=(-tmp.y*.5+.5)*vh+pr+6;goldEl.style.transform=`translate(calc(${x}px - 50%),${y}px)`;const gw=goldEl.offsetWidth||40;if(txtR&&x+gw/2>txtR.left-8&&x-gw/2<txtR.right+8&&y+18>txtR.top-8&&y<txtR.bottom+8)vis=false;else placed.push([x,y+8,gw])}goldEl.style.opacity=vis?(w6-.3)/.7:0;
  moons.forEach(o=>{const a=o.ph+(RM?0:time*o.sp*.12);o.mm.position.set(Math.cos(a)*o.orb,0,Math.sin(a)*o.orb).add(CEN);
   o.mm.visible=sysW>.01;o.mm.scale.setScalar(.25+.75*sysW);if(!RM)o.mm.rotation.y+=dt*.2;
   o.mm.material.uniforms.uL1.value.copy(CEN).sub(o.mm.position).normalize().transformDirection(cam.matrixWorldInverse);
   o.d=cam.position.distanceTo(o.mm.position)});
- // on phones the planet labels stay off the chapter text
- let txtR=null;if(vw<760&&w6>.3){for(const p of pnls){const r=p.getBoundingClientRect();if(r.bottom>0&&r.top<vh){txtR=r;break}}}
  [...moons].sort((a,b)=>a.d-b.d).forEach(o=>{
   tmp.copy(o.mm.position);tmp.project(cam);let vis=w6>.3&&tmp.z<1;
   if(vis){const pr=o.sz/o.d/Math.tan(cam.fov*Math.PI/360)*vh*.5,x=(tmp.x*.5+.5)*vw,y=(-tmp.y*.5+.5)*vh+pr+4,bw=o.bw||(o.bw=o.el.offsetWidth||60);
