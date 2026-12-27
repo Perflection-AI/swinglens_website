@@ -9,7 +9,7 @@ export const PrivacyPolicyContent: React.FC = () => {
           Perflection.AI, Inc. ("we," "us," or "our") provides the SneakySwing mobile app (the
           "App"). This policy explains how we collect, use, disclose, and protect information when
           you create an account, record or upload golf swing videos, receive motion or AI analysis,
-          chat with the App&apos;s AI coach, use Match to meet golfers near you, connect with a coach
+          chat with the App&apos;s AI coach, use Match to meet other golfers, use Community, play a round of golf with the App, connect with a coach
           or share reports with one, invite students or send them videos and feedback as a coach,
           pay a coach for a review or receive payouts as a coach, purchase digital entitlements in
           the App, receive emails from us, or contact support. It also covers our website,
@@ -112,14 +112,101 @@ export const PrivacyPolicyContent: React.FC = () => {
             Your card also shows your display name.
           </li>
           <li>
-            Your birthday, which the App asks for only to check that you are 18 or older. We store
-            that you confirmed this and when, not the birthday itself. The App keeps it on your phone
-            so you do not have to enter it again.
+            That you confirmed you are 18 or older, and when. We do not ask for your birthday. Older
+            versions of the App asked for it to check your age; we did not store it.
           </li>
           <li>Which golfers you like or pass on, your matches, and the messages you send in Match.</li>
           <li>
             Reports and blocks you make: the reason you pick, any details you write, and a copy of
             the reported golfer&apos;s card as it was at that moment.
+          </li>
+        </ul>
+
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">Rounds of golf</h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            If you play a round in the App, we save the course, the tee, when you played, and the
+            scorecard: scores, putts, fairways, greens, and penalties, and the names you type for
+            the people you play with.
+          </li>
+          <li>
+            Your location, only if you allow it. During a round the App uses it to show how far you
+            are from the green, also while your phone is locked or in your pocket. This is worked
+            out on your phone. We do not receive or store where you are, except for the one spot
+            included in a problem report you send.
+          </li>
+          <li>
+            The clubs you carry and how far you hit them, if you tell us.
+          </li>
+          <li>
+            If you ask us for a course map, the course and what you write.
+          </li>
+        </ul>
+
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">The caddie and your microphone</h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            With Live Caddie on, the microphone stays on during a round so you can ask questions
+            without touching your phone. It is on until you turn it off. Your phone turns the sound
+            into words itself. We do not record the sound or send it anywhere.
+          </li>
+          <li>
+            When your question needs our AI, it is sent as text, together with the hole, the
+            distances on your screen, your clubs, your score so far, and a short summary of what the
+            App knows about your golf, such as your coach&apos;s notes and your own answers. We do
+            not add your location or the names of the people you play with.
+          </li>
+          <li>
+            A sentence is sent only if it starts with the caddie&apos;s name or sounds like a
+            question for a caddie. Everything else is ignored: it is not sent or kept. Because the
+            microphone hears people near you, a question someone else asks could be sent in the same
+            way.
+          </li>
+          <li>
+            After a round in which you talked with the caddie, your questions and its answers are
+            sent once to write a short note, such as &quot;working on tempo.&quot; We keep the note,
+            not the conversation. The caddie and the AI coach can use it later.
+          </li>
+          <li>
+            The App also uses the microphone when you record a swing video or a voice note, send a
+            voice message, or speak instead of typing. Recordings you make this way are saved with
+            the video or message they belong to.
+          </li>
+        </ul>
+
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">Problem reports</h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            When you tell the App something is wrong, we receive your words, a picture of your
+            screen, a photo if you add one, and details that help us find the cause: the last
+            screens and buttons you used, the last few minutes of the App&apos;s technical log, and
+            your phone&apos;s model, iOS version, connection, free space, language, and time zone.
+          </li>
+          <li>
+            If you are playing a round, the report also has the course and hole, where you were
+            standing, the distances shown, your last questions to the caddie, and your own
+            scorecard.
+          </li>
+          <li>
+            Our team receives the report by email with your name and email address. You can undo a
+            report for a few minutes after you send it.
+          </li>
+        </ul>
+
+        <h3 className="mt-6 text-xl font-display font-bold text-ink">Community</h3>
+        <ul className="list-disc space-y-2 pl-6 text-subtle">
+          <li>
+            What you post and write: swings you post, captions, comments, cheers, groups and
+            challenges you join, and the messages, photos, videos, voice messages, and swings you
+            send to friends and groups.
+          </li>
+          <li>
+            Your friends and friend requests, your friend code, your home course or range if you add
+            it, who you block, and what you report. When you report something, our team receives it
+            by email with the reported content.
+          </li>
+          <li>
+            Your answer when we ask whether you are 18 or older.
           </li>
         </ul>
 
@@ -257,11 +344,11 @@ export const PrivacyPolicyContent: React.FC = () => {
             <strong>Google:</strong> for Google Sign-In; Google Gemini models, which help write
             reports (and may receive a shortened copy of your swing video for this), AI coach
             replies, summaries of coach voice-overs, and translations; Google Cloud, which runs our
-            motion-analysis models; and Google Workspace, which sends our emails.
+            motion-analysis models; and Google Workspace, which sends our emails. Google also answers questions to the caddie and writes the short note after a round. It receives the text described under &quot;The caddie and your microphone,&quot; never sound.
           </li>
           <li>
             <strong>OpenAI:</strong> to write swing reports. We send still frames from your swing
-            video, motion data measured from it, and the instructions for the report.
+            video, motion data measured from it, and the instructions for the report. OpenAI also helps make your 3D swing video. We send still pictures from your swing video to find the club and the ball, and to see what you are wearing and the color of your hair and skin, so the 3D figure looks like you.
           </li>
           <li>
             <strong>Groq:</strong> to turn the spoken voice-over in a coach&apos;s video feedback into
@@ -339,12 +426,35 @@ export const PrivacyPolicyContent: React.FC = () => {
             to their own account. Share these links only with the people you mean them for.
           </li>
           <li>
-            <strong>Other golfers in Match:</strong> while your Match card is on, golfers who use
-            Match within about 50 miles of your area can see your display name, the swing you picked
+            <strong>Other golfers in Match:</strong> while your Match card is on, other golfers who use Match can see it. We show golfers near you first, then golfers farther away. They can see your display name, the swing you picked
             (and play it), your level if you show it, your area as you typed it with a rough distance
             in miles, and your bio. Golfers you match with keep seeing your card while the match
-            lasts and can read the messages you send them. Other golfers never see your email address, birthday, exact location, or your other
-            swings. A golfer you report is not told who reported them.
+            lasts and can read the messages you send them. Other golfers never see your email address, exact location, or swings you have not posted or sent to them. A golfer you report is not told who reported them.
+          </li>
+          <li>
+            You choose who sees each post: everyone, friends, or only you. If you are 18 or older,
+            new posts start as visible to everyone, and you can change that. People who can see a
+            post can see your name, picture, and level.
+          </li>
+          <li>
+            If you are 18 or older, other golfers can find you by your display name and may see you
+            as a suggested friend. You can turn off suggestions and limit who can send you friend
+            requests.
+          </li>
+          <li>
+            Friends can see your practice, such as how many swings you hit this week, unless you
+            turn it off. They never see your AI scores.
+          </li>
+          <li>
+            Unless you turn off offers from coaches, coaches who don&apos;t know you yet can see a
+            short form of your display name (such as &quot;Alex K.&quot;), your level, your area and
+            rough distance if you have a Match card, how often you practice, and up to three things
+            your swing reports say to work on. They cannot see your reports, or swings you have not
+            posted. Golfers who tell us they are under 18 are never shown.
+          </li>
+          <li>
+            If you are a coach, your public coach page is visible to golfers once you are verified,
+            unless you hide it.
           </li>
           <li>
             <strong>Legal and safety reasons:</strong> if required by law, court order, or to
@@ -421,6 +531,13 @@ export const PrivacyPolicyContent: React.FC = () => {
           for advertising.
         </p>
         <p className="text-subtle">
+          Google also answers questions to the caddie and writes the short note after a round. It
+          receives the text described under &quot;The caddie and your microphone,&quot; never sound.
+          OpenAI also helps make your 3D swing video. We send still pictures from your swing video
+          to find the club and the ball, and to see what you are wearing and the color of your hair
+          and skin, so the 3D figure looks like you.
+        </p>
+        <p className="text-subtle">
           When you chat with the AI coach, we keep the conversation and a short summary of your goals
           and progress, so the AI coach can pick up where you left off. To answer you, the AI coach
           may also read your golf profile and setup answers, your answers after reports, the swing
@@ -474,6 +591,19 @@ export const PrivacyPolicyContent: React.FC = () => {
           <li>
             In Match, you can edit your card or pause it at any time so nobody sees it, remove a
             match, and report or block another golfer.
+          </li>
+          <li>
+            You can turn off Live Caddie when you set up a round. You can turn off the microphone,
+            speech recognition, or location for the App at any time in iPhone Settings. You can
+            still keep score without them.
+          </li>
+          <li>
+            You can delete a round, a post, or a comment in the App. To have a caddie note or a
+            problem report deleted, contact us.
+          </li>
+          <li>
+            You can change who sees your posts and your practice, who can send you friend requests,
+            and whether coaches can find you, in your Community settings.
           </li>
           <li>
             You can turn Site analytics and Meta Pixel on or off under Cookie settings in the Site footer, send a
